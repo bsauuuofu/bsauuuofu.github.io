@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated": "2026-11-01T22:40:15.753Z",
+  "updated": "2026-11-01T22:41:23.598Z",
   "terms": [
     {
       "id": "term-2026-2027",
@@ -167,7 +167,8 @@
         },
         {
           "name": "Sefat e Rahman",
-          "role": "Vice President"
+          "role": "Vice President",
+          "photo": "assets/committee/2023-2024/sefat-e-rahman-p1tz.jpg"
         },
         {
           "name": "Sushanto Kumar",
