@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated": "2026-10-16T18:47:56.625Z",
+  "updated": "2026-11-01T22:40:15.753Z",
   "terms": [
     {
       "id": "term-2026-2027",
@@ -98,6 +98,119 @@
         {
           "name": "Mohi Uddin",
           "role": "Vice President"
+        },
+        {
+          "name": "Khalid Adnan",
+          "role": "General Secretary"
+        },
+        {
+          "name": "Adnan",
+          "role": "Treasurer"
+        },
+        {
+          "name": "Sarah",
+          "role": "Treasurer"
+        },
+        {
+          "name": "Abrar Nadib",
+          "role": "Outreach Secretary"
+        },
+        {
+          "name": "Abdullah Arafat",
+          "role": "Organizing Secretary"
+        }
+      ]
+    },
+    {
+      "id": "term-mv2iwx",
+      "label": "2024 – 2025",
+      "layout": "cards",
+      "members": [
+        {
+          "name": "Sushanto",
+          "role": "President"
+        },
+        {
+          "name": "Rahat",
+          "role": "Vice President"
+        },
+        {
+          "name": "Prapti",
+          "role": "General Secretary"
+        },
+        {
+          "name": "Mahbub Mayan",
+          "role": "Sports Secretary"
+        },
+        {
+          "name": "Saiyara Mishra",
+          "role": "Treasurer"
+        },
+        {
+          "name": "Hasibul Hisham",
+          "role": "Outreach Secretary"
+        },
+        {
+          "name": "Eliza",
+          "role": "Cultural Secretary"
+        }
+      ]
+    },
+    {
+      "id": "term-idmqap",
+      "label": "2023 – 2024",
+      "layout": "cards",
+      "members": [
+        {
+          "name": "Rabiul",
+          "role": "President"
+        },
+        {
+          "name": "Sefat e Rahman",
+          "role": "Vice President"
+        },
+        {
+          "name": "Sushanto Kumar",
+          "role": "General Secretary"
+        },
+        {
+          "name": "Fahim Ahmed",
+          "role": "Sports Secretary"
+        },
+        {
+          "name": "Reaz Mahmud",
+          "role": "Treasurer"
+        },
+        {
+          "name": "Aditta Arnab",
+          "role": "Cultural Secretary"
+        }
+      ]
+    },
+    {
+      "id": "term-xv0krc",
+      "label": "2022 – 2023",
+      "layout": "cards",
+      "members": [
+        {
+          "name": "Mamun",
+          "role": "President"
+        },
+        {
+          "name": "Shawon",
+          "role": "Vice President"
+        },
+        {
+          "name": "Munawar Jawad",
+          "role": "General Secretary"
+        },
+        {
+          "name": "Emran",
+          "role": "Treasurer"
+        },
+        {
+          "name": "Tulona",
+          "role": "Cultural Secretary"
         }
       ]
     }
