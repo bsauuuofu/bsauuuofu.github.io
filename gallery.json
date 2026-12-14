@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated": "2026-12-14T20:08:44.109Z",
+  "updated": "2026-12-14T20:09:27.414Z",
   "albums": [
     {
       "id": "album-o124km",
@@ -122,6 +122,14 @@
           "src": "assets/2026_watch_party/6.jpg"
         }
       ]
+    },
+    {
+      "id": "album-9pnbcz",
+      "title": "Farewell to Outgoing students",
+      "season": "Fall 2026",
+      "blurb": "",
+      "cover": 0,
+      "photos": []
     },
     {
       "id": "2026_committee_handover",
