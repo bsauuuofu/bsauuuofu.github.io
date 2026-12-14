@@ -1,14 +1,22 @@
 {
   "version": 1,
-  "updated": "2026-12-14T20:11:18.198Z",
+  "updated": "2026-12-14T20:13:19.318Z",
   "albums": [
     {
       "id": "album-o124km",
       "title": "Bangladeshi Cricket Tournament",
       "season": "Fall 2026",
       "blurb": "",
-      "cover": 0,
-      "photos": []
+      "folder": "assets/gallery/bangladeshi-cricket-tournament-2517",
+      "cover": 1,
+      "photos": [
+        {
+          "src": "assets/gallery/bangladeshi-cricket-tournament-2517/mxnpmjbtdri.jpg"
+        },
+        {
+          "src": "assets/gallery/bangladeshi-cricket-tournament-2517/mxnpmj29e7c.jpg"
+        }
+      ]
     },
     {
       "id": "album-a8857j",
