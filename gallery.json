@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated": "2026-12-14T20:23:19.166Z",
+  "updated": "2026-12-14T20:29:37.385Z",
   "albums": [
     {
       "id": "album-a8857j",
@@ -134,6 +134,28 @@
         },
         {
           "src": "assets/2026_watch_party/6.jpg"
+        }
+      ]
+    },
+    {
+      "id": "album-eletma",
+      "title": "Farewell to Outgoing Students",
+      "season": "Fall 2026",
+      "blurb": "",
+      "folder": "assets/gallery/farewell-to-outgoing-students-v40w",
+      "cover": 1,
+      "photos": [
+        {
+          "src": "assets/gallery/farewell-to-outgoing-students-v40w/mxnq74zgsi6.jpg"
+        },
+        {
+          "src": "assets/gallery/farewell-to-outgoing-students-v40w/mxnq74nafwv.jpg"
+        },
+        {
+          "src": "assets/gallery/farewell-to-outgoing-students-v40w/mxnq74w5o8g.jpg"
+        },
+        {
+          "src": "assets/gallery/farewell-to-outgoing-students-v40w/mxnq74sx218.jpg"
         }
       ]
     },
