@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated": "2026-12-14T20:29:37.385Z",
+  "updated": "2026-12-14T20:30:02.217Z",
   "albums": [
     {
       "id": "album-a8857j",
@@ -8,7 +8,7 @@
       "season": "Fall 2026",
       "blurb": "",
       "folder": "assets/gallery/bangladeshi-football-competition-2026-pumd",
-      "cover": 2,
+      "cover": 0,
       "photos": [
         {
           "src": "assets/gallery/bangladeshi-football-competition-2026-pumd/mxnps41wfj8.jpg"
@@ -30,13 +30,13 @@
       "season": "Fall 2026",
       "blurb": "",
       "folder": "assets/gallery/bangladeshi-cricket-tournament-2517",
-      "cover": 1,
+      "cover": 0,
       "photos": [
         {
-          "src": "assets/gallery/bangladeshi-cricket-tournament-2517/mxnpmjbtdri.jpg"
+          "src": "assets/gallery/bangladeshi-cricket-tournament-2517/mxnpmj29e7c.jpg"
         },
         {
-          "src": "assets/gallery/bangladeshi-cricket-tournament-2517/mxnpmj29e7c.jpg"
+          "src": "assets/gallery/bangladeshi-cricket-tournament-2517/mxnpmjbtdri.jpg"
         }
       ]
     },
@@ -143,7 +143,7 @@
       "season": "Fall 2026",
       "blurb": "",
       "folder": "assets/gallery/farewell-to-outgoing-students-v40w",
-      "cover": 1,
+      "cover": 0,
       "photos": [
         {
           "src": "assets/gallery/farewell-to-outgoing-students-v40w/mxnq74zgsi6.jpg"
