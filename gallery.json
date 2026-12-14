@@ -1,7 +1,29 @@
 {
   "version": 1,
-  "updated": "2026-12-14T20:13:19.318Z",
+  "updated": "2026-12-14T20:23:08.981Z",
   "albums": [
+    {
+      "id": "album-a8857j",
+      "title": "Bangladeshi Football Competition 2026",
+      "season": "Fall 2026",
+      "blurb": "",
+      "folder": "assets/gallery/bangladeshi-football-competition-2026-pumd",
+      "cover": 2,
+      "photos": [
+        {
+          "src": "assets/gallery/bangladeshi-football-competition-2026-pumd/mxnps41wfj8.jpg"
+        },
+        {
+          "src": "assets/gallery/bangladeshi-football-competition-2026-pumd/mxnpxlb9hho.jpg"
+        },
+        {
+          "src": "assets/gallery/bangladeshi-football-competition-2026-pumd/mvg4rjbm8pm.jpg"
+        },
+        {
+          "src": "assets/gallery/bangladeshi-football-competition-2026-pumd/mxnpz4he6cw.jpg"
+        }
+      ]
+    },
     {
       "id": "album-o124km",
       "title": "Bangladeshi Cricket Tournament",
@@ -15,22 +37,6 @@
         },
         {
           "src": "assets/gallery/bangladeshi-cricket-tournament-2517/mxnpmj29e7c.jpg"
-        }
-      ]
-    },
-    {
-      "id": "album-a8857j",
-      "title": "Bangladeshi Football Competition 2026",
-      "season": "Fall 2026",
-      "blurb": "",
-      "folder": "assets/gallery/bangladeshi-football-competition-2026-pumd",
-      "cover": 0,
-      "photos": [
-        {
-          "src": "assets/gallery/bangladeshi-football-competition-2026-pumd/mvg4rjbm8pm.jpg"
-        },
-        {
-          "src": "assets/gallery/bangladeshi-football-competition-2026-pumd/mvg4rljuqyo.jpg"
         }
       ]
     },
@@ -130,14 +136,6 @@
           "src": "assets/2026_watch_party/6.jpg"
         }
       ]
-    },
-    {
-      "id": "album-9pnbcz",
-      "title": "Farewell to Outgoing students",
-      "season": "Fall 2026",
-      "blurb": "",
-      "cover": 0,
-      "photos": []
     },
     {
       "id": "2026_committee_handover",
