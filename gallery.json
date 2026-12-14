@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated": "2026-12-14T20:40:25.335Z",
+  "updated": "2026-12-14T21:13:35.801Z",
   "albums": [
     {
       "id": "album-a8857j",
@@ -116,13 +116,7 @@
       "cover": 0,
       "photos": [
         {
-          "src": "assets/gallery/stroll-and-social-2026-u3jr/mxnqlchbmgf.jpg"
-        },
-        {
           "src": "assets/gallery/stroll-and-social-2026-u3jr/mxnqlc6eaao.jpg"
-        },
-        {
-          "src": "assets/gallery/stroll-and-social-2026-u3jr/mxnqlcbvm7i.jpg"
         }
       ]
     },
