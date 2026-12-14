@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated": "2026-12-14T20:37:33.712Z",
+  "updated": "2026-12-14T20:40:25.335Z",
   "albums": [
     {
       "id": "album-a8857j",
@@ -104,6 +104,25 @@
         },
         {
           "src": "assets/gallery/picnic-and-new-student-orientation-v4ft/mvg5abha9hf.jpg"
+        }
+      ]
+    },
+    {
+      "id": "album-hq4qg1",
+      "title": "Stroll and Social 2026",
+      "season": "Fall 2026",
+      "blurb": "",
+      "folder": "assets/gallery/stroll-and-social-2026-u3jr",
+      "cover": 0,
+      "photos": [
+        {
+          "src": "assets/gallery/stroll-and-social-2026-u3jr/mxnqlchbmgf.jpg"
+        },
+        {
+          "src": "assets/gallery/stroll-and-social-2026-u3jr/mxnqlc6eaao.jpg"
+        },
+        {
+          "src": "assets/gallery/stroll-and-social-2026-u3jr/mxnqlcbvm7i.jpg"
         }
       ]
     },
