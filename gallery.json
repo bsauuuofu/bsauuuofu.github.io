@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated": "2026-12-14T20:30:02.217Z",
+  "updated": "2026-12-14T20:37:33.712Z",
   "albums": [
     {
       "id": "album-a8857j",
@@ -26,7 +26,7 @@
     },
     {
       "id": "album-o124km",
-      "title": "Bangladeshi Cricket Tournament",
+      "title": "Bangladeshi Cricket Tournament 2026",
       "season": "Fall 2026",
       "blurb": "",
       "folder": "assets/gallery/bangladeshi-cricket-tournament-2517",
@@ -37,6 +37,32 @@
         },
         {
           "src": "assets/gallery/bangladeshi-cricket-tournament-2517/mxnpmjbtdri.jpg"
+        }
+      ]
+    },
+    {
+      "id": "album-lljixp",
+      "title": "Performance at the International Night 2026",
+      "season": "Fall 2026",
+      "blurb": "",
+      "folder": "assets/gallery/international-night-ro8k",
+      "cover": 0,
+      "photos": [
+        {
+          "src": "assets/gallery/international-night-ro8k/mxnqfj5ebeh.jpg"
+        }
+      ]
+    },
+    {
+      "id": "album-39di7m",
+      "title": "Around the World 2026 Tabling",
+      "season": "Fal 2026",
+      "blurb": "",
+      "folder": "assets/gallery/around-the-world-tabling-event-zg9q",
+      "cover": 0,
+      "photos": [
+        {
+          "src": "assets/gallery/around-the-world-tabling-event-zg9q/mxnqc735pzg.jpg"
         }
       ]
     },
@@ -55,7 +81,7 @@
     },
     {
       "id": "album-6pphdk",
-      "title": "Picnic and New Student Orientation",
+      "title": "Picnic and New Student Orientation 2026",
       "season": "Fall 2026",
       "blurb": "",
       "folder": "assets/gallery/picnic-and-new-student-orientation-v4ft",
@@ -83,7 +109,7 @@
     },
     {
       "id": "get_involved_fair_2026",
-      "title": "Get Involved Fair 2026",
+      "title": "Get Involved Fair 2026 Tabling",
       "season": "Fall 2026",
       "blurb": "Our table on campus, meeting the students who joined us this year.",
       "folder": "assets/get_involved_fair_2026",
@@ -111,7 +137,7 @@
     },
     {
       "id": "2026_watch_party",
-      "title": "World Cup final watch party",
+      "title": "World Cup final 2026 Watch Party",
       "season": "Summer 2026",
       "blurb": "One screen, one room, and everyone shouting at it together.",
       "folder": "assets/2026_watch_party",
@@ -139,7 +165,7 @@
     },
     {
       "id": "album-eletma",
-      "title": "Farewell to Outgoing Students",
+      "title": "Farewell to Outgoing Students 2026",
       "season": "Fall 2026",
       "blurb": "",
       "folder": "assets/gallery/farewell-to-outgoing-students-v40w",
@@ -161,7 +187,7 @@
     },
     {
       "id": "2026_committee_handover",
-      "title": "Committee handover ceremony",
+      "title": "Committee Handover Ceremony 2026",
       "season": "Summer 2026",
       "blurb": "The outgoing committee passed the association on to the 2026–2027 term.",
       "folder": "assets/2026_committee_handover",
