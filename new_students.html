@@ -4,6 +4,8 @@
 <!--
 ========================================================================
   BSAUU — NEW STUDENT GUIDE   (lives at  nw/index.html)
+  Layout: "Welcome to Utah" + a clickable 6-step journey at the top.
+  Each step is a  <div class="stage" id="step-N">  further down.
 ========================================================================
   Everything a new Bangladeshi student needs before and after landing
   in Salt Lake City, plus the "Request help" form that writes an email
@@ -35,7 +37,7 @@
    1. TOKENS — identical to the main site
    ================================================================== */
 :root{
-  --paper:#fffdf8; --paper-2:#f7f2e8; --ink:#16211c; --muted:#5d6a63;
+  --paper:#fbf4e6; --paper-2:#f3e8d2; --card:#fdf9f0; --ink:#16211c; --muted:#5d6a63;
   --green:#004b37; --green-700:#00382a; --green-900:#021c14;
   --red:#e0283c; --red-700:#b5172b; --flag-red:#f42a41; --gold:#b8892b;
   --line:rgba(0,75,55,.18);
@@ -50,7 +52,7 @@
   --kantha-light:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='44' height='18' viewBox='0 0 44 18'%3E%3Cg stroke='%23fffdf8' stroke-opacity='.55' stroke-width='1.5' stroke-linecap='round'%3E%3Cpath d='M3 3h9M32 3h9M3 15h9M32 15h9'/%3E%3C/g%3E%3Cpath d='M22 3l6 6-6 6-6-6z' fill='none' stroke='%23f42a41' stroke-width='1.4'/%3E%3Ccircle cx='22' cy='9' r='1.6' fill='%23f42a41'/%3E%3C/svg%3E");
 }
 *{box-sizing:border-box}
-html{scroll-behavior:smooth;scroll-padding-top:130px;-webkit-text-size-adjust:100%}
+html{scroll-behavior:smooth;scroll-padding-top:150px;-webkit-text-size-adjust:100%}
 body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--sans);font-size:17px;line-height:1.7;overflow-x:hidden;overflow-x:clip}
 img{max-width:100%;display:block}
 a{color:var(--green);text-underline-offset:3px}
@@ -100,7 +102,7 @@ button{cursor:pointer;background:none;border:0;padding:0}
 .btn-red:hover{background:var(--red-700);color:#fff}
 .btn-green{background:var(--green);color:#fff;box-shadow:0 16px 30px -16px rgba(0,75,55,.9)}
 .btn-green:hover{background:var(--green-700);color:#fff}
-.btn-ghost{border:1.5px solid var(--green);color:var(--green);background:#fff}
+.btn-ghost{border:1.5px solid var(--green);color:var(--green);background:var(--card)}
 .btn-ghost:hover{background:var(--green);color:#fff}
 .btn-light{border:1.5px solid rgba(255,253,248,.75);color:#fff}
 .btn-light:hover{background:var(--paper);color:var(--green-900)}
@@ -183,7 +185,7 @@ button{cursor:pointer;background:none;border:0;padding:0}
 .grid{display:grid;gap:22px}
 @media (min-width:760px){.g2{grid-template-columns:1fr 1fr}.g3{grid-template-columns:repeat(2,1fr)}}
 @media (min-width:1080px){.g3{grid-template-columns:repeat(3,1fr)}}
-.card{position:relative;background:#fff;border:1px solid var(--line);border-radius:24px;padding:30px;box-shadow:0 14px 40px -32px rgba(2,28,20,.6)}
+.card{position:relative;background:var(--card);border:1px solid var(--line);border-radius:24px;padding:30px;box-shadow:0 14px 40px -32px rgba(2,28,20,.6)}
 .card h3{font-size:1.65rem;margin-bottom:10px}
 .card h4{font-size:1.25rem;margin:18px 0 6px}
 .card p:last-child,.card ul:last-child,.card ol:last-child{margin-bottom:0}
@@ -213,7 +215,7 @@ button{cursor:pointer;background:none;border:0;padding:0}
 .timeline{display:grid;gap:18px;counter-reset:t}
 @media (min-width:760px){.timeline{grid-template-columns:repeat(3,1fr)}}
 @media (min-width:1180px){.timeline{grid-template-columns:repeat(6,1fr)}}
-.tl{position:relative;background:#fff;border:1px solid var(--line);border-radius:22px;padding:26px 22px 22px;counter-increment:t}
+.tl{position:relative;background:var(--card);border:1px solid var(--line);border-radius:22px;padding:26px 22px 22px;counter-increment:t}
 .tl::before{content:counter(t);position:absolute;top:-16px;left:22px;width:34px;height:34px;border-radius:50%;display:grid;place-items:center;font-family:var(--serif);font-weight:700;font-size:1.1rem;background:var(--red);color:#fff;box-shadow:0 0 0 4px var(--paper)}
 .tl .when{font-size:11.5px;letter-spacing:.2em;text-transform:uppercase;color:var(--red);font-weight:600;display:block;margin-bottom:6px}
 .tl h3{font-size:1.35rem;margin-bottom:8px}
@@ -241,14 +243,14 @@ legend .n{width:30px;height:30px;border-radius:50%;background:var(--red);color:#
 .f > span{display:block;font-size:12px;letter-spacing:.14em;text-transform:uppercase;font-weight:600;color:var(--green);margin-bottom:6px}
 .f > span i{color:var(--red);font-style:normal}
 .f small{display:block;font-size:12.5px;color:var(--muted);margin-top:4px;line-height:1.35}
-.in{width:100%;border:1.5px solid var(--line);background:#fff;border-radius:12px;padding:11px 13px;font-size:16px;transition:border-color .2s,box-shadow .2s}
+.in{width:100%;border:1.5px solid var(--line);background:var(--card);border-radius:12px;padding:11px 13px;font-size:16px;transition:border-color .2s,box-shadow .2s}
 .in:focus{outline:0;border-color:var(--green);box-shadow:0 0 0 4px rgba(0,75,55,.1)}
 .in.bad{border-color:var(--red);box-shadow:0 0 0 4px rgba(224,40,60,.12)}
 textarea.in{min-height:90px;resize:vertical;line-height:1.5}
 select.in{appearance:auto}
 .needs{display:grid;gap:10px}
 @media (min-width:600px){.needs{grid-template-columns:1fr 1fr}}
-.need{position:relative;display:flex;gap:12px;align-items:flex-start;padding:13px 14px;border:1.5px solid var(--line);border-radius:14px;cursor:pointer;background:#fff;transition:border-color .2s,background .2s}
+.need{position:relative;display:flex;gap:12px;align-items:flex-start;padding:13px 14px;border:1.5px solid var(--line);border-radius:14px;cursor:pointer;background:var(--card);transition:border-color .2s,background .2s}
 .need input{position:absolute;opacity:0;pointer-events:none}
 .need .box{width:22px;height:22px;border-radius:7px;border:1.5px solid var(--line);flex:none;display:grid;place-items:center;color:#fff;font-size:12px;margin-top:2px;transition:all .2s}
 .need b{display:block;font-weight:600;font-size:15.5px;line-height:1.25}
@@ -259,13 +261,13 @@ select.in{appearance:auto}
 .radios{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px}
 .radio{position:relative;cursor:pointer}
 .radio input{position:absolute;opacity:0}
-.radio span{display:inline-block;padding:9px 16px;border-radius:999px;border:1.5px solid var(--line);font-size:14.5px;background:#fff;transition:all .2s}
+.radio span{display:inline-block;padding:9px 16px;border-radius:999px;border:1.5px solid var(--line);font-size:14.5px;background:var(--card);transition:all .2s}
 .radio input:checked + span{background:var(--green);border-color:var(--green);color:#fff}
 .radio input:focus-visible + span{outline:3px solid var(--red);outline-offset:2px}
 
 .preview{position:sticky;top:130px}
 .letter{position:relative;background:var(--paper);color:var(--ink);border-radius:24px;overflow:hidden;box-shadow:var(--shadow-lift)}
-.letter-head{display:flex;align-items:center;gap:12px;padding:16px 20px;background:#fff;border-bottom:1px solid var(--line);font-size:14px}
+.letter-head{display:flex;align-items:center;gap:12px;padding:16px 20px;background:var(--card);border-bottom:1px solid var(--line);font-size:14px}
 .letter-head .dot{width:10px;height:10px;border-radius:50%;background:var(--red)}
 .letter-head .dot + .dot{background:var(--gold)}
 .letter-head .dot + .dot + .dot{background:var(--green)}
@@ -273,8 +275,8 @@ select.in{appearance:auto}
 .letter-meta b{color:var(--ink);font-weight:600}
 .letter-meta div{padding:4px 0;border-bottom:1px solid var(--line)}
 #mailBody{display:block;width:100%;min-height:420px;border:0;background:transparent;padding:16px 20px 20px;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:13.5px;line-height:1.6;resize:vertical;color:var(--ink)}
-#mailBody:focus{outline:0;background:#fff}
-.send{display:flex;flex-wrap:wrap;gap:10px;padding:16px 20px 20px;border-top:1px solid var(--line);background:#fff}
+#mailBody:focus{outline:0;background:var(--card)}
+.send{display:flex;flex-wrap:wrap;gap:10px;padding:16px 20px 20px;border-top:1px solid var(--line);background:var(--card)}
 .send .btn{flex:1 1 auto}
 .send-note{font-size:13px;color:rgba(255,253,248,.7);margin:14px 4px 0;line-height:1.5}
 .send-note a{color:#ffb3bd}
@@ -322,7 +324,7 @@ select.in{appearance:auto}
 .checklist li{margin:0;border-bottom:1px dashed var(--line)}
 .checklist li:last-child{border-bottom:0}
 .checklist label{display:flex;gap:12px;align-items:flex-start;padding:9px 0;cursor:pointer;font-size:15.5px;line-height:1.45}
-.checklist input{appearance:none;width:20px;height:20px;border:1.5px solid var(--line);border-radius:6px;flex:none;margin-top:2px;display:grid;place-items:center;background:#fff;transition:all .2s;cursor:pointer}
+.checklist input{appearance:none;width:20px;height:20px;border:1.5px solid var(--line);border-radius:6px;flex:none;margin-top:2px;display:grid;place-items:center;background:var(--card);transition:all .2s;cursor:pointer}
 .checklist input:checked{background:var(--green);border-color:var(--green)}
 .checklist input:checked::after{content:'\f00c';font-family:'Font Awesome 6 Free';font-weight:900;color:#fff;font-size:11px}
 .checklist input:checked + span{color:var(--muted);text-decoration:line-through;text-decoration-color:rgba(0,75,55,.4)}
@@ -334,7 +336,7 @@ select.in{appearance:auto}
 
 /* steps (first weeks, TA/RA, transit, ID) */
 .steps{display:grid;gap:14px;counter-reset:s}
-.step{position:relative;display:grid;grid-template-columns:52px minmax(0,1fr);gap:18px;background:#fff;border:1px solid var(--line);border-radius:22px;padding:22px 24px;counter-increment:s}
+.step{position:relative;display:grid;grid-template-columns:52px minmax(0,1fr);gap:18px;background:var(--card);border:1px solid var(--line);border-radius:22px;padding:22px 24px;counter-increment:s}
 .step::before{content:counter(s);width:46px;height:46px;border-radius:50%;display:grid;place-items:center;font-family:var(--serif);font-weight:700;font-size:1.35rem;color:var(--green);background:var(--paper);box-shadow:0 0 0 1.5px var(--green),0 0 0 5px #fff,0 0 0 6px rgba(224,40,60,.5)}
 .step h3{font-size:1.45rem;margin:4px 0 6px}
 .step p,.step li{font-size:15.5px}
@@ -342,7 +344,7 @@ select.in{appearance:auto}
 .step.done{opacity:.6}
 .step .tick{position:absolute;top:18px;right:18px;display:flex;align-items:center;gap:8px;font-size:13px;color:var(--muted);cursor:pointer}
 .step .tick input{width:18px;height:18px;accent-color:var(--green)}
-details.acc{background:#fff;border:1px solid var(--line);border-radius:20px;margin-bottom:12px;overflow:hidden}
+details.acc{background:var(--card);border:1px solid var(--line);border-radius:20px;margin-bottom:12px;overflow:hidden}
 details.acc summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:16px;padding:20px 24px;font-family:var(--serif);font-size:1.4rem;font-weight:600;color:var(--green-900)}
 details.acc summary::-webkit-details-marker{display:none}
 details.acc summary .n{width:36px;height:36px;border-radius:50%;flex:none;display:grid;place-items:center;background:var(--green);color:#fff;font-family:var(--sans);font-size:15px}
@@ -353,7 +355,7 @@ details.acc .body{padding:0 24px 22px 76px;font-size:15.5px}
 @media (max-width:600px){details.acc .body{padding:0 20px 20px}details.acc summary .when{display:none}}
 
 /* tables */
-.tbl-wrap{overflow-x:auto;border:1px solid var(--line);border-radius:20px;background:#fff}
+.tbl-wrap{overflow-x:auto;border:1px solid var(--line);border-radius:20px;background:var(--card)}
 table.tbl{width:100%;border-collapse:collapse;font-size:15px;min-width:640px}
 .tbl th,.tbl td{padding:13px 16px;text-align:left;border-bottom:1px solid var(--line);vertical-align:top}
 .tbl tr:last-child th,.tbl tr:last-child td{border-bottom:0}
@@ -365,7 +367,7 @@ table.tbl{width:100%;border-collapse:collapse;font-size:15px;min-width:640px}
 /* shopping chips */
 .shop{display:grid;gap:20px}
 @media (min-width:860px){.shop{grid-template-columns:1fr 1fr}}
-.shop-card{background:#fff;border:1px solid var(--line);border-radius:22px;padding:24px}
+.shop-card{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:24px}
 .shop-head{display:flex;align-items:center;gap:14px;margin-bottom:16px}
 .shop-head h3{font-size:1.45rem}
 .chips{display:flex;flex-wrap:wrap;gap:8px}
@@ -385,7 +387,7 @@ table.tbl{width:100%;border-collapse:collapse;font-size:15px;min-width:640px}
 /* contact */
 .contacts{display:grid;gap:18px}
 @media (min-width:760px){.contacts{grid-template-columns:repeat(3,1fr)}}
-.person{text-align:center;background:#fff;border:1px solid var(--line);border-radius:22px;padding:28px 22px}
+.person{text-align:center;background:var(--card);border:1px solid var(--line);border-radius:22px;padding:28px 22px}
 .person .av{width:84px;height:84px;margin:0 auto 14px;border-radius:50%;display:grid;place-items:center;font-family:var(--serif);font-size:2rem;font-weight:600;color:var(--paper);background:radial-gradient(circle at 35% 30%,#0a6b4f,var(--green) 55%,var(--green-900));box-shadow:0 0 0 4px #fff,0 0 0 5px rgba(224,40,60,.5)}
 .person h3{font-size:1.45rem}
 .person p{font-size:14.5px;color:var(--muted);margin:2px 0 14px}
@@ -421,6 +423,100 @@ footer a:hover{color:#ff8a98}
   .section{padding:20px 0}
   [data-reveal]{opacity:1!important;transform:none!important}
 }
+
+/* ==================================================================
+   7. JOURNEY LAYOUT — welcome, step-by-step timeline, step headers
+   ================================================================== */
+body{background-image:var(--jaali)}
+.section.jaali{background-image:none}
+[data-reveal]{opacity:1;transform:none;transition:none}
+
+/* nav: always cream */
+#navbar,#navbar.solid{background:rgba(251,244,230,.96);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);box-shadow:0 1px 0 var(--line)}
+#navbar .brand-name{color:var(--green-900)}
+#navbar .brand-sub{color:var(--red)}
+#navbar .navlink{color:var(--ink)}
+#navbar .navlink:hover{color:var(--green)}
+#navbar .navlink::after{background:var(--red)}
+#navbar #burger{color:var(--green-900)}
+.mnum{display:inline-grid;place-items:center;width:24px;height:24px;border-radius:50%;background:var(--green);color:#fff;font-size:12px;margin-right:6px}
+
+/* sticky mini timeline */
+#chips{top:70px}
+.chips-in{position:relative;display:grid;grid-template-columns:repeat(6,1fr);gap:0;padding:10px 16px 8px;background:rgba(251,244,230,.97);overflow:visible;max-width:none}
+.chips-in a{display:flex;flex-direction:column;align-items:center;gap:3px;padding:0;border:0;border-radius:0;font-size:12.5px;line-height:1.2;color:var(--muted);text-align:center;position:relative;z-index:1}
+.chips-in a:hover{border:0;color:var(--green)}
+.chips-in a b{width:24px;height:24px;border-radius:50%;display:grid;place-items:center;font-size:12px;font-weight:600;background:var(--paper);color:var(--green);box-shadow:0 0 0 1.5px var(--green),0 0 0 4px rgba(251,244,230,1);transition:background .25s,color .25s}
+.chips-in a.past b{background:var(--green);color:#fff}
+.chips-in a.on{background:none;color:var(--red);font-weight:600}
+.chips-in a.on b{background:var(--red);color:#fff;box-shadow:0 0 0 1.5px var(--red),0 0 0 4px rgba(251,244,230,1),0 0 0 5px rgba(224,40,60,.4)}
+.jr-line{position:absolute;top:22px;left:calc(16px + (100% - 32px)/12);right:calc(16px + (100% - 32px)/12);height:2px;background:var(--line)}
+.jr-fill{display:block;height:100%;width:0;background:var(--green);transition:width .3s}
+@media (max-width:640px){.chips-in a span{display:none}.chips-in a.on span{display:block;position:absolute;top:30px;white-space:nowrap;font-size:11.5px}.chips-in{padding-bottom:22px}}
+
+/* welcome + journey */
+.top{position:relative;padding:118px 0 70px}
+.welcome{text-align:center;max-width:760px;margin:0 auto 46px}
+.kicker{display:inline-flex;align-items:center;gap:10px;font-family:var(--serif);font-style:italic;font-size:1.3rem;color:var(--red);margin-bottom:6px}
+.kicker svg{width:28px;height:24px;color:var(--green);--o2:var(--red)}
+.top h1{font-size:clamp(3rem,7vw,5.4rem);line-height:.98;margin-bottom:16px}
+.top h1 em{font-style:italic;color:var(--red);font-weight:500}
+.welcome .lede{margin:0 auto}
+.tl-head{text-align:center;margin-bottom:34px}
+.tl-head .title{font-size:clamp(2rem,4vw,3rem);margin-bottom:4px}
+.tl-head .eyebrow::before{content:'';width:42px;height:1px;background:currentColor;opacity:.5}
+.journey{list-style:none;margin:0 auto;padding:0;position:relative;max-width:640px}
+.jstep{position:relative;margin:0;padding:0 0 18px 66px}
+.jstep::before{content:'';position:absolute;left:22px;top:48px;bottom:4px;width:2px;background:repeating-linear-gradient(180deg,var(--green) 0 6px,transparent 6px 12px);opacity:.45}
+.jstep:last-child::before{display:none}
+.jdot{position:absolute;left:0;top:2px;width:46px;height:46px;border-radius:50%;display:grid;place-items:center;font-family:var(--sans);font-weight:600;font-size:1.1rem;text-decoration:none;background:var(--card);color:var(--green);box-shadow:0 0 0 1.5px var(--green),0 0 0 5px var(--paper),0 0 0 6px rgba(224,40,60,.45);transition:background .25s,color .25s}
+.jcard{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:16px 18px;transition:border-color .25s,box-shadow .25s,transform .25s}
+.jstep:hover .jcard{border-color:var(--green);box-shadow:0 18px 40px -30px rgba(2,28,20,.6);transform:translateY(-2px)}
+.jstep:hover .jdot{background:var(--red);color:#fff;box-shadow:0 0 0 1.5px var(--red),0 0 0 5px var(--paper),0 0 0 6px rgba(224,40,60,.45)}
+.jhead{display:block;text-decoration:none;color:inherit}
+.jhead .when{display:block;font-size:11.5px;letter-spacing:.18em;text-transform:uppercase;color:var(--red);font-weight:600;margin-bottom:4px}
+.jhead h3{font-size:1.45rem;transition:color .2s}
+.jhead:hover h3{color:var(--red)}
+.jsub{list-style:none;padding:0;margin:10px 0 0;display:flex;flex-wrap:wrap;gap:6px}
+.jsub li{margin:0}
+.jsub a{display:inline-block;font-size:13px;line-height:1.3;padding:5px 11px;border-radius:999px;border:1px solid var(--line);text-decoration:none;color:var(--ink);background:var(--paper)}
+.jsub a:hover{background:var(--green);border-color:var(--green);color:#fff}
+@media (min-width:1100px){
+  .journey{max-width:none;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:16px}
+  .journey::before{content:'';position:absolute;left:calc(100%/12);right:calc(100%/12);top:23px;height:2px;background:repeating-linear-gradient(90deg,var(--green) 0 8px,transparent 8px 14px);opacity:.5}
+  .jstep{padding:0;display:flex;flex-direction:column;align-items:center}
+  .jstep::before{display:none}
+  .jdot{position:relative;left:auto;top:auto;margin-bottom:18px}
+  .jcard{width:100%;height:100%;text-align:center;padding:16px 12px}
+  .jhead h3{font-size:1.3rem}
+  .jsub{flex-direction:column;align-items:center}
+}
+
+/* step headers in the page */
+.stage{position:relative}
+.stage-head{padding:84px 0 10px;position:relative}
+.stage-head::before{content:'';position:absolute;left:0;right:0;top:0;height:18px;background:var(--kantha) repeat-x center/44px 18px;opacity:.8}
+.sh{display:grid;gap:8px 30px;align-items:start}
+@media (min-width:760px){.sh{grid-template-columns:auto 1fr}}
+.sh-num{font-family:var(--serif);font-weight:700;font-size:clamp(4.5rem,10vw,8rem);line-height:.8;color:transparent;-webkit-text-stroke:1.5px var(--red)}
+.sh-when{display:block;font-size:12.5px;letter-spacing:.22em;text-transform:uppercase;color:var(--red);font-weight:600;margin-bottom:8px}
+.sh h2{font-size:clamp(2.4rem,5vw,4rem);margin-bottom:10px}
+.sh h2 em{font-style:italic;color:var(--red)}
+.sh p{font-size:1.1rem;color:var(--muted);max-width:62ch}
+.sh-sub{display:flex;flex-wrap:wrap;gap:8px;margin-top:6px}
+.sh-sub a{font-size:14px;padding:7px 14px;border-radius:999px;border:1.5px solid var(--line);text-decoration:none;color:var(--green);background:var(--card)}
+.sh-sub a:hover{background:var(--green);border-color:var(--green);color:#fff}
+.stage .section{padding:56px 0}
+.stage #request{margin:30px 0;padding:80px 0}
+.stage .section > .kantha.top{display:none}
+.stage .head{margin-bottom:30px}
+.stage .section .title{font-size:clamp(1.9rem,3.6vw,2.8rem)}
+.next-step{padding-top:10px;padding-bottom:70px}
+.next-step a{display:flex;align-items:center;gap:16px;justify-content:center;flex-wrap:wrap;text-decoration:none;padding:20px;border-radius:22px;border:1.5px dashed var(--line);color:var(--green-900)}
+.next-step a span{font-size:12px;letter-spacing:.22em;text-transform:uppercase;color:var(--red);font-weight:600}
+.next-step a b{font-family:var(--serif);font-size:1.6rem}
+.next-step a:hover{border-color:var(--green);background:var(--card)}
+.steps .step:not(:has(.tick)){padding-right:24px}
 </style>
 </head>
 <body>
@@ -431,7 +527,7 @@ footer a:hover{color:#ff8a98}
 <!-- ================================================================
      NAVIGATION
      ================================================================ -->
-<nav id="navbar">
+<nav id="navbar" class="solid">
   <div class="wrap nav-row">
     <a href="../index.html" class="brand" aria-label="BSAUU home">
       <span class="brand-mark"><img src="../assets/logo.png" alt=""></span>
@@ -439,10 +535,7 @@ footer a:hover{color:#ff8a98}
     </a>
     <div class="nav-links">
       <a href="../index.html" class="navlink">Home</a>
-      <a href="#timeline" class="navlink">Timeline</a>
-      <a href="#first-weeks" class="navlink">First weeks</a>
-      <a href="#housing" class="navlink">Housing</a>
-      <a href="#money" class="navlink">Money</a>
+      <a href="#timeline" class="navlink">Your journey</a>
       <a href="#contact" class="navlink">Contact</a>
       <a href="#request" class="btn btn-red btn-sm"><i class="fas fa-plane-arrival"></i> Request pickup</a>
     </div>
@@ -451,100 +544,111 @@ footer a:hover{color:#ff8a98}
   <div id="mobileMenu">
     <div class="mm-box">
       <a href="#request" class="mlink"><i class="fas fa-plane-arrival" style="color:var(--red)"></i> Request pickup &amp; help</a>
-      <a href="#timeline" class="mlink">Timeline</a>
-      <a href="#before" class="mlink">Before you fly</a>
-      <a href="#first-weeks" class="mlink">First weeks</a>
-      <a href="#ta-ra" class="mlink">TA / RA steps</a>
-      <a href="#housing" class="mlink">Housing</a>
-      <a href="#money" class="mlink">Money</a>
-      <a href="#contact" class="mlink">Contact</a>
-      <a href="#departments" class="mlink">Department contacts</a>
+      <a href="#step-1" class="mlink"><b class="mnum">1</b> Contact BSAUU</a>
+      <a href="#step-2" class="mlink"><b class="mnum">2</b> 4–5 months before</a>
+      <a href="#step-3" class="mlink"><b class="mnum">3</b> 1 month before</a>
+      <a href="#step-4" class="mlink"><b class="mnum">4</b> Arrival day</a>
+      <a href="#step-5" class="mlink"><b class="mnum">5</b> First month</a>
+      <a href="#step-6" class="mlink"><b class="mnum">6</b> Settle in</a>
       <a href="../index.html">← Back to the main site</a>
     </div>
   </div>
 </nav>
 
-<nav id="chips" aria-label="Jump to a topic">
+<!-- the small journey bar that stays under the nav once you scroll past the big one -->
+<nav id="chips" aria-label="Your journey">
   <div class="chips-in">
-    <a href="#timeline">Timeline</a>
-    <a href="#request">Request help</a>
-    <a href="#before">Before you fly</a>
-    <a href="#packing">Packing list</a>
-    <a href="#money">Money to bring</a>
-    <a href="#first-weeks">First weeks</a>
-    <a href="#ta-ra">TA / RA</a>
-    <a href="#housing">Housing</a>
-    <a href="#transit">Getting around</a>
-    <a href="#banks">Banks</a>
-    <a href="#license">ID &amp; licence</a>
-    <a href="#shopping">Shopping</a>
-    <a href="#health">Health</a>
-    <a href="#contact">Contact</a>
-    <a href="#departments">Departments</a>
+    <span class="jr-line" aria-hidden="true"><span class="jr-fill" id="jrFill"></span></span>
+    <a href="#step-1"><b>1</b><span>Contact BSAUU</span></a>
+    <a href="#step-2"><b>2</b><span>4–5 months before</span></a>
+    <a href="#step-3"><b>3</b><span>1 month before</span></a>
+    <a href="#step-4"><b>4</b><span>Arrival day</span></a>
+    <a href="#step-5"><b>5</b><span>First month</span></a>
+    <a href="#step-6"><b>6</b><span>Settle in</span></a>
   </div>
 </nav>
 
 <!-- ================================================================
-     HERO
+     WELCOME + YOUR JOURNEY (the first thing people see)
+     Each step links to  id="step-N"  further down the page.
      ================================================================ -->
-<header class="hero on-dark" id="top">
-  <span class="hero-sun" aria-hidden="true"></span>
-  <div class="orn spin-slow" style="width:640px;height:640px;left:-300px;top:-260px;color:rgba(255,253,248,.14);--o2:rgba(244,42,65,.45)" aria-hidden="true"><svg><use href="#o-mandala"/></svg></div>
-  <div class="orn spin-rev" style="width:560px;height:560px;right:-200px;bottom:-300px;color:rgba(255,253,248,.12);--o2:rgba(244,42,65,.4)" aria-hidden="true"><svg><use href="#o-star"/></svg></div>
-
-  <div class="wrap hero-grid">
-    <div>
-      <p class="hero-kicker"><svg aria-hidden="true"><use href="#o-shapla"/></svg> Congratulations on your admission</p>
-      <h1>Welcome to <em>Utah</em>.<br>We've got you.</h1>
-      <p class="lede">From your flight to your first paycheck — housing, airport pickup, your first meal and grocery run, UCard, SSN, bank, TRAX and everything in between. Written by Bangladeshi students who did it all a year or two before you.</p>
-      <div class="hero-ctas">
-        <a href="#request" class="btn btn-red"><i class="fas fa-plane-arrival"></i> Tell us you're coming</a>
-        <a href="#first-weeks" class="btn btn-light"><i class="fas fa-list-check"></i> First-week checklist</a>
+<header class="top" id="top">
+  <div class="wrap">
+    <div class="welcome">
+      <p class="kicker"><svg aria-hidden="true"><use href="#o-shapla"/></svg> Congratulations on your admission</p>
+      <h1>Welcome to <em>Utah</em></h1>
+      <p class="lede">Everything you need, in the order you'll need it. Written by Bangladeshi students who made the same trip a year or two before you.</p>
+    </div>
+    <section id="timeline" aria-labelledby="tlTitle">
+      <div class="tl-head">
+        <span class="eyebrow"><svg aria-hidden="true"><use href="#o-shapla"/></svg>Your journey</span>
+        <h2 class="title" id="tlTitle">Step <em>by step</em></h2>
+        <p class="muted">Tap any step to jump to it.</p>
       </div>
-    </div>
-    <div class="hero-facts">
-      <div class="fact"><span class="ic"><i class="fas fa-car-side"></i></span><div><b>Airport pickup</b><span>plus your first meal and first grocery trip — just ask</span></div></div>
-      <div class="fact"><span class="ic"><i class="fas fa-train-subway"></i></span><div><b>Free TRAX &amp; buses</b><span>with your UCard, once you're enrolled</span></div></div>
-      <div class="fact"><span class="ic"><i class="fas fa-people-group"></i></span><div><b>A community waiting</b><span>Eid, Boishakh, cricket — and people to call</span></div></div>
-    </div>
+      <ol class="journey">
+      <li class="jstep">
+        <a class="jdot" href="#step-1" tabindex="-1" aria-hidden="true">1</a>
+        <div class="jcard">
+          <a class="jhead" href="#step-1"><span class="when">Right after admission</span><h3>Contact BSAUU</h3></a>
+          <ul class="jsub"><li><a href="#request">Tell us you’re coming</a></li><li><a href="#contact">Reach us</a></li><li><a href="#departments">Your department</a></li></ul>
+        </div>
+      </li>
+      <li class="jstep">
+        <a class="jdot" href="#step-2" tabindex="-1" aria-hidden="true">2</a>
+        <div class="jcard">
+          <a class="jhead" href="#step-2"><span class="when">4–5 months before arriving</span><h3>I-20, visa &amp; housing</h3></a>
+          <ul class="jsub"><li><a href="#i20">I-20 &amp; SEVIS</a></li><li><a href="#visa">Visa interview</a></li><li><a href="#before">ISSS, health &amp; courses</a></li><li><a href="#housing">Find housing</a></li></ul>
+        </div>
+      </li>
+      <li class="jstep">
+        <a class="jdot" href="#step-3" tabindex="-1" aria-hidden="true">3</a>
+        <div class="jcard">
+          <a class="jhead" href="#step-3"><span class="when">1 month before</span><h3>Shop, pack &amp; money</h3></a>
+          <ul class="jsub"><li><a href="#prep">Flight &amp; phone</a></li><li><a href="#money">Money to bring</a></li><li><a href="#packing">Packing list</a></li></ul>
+        </div>
+      </li>
+      <li class="jstep">
+        <a class="jdot" href="#step-4" tabindex="-1" aria-hidden="true">4</a>
+        <div class="jcard">
+          <a class="jhead" href="#step-4"><span class="when">Arrival day</span><h3>Land at SLC</h3></a>
+          <ul class="jsub"><li><a href="#arrival">Arrival steps</a></li><li><a href="#request">Request pickup</a></li></ul>
+        </div>
+      </li>
+      <li class="jstep">
+        <a class="jdot" href="#step-5" tabindex="-1" aria-hidden="true">5</a>
+        <div class="jcard">
+          <a class="jhead" href="#step-5"><span class="when">First month after arriving</span><h3>Get set up</h3></a>
+          <ul class="jsub"><li><a href="#first-weeks">First two weeks</a></li><li><a href="#ta-ra">TA / RA pay</a></li><li><a href="#banks">Banks</a></li><li><a href="#transit">Getting around</a></li><li><a href="#shopping">Groceries</a></li><li><a href="#health">Health</a></li></ul>
+        </div>
+      </li>
+      <li class="jstep">
+        <a class="jdot" href="#step-6" tabindex="-1" aria-hidden="true">6</a>
+        <div class="jcard">
+          <a class="jhead" href="#step-6"><span class="when">1–3 months in</span><h3>Settle in</h3></a>
+          <ul class="jsub"><li><a href="#license">ID &amp; licence</a></li><li><a href="#settle">Stay in status</a></li></ul>
+        </div>
+      </li>
+      </ol>
+    </section>
   </div>
-  <div class="kantha-light"></div>
 </header>
 
 <!-- ================================================================
-     TIMELINE
+     STEP 1 — CONTACT BSAUU
      ================================================================ -->
-<section id="timeline" class="section bg-paper jaali">
-  <div class="orn spin-rev" style="width:560px;height:560px;right:-280px;top:-200px;color:rgba(0,75,55,.1);--o2:rgba(224,40,60,.16)" aria-hidden="true"><svg><use href="#o-mandala"/></svg></div>
-  <div class="wrap sec-in">
-    <div class="head center" data-reveal>
-      <span class="eyebrow"><svg aria-hidden="true"><use href="#o-shapla"/></svg>The big picture</span>
-      <h2 class="title">Your journey, <em>step by step</em></h2>
-      <svg class="flourish" viewBox="0 0 240 30" aria-hidden="true"><path d="M0 15H86M154 15H240" stroke="currentColor" stroke-width="1"/><path d="M0 19H70M170 19H240" stroke="currentColor" stroke-width=".6" stroke-dasharray="4 4"/><path d="M95 15l5-5 5 5-5 5zM135 15l5-5 5 5-5 5z" fill="var(--red)"/><use href="#o-shapla" x="106" y="1" width="28" height="24" style="color:var(--green);--o2:var(--red)"/></svg>
-      <p class="lede" style="margin-top:14px">Six stages from admission to settled. Each one links to the details further down.</p>
-    </div>
-    <div class="timeline">
-      <div class="tl" data-reveal="rise"><span class="when">3–6 months before</span><h3>Housing</h3>
-        <ul><li>Apply for on-campus housing early</li><li>Start an off-campus search</li><li><a href="#housing">Housing guide</a></li></ul></div>
-      <div class="tl" data-reveal="rise" style="--d:60ms"><span class="when">1–2 months before</span><h3>Paperwork</h3>
-        <ul><li>ISSS pre-arrival check-in</li><li>MMR vaccine proof</li><li>Register 9+ credits (grad)</li></ul></div>
-      <div class="tl" data-reveal="rise" style="--d:120ms"><span class="when">2–4 weeks before</span><h3>Tell us</h3>
-        <ul><li><a href="#request">Send your arrival details</a></li><li>Arrange a SIM / eSIM</li><li>Pack — <a href="#packing">see the list</a></li></ul></div>
-      <div class="tl" data-reveal="rise" style="--d:180ms"><span class="when">Arrival day</span><h3>Land at SLC</h3>
-        <ul><li>Airport Wi-Fi → message your pickup</li><li>First meal</li><li>Rest!</li></ul></div>
-      <div class="tl" data-reveal="rise" style="--d:240ms"><span class="when">First week</span><h3>Set up</h3>
-        <ul><li>ISSS post-arrival check-in</li><li>UCard, bank, phone plan</li><li>HR paperwork if TA/RA</li></ul></div>
-      <div class="tl" data-reveal="rise" style="--d:300ms"><span class="when">First month</span><h3>Settle in</h3>
-        <ul><li>SSN, TB test</li><li>First paycheck</li><li>State ID / licence</li></ul></div>
+<div class="stage" id="step-1">
+  <div class="stage-head">
+    <div class="wrap sh">
+      <span class="sh-num" aria-hidden="true">01</span>
+      <div>
+        <span class="sh-when">Step 1 of 6 · Right after admission</span>
+        <h2>Contact <em>BSAUU</em></h2>
+        <p>Say hello first. Tell us when you're coming and what you need, and we'll connect you with people in your department.</p>
+        <nav class="sh-sub" aria-label="In this step"><a href="#request">Tell us you’re coming</a><a href="#contact">Reach us</a><a href="#departments">Your department</a></nav>
+      </div>
     </div>
   </div>
-</section>
-
-<!-- ================================================================
-     REQUEST FORM — writes an email to the committee
-     ================================================================ -->
 <section id="request" class="section on-dark">
-  <div class="orn spin-slow" style="width:760px;height:760px;right:-380px;top:-160px;color:rgba(255,253,248,.08);--o2:rgba(244,42,65,.3)" aria-hidden="true"><svg><use href="#o-mandala"/></svg></div>
   <div class="wrap sec-in">
     <div class="head" data-reveal>
       <span class="eyebrow"><svg aria-hidden="true"><use href="#o-shapla"/></svg>Request help</span>
@@ -672,15 +776,124 @@ footer a:hover{color:#ff8a98}
     </div>
   </div>
 </section>
-
-<!-- ================================================================
-     BEFORE YOU FLY
-     ================================================================ -->
-<section id="before" class="section bg-paper jaali">
+<section id="contact" class="section jaali">
+  <div class="kantha top"></div>
+  <div class="wrap sec-in">
+    <div class="head center" data-reveal>
+      <span class="eyebrow"><svg aria-hidden="true"><use href="#o-shapla"/></svg>Contact for help</span>
+      <h2 class="title">We're <em>one message</em> away</h2>
+      <svg class="flourish" viewBox="0 0 240 30" aria-hidden="true"><path d="M0 15H86M154 15H240" stroke="currentColor" stroke-width="1"/><path d="M0 19H70M170 19H240" stroke="currentColor" stroke-width=".6" stroke-dasharray="4 4"/><path d="M95 15l5-5 5 5-5 5zM135 15l5-5 5 5-5 5z" fill="var(--red)"/><use href="#o-shapla" x="106" y="1" width="28" height="24" style="color:var(--green);--o2:var(--red)"/></svg>
+    </div>
+    <div class="contacts">
+      <a class="person" href="https://www.facebook.com/BSAUofU" target="_blank" rel="noopener" data-reveal="rise">
+        <div class="av"><i class="fab fa-facebook-f"></i></div><h3>Facebook</h3><p>Posts, events and messages — the quickest way to reach us</p>
+        <span class="btn btn-ghost btn-sm">BSAUofU <i class="fas fa-arrow-up-right-from-square" style="font-size:12px"></i></span>
+      </a>
+      <a class="person" href="mailto:bsauu.uofu@gmail.com" data-reveal="rise" style="--d:80ms">
+        <div class="av red"><i class="fas fa-envelope"></i></div><h3>Email</h3><p>Pickup requests and anything longer</p>
+        <span class="btn btn-red btn-sm">bsauu.uofu@gmail.com</span>
+      </a>
+      <a class="person" href="https://www.instagram.com/bsa_uofu_utah/" target="_blank" rel="noopener" data-reveal="rise" style="--d:160ms">
+        <div class="av"><i class="fab fa-instagram"></i></div><h3>Instagram</h3><p>Photos and reels from our events</p>
+        <span class="btn btn-ghost btn-sm">@bsa_uofu_utah <i class="fas fa-arrow-up-right-from-square" style="font-size:12px"></i></span>
+      </a>
+    </div>
+  </div>
+</section>
+<section id="departments" class="section jaali">
   <div class="kantha top"></div>
   <div class="wrap sec-in">
     <div class="head" data-reveal>
-      <span class="eyebrow"><svg aria-hidden="true"><use href="#o-shapla"/></svg>Before you fly</span>
+      <span class="eyebrow"><svg aria-hidden="true"><use href="#o-shapla"/></svg>Departmental info</span>
+      <h2 class="title">Ask someone from <em>your department</em></h2>
+      <svg class="flourish" viewBox="0 0 240 30" aria-hidden="true"><path d="M0 15H86M154 15H240" stroke="currentColor" stroke-width="1"/><path d="M0 19H70M170 19H240" stroke="currentColor" stroke-width=".6" stroke-dasharray="4 4"/><path d="M95 15l5-5 5 5-5 5zM135 15l5-5 5 5-5 5z" fill="var(--red)"/><use href="#o-shapla" x="106" y="1" width="28" height="24" style="color:var(--green);--o2:var(--red)"/></svg>
+      <p class="lede" style="margin-top:14px">Questions about advisors, courses, TA duties or labs are best answered by someone already there. Press <b>Ask</b> and we'll pass your question on.</p>
+    </div>
+    <div class="tbl-wrap" data-reveal>
+      <table class="tbl">
+        <thead><tr><th>Department</th><th>Who can help</th><th>Level</th><th></th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Chemistry</th><td>Abdullah Arafat · Md Alamgir Kabir</td><td>PhD</td><td><button type="button" class="chip dept-ask" data-dept="Chemistry"><i class="far fa-envelope"></i>Ask</button></td></tr>
+          <tr><th scope="row">Chemical Engineering</th><td>Wahidur Rahman</td><td>PhD</td><td><button type="button" class="chip dept-ask" data-dept="Chemical Engineering"><i class="far fa-envelope"></i>Ask</button></td></tr>
+          <tr><th scope="row">Computer Science</th><td>Shamit Fatin</td><td>PhD</td><td><button type="button" class="chip dept-ask" data-dept="Computer Science"><i class="far fa-envelope"></i>Ask</button></td></tr>
+          <tr><th scope="row">Electrical &amp; Computer Engineering</th><td>Shad Iqbal Pathan</td><td>Undergraduate</td><td><button type="button" class="chip dept-ask" data-dept="Electrical &amp; Computer Engineering"><i class="far fa-envelope"></i>Ask</button></td></tr>
+          <tr><th scope="row">Geology &amp; Geophysics</th><td>Faiyad H Rishal</td><td>PhD</td><td><button type="button" class="chip dept-ask" data-dept="Geology &amp; Geophysics"><i class="far fa-envelope"></i>Ask</button></td></tr>
+          <tr><th scope="row">Mechanical Engineering</th><td>Toushiqul Islam (Sizan)</td><td>PhD</td><td><button type="button" class="chip dept-ask" data-dept="Mechanical Engineering"><i class="far fa-envelope"></i>Ask</button></td></tr>
+          <tr><th scope="row">Nutrition &amp; Integrative Physiology</th><td>Md Shariful Islam</td><td>PhD</td><td><button type="button" class="chip dept-ask" data-dept="Nutrition &amp; Integrative Physiology"><i class="far fa-envelope"></i>Ask</button></td></tr>
+          <tr><th scope="row">Oncological Sciences</th><td>Mumtaz Shirin</td><td>PhD</td><td><button type="button" class="chip dept-ask" data-dept="Oncological Sciences"><i class="far fa-envelope"></i>Ask</button></td></tr>
+          <tr><th scope="row">Physics &amp; Astronomy</th><td>Arshe Alavee Aziz</td><td>PhD</td><td><button type="button" class="chip dept-ask" data-dept="Physics &amp; Astronomy"><i class="far fa-envelope"></i>Ask</button></td></tr>
+          <tr><th scope="row">Health &amp; Human Services</th><td>Monisha Deepta</td><td>—</td><td><button type="button" class="chip dept-ask" data-dept="Health &amp; Human Services"><i class="far fa-envelope"></i>Ask</button></td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="muted" style="margin-top:18px" data-reveal>Department not listed? <button type="button" class="chip dept-ask" data-dept=""><i class="far fa-envelope"></i>Email us</button> — we'll find a Bangladeshi student or alum in your field.</p>
+  </div>
+</section>
+  <div class="wrap next-step"><a href="#step-2"><span>Next · Step 2</span><b>I-20, visa &amp; housing</b><i class="fas fa-arrow-down"></i></a></div>
+</div>
+
+<!-- ================================================================
+     STEP 2 — 4–5 MONTHS BEFORE
+     ================================================================ -->
+<div class="stage" id="step-2">
+  <div class="stage-head">
+    <div class="wrap sh">
+      <span class="sh-num" aria-hidden="true">02</span>
+      <div>
+        <span class="sh-when">Step 2 of 6 · 4–5 months before arriving</span>
+        <h2>Paperwork &amp; <em>housing</em></h2>
+        <p>The slow, important part: I-20, SEVIS fee, visa interview, university check-in, and a place to live.</p>
+        <nav class="sh-sub" aria-label="In this step"><a href="#i20">I-20 &amp; SEVIS</a><a href="#visa">Visa interview</a><a href="#before">ISSS, health &amp; courses</a><a href="#housing">Find housing</a></nav>
+      </div>
+    </div>
+  </div>
+<section id="i20" class="section jaali">
+  <div class="wrap sec-in">
+    <div class="head" data-reveal>
+      <span class="eyebrow"><svg aria-hidden="true"><use href="#o-shapla"/></svg>Your I-20</span>
+      <h2 class="title">Get your <em>I-20</em> and pay SEVIS</h2>
+      <svg class="flourish" viewBox="0 0 240 30" aria-hidden="true"><path d="M0 15H86M154 15H240" stroke="currentColor" stroke-width="1"/><path d="M0 19H70M170 19H240" stroke="currentColor" stroke-width=".6" stroke-dasharray="4 4"/><path d="M95 15l5-5 5 5-5 5zM135 15l5-5 5 5-5 5z" fill="var(--red)"/><use href="#o-shapla" x="106" y="1" width="28" height="24" style="color:var(--green);--o2:var(--red)"/></svg>
+      <p class="lede" style="margin-top:14px">The I-20 is the form from the University that proves you are admitted and funded. You need it before you can even book a visa interview.</p>
+    </div>
+    <div class="steps">
+      <div class="step"><div><h3>Send your documents to the U</h3>
+        <p>After you accept your offer, the University asks for a copy of your passport and proof of funding (a bank statement, sponsor letter, or your TA/RA offer letter). Upload them as soon as you can, then watch your email and <a class="ext" href="https://isss.utah.edu/" target="_blank" rel="noopener">ISSS / UAtlas</a> for your I-20.</p></div></div>
+      <div class="step"><div><h3>Check it and sign it</h3>
+        <p>Your name and date of birth must match your passport <b>exactly</b>. Check the program start date too. Print the I-20 and sign page 1 in ink. If anything is wrong, ask for a corrected one now, not at the embassy.</p></div></div>
+      <div class="step"><div><h3>Pay the SEVIS I-901 fee</h3>
+        <p>Pay online at <a class="ext" href="https://www.fmjfee.com/" target="_blank" rel="noopener">fmjfee.com</a> with the SEVIS ID printed at the top of your I-20 (it starts with <b>N00</b>). Pay a few days before your interview and print the receipt.</p></div></div>
+    </div>
+    <div class="note tip"><i class="fas fa-lightbulb"></i><span>Keep a PDF of every document in Google Drive as well as on paper. You will need them again for the visa, the airport, the bank and your SSN.</span></div>
+  </div>
+</section>
+<section id="visa" class="section jaali">
+  <div class="wrap sec-in">
+    <div class="head" data-reveal>
+      <span class="eyebrow"><svg aria-hidden="true"><use href="#o-shapla"/></svg>Visa interview</span>
+      <h2 class="title">Your F-1 visa <em>interview</em> in Dhaka</h2>
+      <svg class="flourish" viewBox="0 0 240 30" aria-hidden="true"><path d="M0 15H86M154 15H240" stroke="currentColor" stroke-width="1"/><path d="M0 19H70M170 19H240" stroke="currentColor" stroke-width=".6" stroke-dasharray="4 4"/><path d="M95 15l5-5 5 5-5 5zM135 15l5-5 5 5-5 5z" fill="var(--red)"/><use href="#o-shapla" x="106" y="1" width="28" height="24" style="color:var(--green);--o2:var(--red)"/></svg>
+      <p class="lede" style="margin-top:14px">Book early. Interview slots for the summer fill up fast, so start as soon as your I-20 arrives.</p>
+    </div>
+    <div class="steps">
+      <div class="step"><div><h3>Fill in the DS-160</h3>
+        <p>The online visa application at <a class="ext" href="https://ceac.state.gov/genniv/" target="_blank" rel="noopener">ceac.state.gov</a>. Upload a recent photo, then print the confirmation page with the barcode.</p></div></div>
+      <div class="step"><div><h3>Pay the visa fee and book your interview</h3>
+        <p>Interviews are at the U.S. Embassy in Dhaka. Follow the official steps on the <a class="ext" href="https://bd.usembassy.gov/visas/" target="_blank" rel="noopener">Embassy's visa page</a> and check fees on <a class="ext" href="https://travel.state.gov/content/travel/en/us-visas/study/student-visa.html" target="_blank" rel="noopener">travel.state.gov</a>. Use official sites only: no agent can guarantee you a slot.</p></div></div>
+      <div class="step"><div><h3>Prepare your folder</h3>
+        <ul><li>Passport, valid for at least six months beyond your stay</li><li>Signed I-20, DS-160 confirmation and SEVIS receipt</li><li>Appointment letter</li><li>Admission letter and funding or TA/RA letter, bank statements</li><li>Transcripts, certificates and test scores</li></ul></div></div>
+      <div class="step"><div><h3>Go to the interview</h3>
+        <p>Answers are short. Know what you will study, why Utah, who pays, and your plans after the degree. Speak in your own words, not memorised lines.</p></div></div>
+      <div class="step"><div><h3>After the interview</h3>
+        <p>If approved, your passport comes back with the visa in a few days. If you get a 221(g) slip (administrative processing), tell your department and ISSS right away, because you may need to delay your start. And <a href="#request">tell us</a> either way.</p></div></div>
+    </div>
+    <div class="note warn"><i class="fas fa-triangle-exclamation"></i><span><b>Timing rule:</b> on an initial F-1 visa you can enter the US <b>no earlier than 30 days before</b> the program start date on your I-20. Plan your flight around that.</span></div>
+  </div>
+</section>
+<section id="before" class="section jaali">
+  <div class="kantha top"></div>
+  <div class="wrap sec-in">
+    <div class="head" data-reveal>
+      <span class="eyebrow"><svg aria-hidden="true"><use href="#o-shapla"/></svg>University paperwork</span>
       <h2 class="title">Sort these out <em>from home</em></h2>
       <svg class="flourish" viewBox="0 0 240 30" aria-hidden="true"><path d="M0 15H86M154 15H240" stroke="currentColor" stroke-width="1"/><path d="M0 19H70M170 19H240" stroke="currentColor" stroke-width=".6" stroke-dasharray="4 4"/><path d="M95 15l5-5 5 5-5 5zM135 15l5-5 5 5-5 5z" fill="var(--red)"/><use href="#o-shapla" x="106" y="1" width="28" height="24" style="color:var(--green);--o2:var(--red)"/></svg>
     </div>
@@ -693,22 +906,6 @@ footer a:hover{color:#ff8a98}
           <li><b>Post-arrival</b> — after you land: US address, I-94, emergency contact.</li>
         </ul>
         <p class="muted" style="font-size:14.5px">A missing check-in puts a hold on your record and blocks registration — and you need it before ISSS can help with your SSN.</p>
-      </div>
-      <div class="card kanthaed" data-reveal="rise" style="--d:80ms">
-        <div class="card-top"><span class="res-ic g"><i class="fas fa-mobile-screen"></i></span><h3>Phone &amp; SIM</h3></div>
-        <p>All US airports have free Wi-Fi, so you can message your pickup person as soon as you land.</p>
-        <ul>
-          <li>If your phone supports <b>eSIM</b>, buy a plan before you fly and switch it on at the airport.</li>
-          <li>Need a physical SIM? We can have one waiting — tick it on the form.</li>
-          <li>Popular: <b>Mint Mobile</b> (cheapest, most new students), Google Fi, Tello, H2O, Ultra, or the big three — Verizon, T-Mobile, AT&amp;T.</li>
-        </ul>
-        <p class="muted" style="font-size:14.5px">Check your handset is unlocked and works on US networks.</p>
-      </div>
-      <div class="card kanthaed" data-reveal="rise" style="--d:160ms">
-        <div class="card-top"><span class="res-ic r"><i class="fas fa-plane-arrival"></i></span><h3>Arrival &amp; pickup</h3></div>
-        <p>You'll land at <a class="ext" href="https://www.google.com/maps/search/?api=1&amp;query=Salt+Lake+City+International+Airport" target="_blank" rel="noopener">Salt Lake City International (SLC)</a>. We'll do our best to have someone meet you — <a href="#request">send us your flight details</a> and stay in touch with your pickup person.</p>
-        <p>If we can't find a driver, use <b>Uber</b> or <b>Lyft</b>. They don't take cash, so carry a card that works internationally (a dual-currency card from your Bangladeshi bank).</p>
-        <p class="muted" style="font-size:14.5px">Campus is about 20–25 minutes from the airport by car.</p>
       </div>
       <div class="card kanthaed" data-reveal="rise">
         <div class="card-top"><span class="res-ic g"><i class="fas fa-syringe"></i></span><h3>Health records</h3></div>
@@ -723,199 +920,11 @@ footer a:hover{color:#ff8a98}
         <p>Graduate students must register for <b>at least 9 credits</b> — it activates your UCard, counts as full-time for your visa, and is needed for the SSN letter.</p>
         <p>Not sure what to take? Ask your advisor or grad coordinator; you can usually change courses for a few weeks after classes start.</p>
       </div>
-      <div class="card kanthaed" data-reveal="rise" style="--d:160ms">
-        <div class="card-top"><span class="res-ic g"><i class="fas fa-credit-card"></i></span><h3>Money &amp; cards</h3></div>
-        <ul>
-          <li>Get a <b>dual-currency (international) card</b> from your Bangladeshi bank — for Uber, Airbnb and your first shopping.</li>
-          <li>Carry the rest as cash endorsed on your passport; declare it if it's over $10,000.</li>
-          <li>Plan for about two months of costs before pay settles in — <a href="#money">use the calculator</a>.</li>
-        </ul>
-      </div>
     </div>
   </div>
 </section>
-
-<!-- ================================================================
-     MONEY TO BRING
-     ================================================================ -->
-<section id="money" class="section bg-paper jaali">
+<section id="housing" class="section jaali">
   <div class="kantha top"></div>
-  <div class="wrap sec-in">
-    <div class="head" data-reveal>
-      <span class="eyebrow"><svg aria-hidden="true"><use href="#o-shapla"/></svg>Money</span>
-      <h2 class="title">How much should <em>you bring?</em></h2>
-      <svg class="flourish" viewBox="0 0 240 30" aria-hidden="true"><path d="M0 15H86M154 15H240" stroke="currentColor" stroke-width="1"/><path d="M0 19H70M170 19H240" stroke="currentColor" stroke-width=".6" stroke-dasharray="4 4"/><path d="M95 15l5-5 5 5-5 5zM135 15l5-5 5 5-5 5z" fill="var(--red)"/><use href="#o-shapla" x="106" y="1" width="28" height="24" style="color:var(--green);--o2:var(--red)"/></svg>
-      <p class="lede" style="margin-top:14px">Your first paycheck can take three to six weeks to arrive — longer if paperwork is late. Bring enough to cover a deposit, setting up, and about two months of living. Change the numbers to match your plans.</p>
-    </div>
-
-    <div class="calc">
-      <div class="card" data-reveal="rise">
-        <h3 style="margin-bottom:6px">Your numbers</h3>
-        <p class="muted" style="font-size:14.5px">Defaults are for a single student sharing a 2-bedroom near campus (average rent ≈ $1,575, so ≈ $790 each — Zumper, Oct 2026).</p>
-        <div class="calc-in" id="calc">
-          <div class="cin"><label for="cRent">Rent — your share, per month</label><div class="money"><input class="in" id="cRent" type="number" min="0" step="10" value="790"></div></div>
-          <div class="cin"><label for="cDeposit">Security deposit <small>usually about one month's rent</small></label><div class="money"><input class="in" id="cDeposit" type="number" min="0" step="10" value="790"></div></div>
-          <div class="cin"><label for="cFood">Groceries &amp; food, per month</label><div class="money"><input class="in" id="cFood" type="number" min="0" step="10" value="320"></div></div>
-          <div class="cin"><label for="cBills">Phone, internet &amp; utilities share, per month</label><div class="money"><input class="in" id="cBills" type="number" min="0" step="5" value="90"></div></div>
-          <div class="cin"><label for="cMonths">Months to cover before pay settles in <small>2 is safe; 3 if self-funded</small></label><div class="unit"><input class="in" id="cMonths" type="number" min="1" max="12" step="1" value="2"></div></div>
-          <div class="cin"><label for="cSetup">Setting up: bedding, kitchen, furniture</label><div class="money"><input class="in" id="cSetup" type="number" min="0" step="10" value="450"></div></div>
-          <div class="cin"><label for="cWinter">Winter clothes</label><div class="money"><input class="in" id="cWinter" type="number" min="0" step="10" value="200"></div></div>
-          <div class="cin"><label for="cTemp">Airbnb / hotel before your lease <small>nights × about $90</small></label><div class="money"><input class="in" id="cTemp" type="number" min="0" step="10" value="0"></div></div>
-          <div class="cin"><label for="cBuffer">Emergency buffer</label><div class="money"><input class="in" id="cBuffer" type="number" min="0" step="10" value="300"></div></div>
-        </div>
-      </div>
-
-      <div data-reveal="rise" style="--d:100ms">
-        <div class="result">
-          <p class="eyebrow" style="margin-bottom:10px"><svg aria-hidden="true"><use href="#o-shapla"/></svg>Bring about</p>
-          <table id="calcOut"></table>
-          <div class="formula" id="calcFormula"></div>
-        </div>
-        <div class="card" style="margin-top:22px">
-          <h3 style="font-size:1.4rem">When does the first paycheck come? <span class="tag">TA / RA</span></h3>
-          <p style="font-size:15.5px">University of Utah pays graduate assistants twice a month: work from the <b>1st–15th</b> is paid on the <b>22nd</b>; work from the <b>16th–end of month</b> is paid on the <b>7th</b> of the next month. For a typical fall start on August 16:</p>
-          <div class="paytl">
-            <div class="pt"><i class="fas fa-plane"></i><b>Early Aug</b><span>you land</span></div>
-            <div class="pt"><i class="fas fa-briefcase"></i><b>Aug 16</b><span>contract starts</span></div>
-            <div class="pt red"><i class="fas fa-dollar-sign"></i><b>Sep 7</b><span>first pay — if HR paperwork is done</span></div>
-            <div class="pt"><i class="fas fa-rotate"></i><b>Sep 22</b><span>then every 7th &amp; 22nd</span></div>
-          </div>
-          <p class="muted" style="font-size:14px;margin-top:18px">Rent for August and September, plus the deposit, is usually due before Sep 7. If your I-9 or direct deposit is late, the first payment slips to the next pay day — so plan for at least two months.</p>
-        </div>
-        <div class="note tip"><i class="fas fa-lightbulb"></i><span>Carry part as cash endorsed on your passport and part on a dual-currency (international) card from your Bangladeshi bank. Deposit the cash in a US account in your first week — cash isn't welcome in many shops.</span></div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- ================================================================
-     FIRST WEEKS
-     ================================================================ -->
-<section id="first-weeks" class="section bg-ivory jaali">
-  <div class="kantha top"></div>
-  <div class="orn spin-rev" style="width:640px;height:640px;right:-320px;top:80px;color:rgba(0,75,55,.08);--o2:rgba(224,40,60,.14)" aria-hidden="true"><svg><use href="#o-mandala"/></svg></div>
-  <div class="wrap sec-in">
-    <div class="head" data-reveal>
-      <span class="eyebrow"><svg aria-hidden="true"><use href="#o-shapla"/></svg>After you land</span>
-      <h2 class="title">Your first <em>two weeks</em></h2>
-      <svg class="flourish" viewBox="0 0 240 30" aria-hidden="true"><path d="M0 15H86M154 15H240" stroke="currentColor" stroke-width="1"/><path d="M0 19H70M170 19H240" stroke="currentColor" stroke-width=".6" stroke-dasharray="4 4"/><path d="M95 15l5-5 5 5-5 5zM135 15l5-5 5 5-5 5z" fill="var(--red)"/><use href="#o-shapla" x="106" y="1" width="28" height="24" style="color:var(--green);--o2:var(--red)"/></svg>
-      <p class="lede" style="margin-top:14px">Do these roughly in order — each step unlocks the next. Tick them off as you go; ticks are saved on this device.</p>
-    </div>
-    <div class="steps" id="weekSteps">
-      <div class="step" data-reveal="rise"><label class="tick"><input type="checkbox" data-step="1"> Done</label><div>
-        <h3>Finish the ISSS post-arrival check-in</h3>
-        <p>In <a class="ext" href="https://isss.utah.edu/new-students/immigration-check-in.php" target="_blank" rel="noopener">UAtlas → Requests → Immigration Check-in</a>: add your US address, upload your I-94 (download it free at <a class="ext" href="https://i94.cbp.dhs.gov/" target="_blank" rel="noopener">i94.cbp.dhs.gov</a>) and an emergency contact. ISSS is in the Union Building, Room 410 · 801-581-8876.</p>
-      </div></div>
-      <div class="step" data-reveal="rise"><label class="tick"><input type="checkbox" data-step="2"> Done</label><div>
-        <h3>Get your UCard</h3>
-        <p>The UCard is your student ID, library card <b>and free transit pass</b>. The U is mobile-first: upload your photo on the <a class="ext" href="https://ucard.utah.edu/" target="_blank" rel="noopener">UCard website</a> (approval takes 24–48 h) and add the card to your phone. Prefer plastic? Visit the UCard Office, <a class="ext" href="https://www.google.com/maps/search/?api=1&amp;query=A.+Ray+Olpin+University+Union+University+of+Utah" target="_blank" rel="noopener">Olpin Union, Room 158</a>, Mon–Fri 8 am–5 pm, with your passport.</p>
-        <p class="muted" style="font-size:14.5px">It only works for transit once you're enrolled for the current semester.</p>
-      </div></div>
-      <div class="step" data-reveal="rise"><label class="tick"><input type="checkbox" data-step="3"> Done</label><div>
-        <h3>Get a phone plan</h3>
-        <p>If you're on our temporary SIM, choose your own plan before it runs out — see <a href="#before">Phone &amp; SIM</a>.</p>
-      </div></div>
-      <div class="step" data-reveal="rise"><label class="tick"><input type="checkbox" data-step="4"> Done</label><div>
-        <h3>Open a bank account</h3>
-        <p>Deposit your cash and get a debit card. Several banks open accounts without an SSN — see <a href="#banks">banks near campus</a> for where to go and what to bring.</p>
-      </div></div>
-      <div class="step" data-reveal="rise"><label class="tick"><input type="checkbox" data-step="5"> Done</label><div>
-        <h3>TA or RA? Start your HR paperwork</h3>
-        <p>I-9 in person, W-4, direct deposit and GLACIER — so your first paycheck isn't delayed. Full steps in <a href="#ta-ra">TA / RA steps</a>.</p>
-      </div></div>
-      <div class="step" data-reveal="rise"><label class="tick"><input type="checkbox" data-step="6"> Done</label><div>
-        <h3>Apply for your Social Security Number</h3>
-        <p>Needed for work. Once you've done the post-arrival check-in and are enrolled full-time, request the SSN letter through UAtlas — <a href="#ta-ra">steps here</a>. Office: <a class="ext" href="https://www.google.com/maps/search/?api=1&amp;query=Social+Security+Administration+175+E+400+S+Salt+Lake+City+UT" target="_blank" rel="noopener">Social Security Administration, 175 E 400 S, Suite 500</a> — easy by TRAX.</p>
-      </div></div>
-      <div class="step" data-reveal="rise"><label class="tick"><input type="checkbox" data-step="7"> Done</label><div>
-        <h3>TB test &amp; health portal</h3>
-        <p>Book a TB test at the <a href="#health">Student Health Center</a> (about $10) and fill in the TB Risk Assessment in your patient portal. Upload your MMR record if you haven't.</p>
-      </div></div>
-      <div class="step" data-reveal="rise"><label class="tick"><input type="checkbox" data-step="8"> Done</label><div>
-        <h3>Learn to get around</h3>
-        <p>TRAX, buses, campus shuttles and SafeRide — <a href="#transit">how to use them</a>. Then come and find us at the next event!</p>
-      </div></div>
-    </div>
-  </div>
-</section>
-
-<!-- ================================================================
-     TA / RA
-     ================================================================ -->
-<section id="ta-ra" class="section bg-paper jaali">
-  <div class="kantha top"></div>
-  <div class="wrap sec-in">
-    <div class="head" data-reveal>
-      <span class="eyebrow"><svg aria-hidden="true"><use href="#o-shapla"/></svg>PhD &amp; MS on a TA / RA</span>
-      <h2 class="title">Getting set up <em>to be paid</em></h2>
-      <svg class="flourish" viewBox="0 0 240 30" aria-hidden="true"><path d="M0 15H86M154 15H240" stroke="currentColor" stroke-width="1"/><path d="M0 19H70M170 19H240" stroke="currentColor" stroke-width=".6" stroke-dasharray="4 4"/><path d="M95 15l5-5 5 5-5 5zM135 15l5-5 5 5-5 5z" fill="var(--red)"/><use href="#o-shapla" x="106" y="1" width="28" height="24" style="color:var(--green);--o2:var(--red)"/></svg>
-      <p class="lede" style="margin-top:14px">Your department's grad coordinator is your guide — but this is the usual order. Tap a step to open it.</p>
-    </div>
-
-    <div data-reveal>
-      <details class="acc" open><summary><span class="n">1</span>Before you arrive<span class="when">Pre-arrival</span></summary><div class="body">
-        <ul>
-          <li>Accept your offer and keep the <b>offer letter</b> — you'll need it for HR and the SSN.</li>
-          <li>Complete the ISSS <b>pre-arrival</b> check-in in UAtlas.</li>
-          <li>Register for <b>at least 9 credits</b>. Your tuition benefit covers up to 12 graduate credits, but your department must submit a <b>Tuition Benefit</b> form each semester, and you accept it in Campus Information Services — miss it and you can be charged tuition.</li>
-          <li>Ask your grad coordinator for the department's <b>new-hire paperwork</b> list and how to book your I-9 appointment.</li>
-        </ul></div></details>
-
-      <details class="acc"><summary><span class="n">2</span>Check in, UCard, enrolment<span class="when">Days 1–3</span></summary><div class="body">
-        <ul>
-          <li>Finish the ISSS <b>post-arrival</b> check-in (address, I-94).</li>
-          <li>Meet your grad coordinator / advisor; get your UCard; confirm you're registered full-time.</li>
-          <li>Change your default Campus Information Services (CIS) password and log in to <b>Employee Self Service</b>.</li>
-        </ul></div></details>
-
-      <details class="acc"><summary><span class="n">3</span>HR paperwork — I-9, W-4, direct deposit<span class="when">Before your start date</span></summary><div class="body">
-        <ul>
-          <li><b>Form I-9</b> — in person, with <b>original</b> documents (photocopies aren't accepted). For F-1 students this is usually your passport + I-20 + I-94.</li>
-          <li>In <b>Employee Self Service → Payroll, Taxes and Salary</b>: fill your <b>W-4</b>, choose electronic W-2, and set up <b>direct deposit</b> to your new US account. Without direct deposit a paper cheque is mailed to your CIS address.</li>
-          <li>Finish any trainings your department assigns (TA training, lab safety, etc.).</li>
-        </ul>
-        <div class="note tip"><i class="fas fa-calendar-check"></i><span>Paid twice a month: 1st–15th on the <b>22nd</b>, 16th–end on the <b>7th</b>. A late I-9 or direct deposit pushes your first pay to the next date — see <a href="#money">money</a>.</span></div>
-      </div></details>
-
-      <details class="acc"><summary><span class="n">4</span>Taxes for nonresidents — GLACIER<span class="when">First weeks</span></summary><div class="body">
-        <p>As a nonresident alien you'll be invited to complete a <b>GLACIER</b> tax review. It decides whether a tax treaty applies (with Form 8233 if so) and sets up your FICA exemption — F-1 students are generally exempt from Social Security/Medicare tax for their first 5 calendar years, as long as you're enrolled.</p>
-        <p>Nonresident W-4s are always filed as <b>Single</b> with no extra allowances. Questions: University Tax Services, <a href="https://financialservices.utah.edu/tax-services/foreign-nationals/employee-compensation/" class="ext" target="_blank" rel="noopener">financialservices.utah.edu</a> · 801-581-6976.</p>
-        <p class="muted" style="font-size:14.5px">Every spring, all F-1 students file Form 8843 — and a 1040-NR if you earned income. ISSS shares free nonresident tax software each year.</p>
-      </div></details>
-
-      <details class="acc"><summary><span class="n">5</span>Social Security Number<span class="when">After check-in &amp; enrolment</span></summary><div class="body">
-        <ol>
-          <li>Download ISSS's <a class="ext" href="https://isss.utah.edu/forms-publications/documents/f-1/on-campus-employment-offer-letter-for-social-security-number-application-and-instructions.pdf" target="_blank" rel="noopener">On-Campus Employment Offer Letter for SSN Application</a>. Your department / HR fills in the top part.</li>
-          <li>Submit it in <b>UAtlas</b> (“Social Security Number Application Letter for On-Campus Employment” e-form). Processing takes up to <b>10 business days</b>.</li>
-          <li>When ISSS emails your umail, take the <b>original</b> form to ISSS (Union 410) for a signature.</li>
-          <li>Fill the SS-5 application online at <a class="ext" href="https://www.ssa.gov/number-card/request-number-first-time" target="_blank" rel="noopener">ssa.gov</a> and book an appointment.</li>
-          <li>Bring to the <a class="ext" href="https://www.google.com/maps/search/?api=1&amp;query=Social+Security+Administration+175+E+400+S+Salt+Lake+City+UT" target="_blank" rel="noopener">Social Security office (175 E 400 S, Suite 500)</a>: the signed letter, passport (and old passport if it holds your visa), I-20, I-94, and your SS-5 confirmation.</li>
-          <li>Your card arrives by post in a few weeks — give the number to HR and your bank.</li>
-        </ol>
-      </div></details>
-
-      <details class="acc"><summary><span class="n">6</span>Health insurance &amp; TB test<span class="when">First month</span></summary><div class="body">
-        <ul>
-          <li>TA/RAs on a tuition benefit get <b>GSHIP</b> — the Graduate School pays 100% of the single-student premium and enrols you; don't buy a plan yourself. (Spouse/children aren't subsidised.)</li>
-          <li>Take the TB test at the Student Health Center after you arrive.</li>
-        </ul></div></details>
-
-      <details class="acc"><summary><span class="n">7</span>Keep it going<span class="when">Every semester</span></summary><div class="body">
-        <ul>
-          <li>Stay enrolled (9+ credits) — your FICA exemption and tuition benefit depend on it, including in summer if you're paid.</li>
-          <li>RAs on grants: complete <b>effort reporting</b> (ePAR) when prompted each quarter.</li>
-          <li>Keep your I-20 signed for travel and tell ISSS when you move house.</li>
-        </ul></div></details>
-    </div>
-  </div>
-</section>
-
-<!-- ================================================================
-     HOUSING
-     ================================================================ -->
-<section id="housing" class="section bg-ivory jaali">
-  <div class="kantha top"></div>
-  <div class="orn spin-slow" style="width:560px;height:560px;left:-280px;top:120px;color:rgba(224,40,60,.08);--o2:rgba(0,75,55,.15)" aria-hidden="true"><svg><use href="#o-mandala"/></svg></div>
   <div class="wrap sec-in">
     <div class="head" data-reveal>
       <span class="eyebrow"><svg aria-hidden="true"><use href="#o-shapla"/></svg>Housing</span>
@@ -1054,63 +1063,337 @@ footer a:hover{color:#ff8a98}
     </div>
   </div>
 </section>
+  <div class="wrap next-step"><a href="#step-3"><span>Next · Step 3</span><b>Shop, pack &amp; money</b><i class="fas fa-arrow-down"></i></a></div>
+</div>
 
 <!-- ================================================================
-     GETTING AROUND
+     STEP 3 — 1 MONTH BEFORE
      ================================================================ -->
-<section id="transit" class="section bg-paper jaali">
-  <div class="kantha top"></div>
+<div class="stage" id="step-3">
+  <div class="stage-head">
+    <div class="wrap sh">
+      <span class="sh-num" aria-hidden="true">03</span>
+      <div>
+        <span class="sh-when">Step 3 of 6 · 1 month before</span>
+        <h2>Shop, pack <em>&amp; plan money</em></h2>
+        <p>Book the flight, sort your phone and cards, work out how much money to bring, and pack.</p>
+        <nav class="sh-sub" aria-label="In this step"><a href="#prep">Flight &amp; phone</a><a href="#money">Money to bring</a><a href="#packing">Packing list</a></nav>
+      </div>
+    </div>
+  </div>
+<section id="prep" class="section jaali">
   <div class="wrap sec-in">
     <div class="head" data-reveal>
-      <span class="eyebrow"><svg aria-hidden="true"><use href="#o-shapla"/></svg>Getting around</span>
-      <h2 class="title">TRAX and buses are <em>free</em> with your UCard</h2>
+      <span class="eyebrow"><svg aria-hidden="true"><use href="#o-shapla"/></svg>Plan the trip</span>
+      <h2 class="title">Flight, phone <em>and money</em></h2>
       <svg class="flourish" viewBox="0 0 240 30" aria-hidden="true"><path d="M0 15H86M154 15H240" stroke="currentColor" stroke-width="1"/><path d="M0 19H70M170 19H240" stroke="currentColor" stroke-width=".6" stroke-dasharray="4 4"/><path d="M95 15l5-5 5 5-5 5zM135 15l5-5 5 5-5 5z" fill="var(--red)"/><use href="#o-shapla" x="106" y="1" width="28" height="24" style="color:var(--green);--o2:var(--red)"/></svg>
     </div>
-
-    <div class="grid g2">
-      <div class="card kanthaed" data-reveal="rise">
-        <div class="card-top"><span class="res-ic r"><i class="fas fa-train-subway"></i></span><h3>UTA — TRAX, buses &amp; more</h3></div>
-        <p>Once you're enrolled, your UCard is your transit pass for <b>buses, TRAX, FrontRunner, S-Line and UTA On Demand</b> (not ski buses). Schedules and maps: <a class="ext" href="https://www.rideuta.com/" target="_blank" rel="noopener">rideuta.com</a> · <a class="ext" href="https://rideuta.com/Fares-And-Passes/Pass-Programs/UTA-School-Pass-Programs/University-of-Utah" target="_blank" rel="noopener">U of U pass details</a>.</p>
-        <div class="note warn"><i class="fas fa-id-card"></i><span><b>Tap on and tap off — every ride.</b> On TRAX tap your UCard at the reader on the platform before boarding and again when you get off; on buses tap by the door when you get on and when you get off.</span></div>
-        <p style="margin-top:16px">Before your UCard works, pay a regular fare. On a bus, pull the cord above the window before your stop — buses only stop when asked. TRAX stops at every station.</p>
+    <div class="grid g3">
+      <div class="card kanthaed">
+        <div class="card-top"><span class="res-ic r"><i class="fas fa-plane-departure"></i></span><h3>Book your flight</h3></div>
+        <ul>
+          <li>Fly into <b>Salt Lake City (SLC)</b>. Most routes from Dhaka connect through Doha, Dubai or Istanbul and then a US city.</li>
+          <li>Aim to land <b>1–2 weeks before orientation</b>, never more than 30 days before your I-20 start date.</li>
+          <li>Check your baggage allowance. Many airlines to the US allow two 23 kg bags.</li>
+        </ul>
+        <p class="muted" style="font-size:14.5px">Booked? <a href="#request">Send us your flight details</a> so we can plan your pickup.</p>
       </div>
       <div class="card kanthaed" data-reveal="rise" style="--d:80ms">
-        <div class="card-top"><span class="res-ic g"><i class="fas fa-bus"></i></span><h3>On campus</h3></div>
+        <div class="card-top"><span class="res-ic g"><i class="fas fa-mobile-screen"></i></span><h3>Phone &amp; SIM</h3></div>
+        <p>All US airports have free Wi-Fi, so you can message your pickup person as soon as you land.</p>
         <ul>
-          <li><b>Campus shuttles</b> — free, no tap needed. Routes and live tracking at <a class="ext" href="https://www.uofubus.com/" target="_blank" rel="noopener">uofubus.com</a> or the <b>TransLoc</b> app. Weekdays only; limited routes after 6 pm.</li>
-          <li><b>SafeRide</b> — a free evening ride between campus locations (weekdays, roughly 6 pm–12:30 am). Book it in TransLoc → <b>OnDemand</b>. Great after late lab work.</li>
-          <li>Ask the shuttle driver if you're unsure of your stop — they're friendly.</li>
+          <li>If your phone supports <b>eSIM</b>, buy a plan before you fly and switch it on at the airport.</li>
+          <li>Need a physical SIM? We can have one waiting — tick it on the form.</li>
+          <li>Popular: <b>Mint Mobile</b> (cheapest, most new students), Google Fi, Tello, H2O, Ultra, or the big three — Verizon, T-Mobile, AT&amp;T.</li>
         </ul>
-        <p class="muted" style="font-size:14.5px">Handy apps: <b>Transit</b> (live UTA times), <b>TransLoc</b> (shuttles), Google Maps, Apple Maps.</p>
+        <p class="muted" style="font-size:14.5px">Check your handset is unlocked and works on US networks.</p>
       </div>
-    </div>
-
-    <h3 style="font-size:1.7rem;margin:50px 0 18px" data-reveal>Find any bus or TRAX in three taps</h3>
-    <div class="grid g2">
-      <div class="card" data-reveal="rise">
-        <h4 style="margin-top:0"><i class="fab fa-google" style="color:var(--red)"></i> Google Maps</h4>
-        <div class="howto">
-          <div class="h"><b><span>1</span>Search</b><p>Type where you're going, e.g. “Walmart”, and tap <b>Directions</b>.</p></div>
-          <div class="h"><b><span>2</span>Transit</b><p>Tap the <b>train icon</b> to see bus and TRAX options.</p></div>
-          <div class="h"><b><span>3</span>Follow</b><p>Pick a route — it shows the stop, the line number and when to get off.</p></div>
-        </div>
-      </div>
-      <div class="card" data-reveal="rise" style="--d:80ms">
-        <h4 style="margin-top:0"><i class="fab fa-apple" style="color:var(--green)"></i> Apple Maps</h4>
-        <div class="howto">
-          <div class="h"><b><span>1</span>Search</b><p>Search the place, tap it, then tap the <b>directions</b> button.</p></div>
-          <div class="h"><b><span>2</span>Transit</b><p>Choose <b>Transit</b> at the top instead of Drive.</p></div>
-          <div class="h"><b><span>3</span>Go</b><p>Tap <b>Go</b> for step-by-step directions and live times.</p></div>
-        </div>
+      <div class="card kanthaed" data-reveal="rise" style="--d:160ms">
+        <div class="card-top"><span class="res-ic g"><i class="fas fa-credit-card"></i></span><h3>Money &amp; cards</h3></div>
+        <ul>
+          <li>Get a <b>dual-currency (international) card</b> from your Bangladeshi bank — for Uber, Airbnb and your first shopping.</li>
+          <li>Carry the rest as cash endorsed on your passport; declare it if it's over $10,000.</li>
+          <li>Plan for about two months of costs before pay settles in — <a href="#money">use the calculator</a>.</li>
+        </ul>
       </div>
     </div>
   </div>
 </section>
+<section id="money" class="section jaali">
+  <div class="kantha top"></div>
+  <div class="wrap sec-in">
+    <div class="head" data-reveal>
+      <span class="eyebrow"><svg aria-hidden="true"><use href="#o-shapla"/></svg>Money</span>
+      <h2 class="title">How much should <em>you bring?</em></h2>
+      <svg class="flourish" viewBox="0 0 240 30" aria-hidden="true"><path d="M0 15H86M154 15H240" stroke="currentColor" stroke-width="1"/><path d="M0 19H70M170 19H240" stroke="currentColor" stroke-width=".6" stroke-dasharray="4 4"/><path d="M95 15l5-5 5 5-5 5zM135 15l5-5 5 5-5 5z" fill="var(--red)"/><use href="#o-shapla" x="106" y="1" width="28" height="24" style="color:var(--green);--o2:var(--red)"/></svg>
+      <p class="lede" style="margin-top:14px">Your first paycheck can take three to six weeks to arrive — longer if paperwork is late. Bring enough to cover a deposit, setting up, and about two months of living. Change the numbers to match your plans.</p>
+    </div>
+
+    <div class="calc">
+      <div class="card" data-reveal="rise">
+        <h3 style="margin-bottom:6px">Your numbers</h3>
+        <p class="muted" style="font-size:14.5px">Defaults are for a single student sharing a 2-bedroom near campus (average rent ≈ $1,575, so ≈ $790 each — Zumper, Oct 2026).</p>
+        <div class="calc-in" id="calc">
+          <div class="cin"><label for="cRent">Rent — your share, per month</label><div class="money"><input class="in" id="cRent" type="number" min="0" step="10" value="790"></div></div>
+          <div class="cin"><label for="cDeposit">Security deposit <small>usually about one month's rent</small></label><div class="money"><input class="in" id="cDeposit" type="number" min="0" step="10" value="790"></div></div>
+          <div class="cin"><label for="cFood">Groceries &amp; food, per month</label><div class="money"><input class="in" id="cFood" type="number" min="0" step="10" value="320"></div></div>
+          <div class="cin"><label for="cBills">Phone, internet &amp; utilities share, per month</label><div class="money"><input class="in" id="cBills" type="number" min="0" step="5" value="90"></div></div>
+          <div class="cin"><label for="cMonths">Months to cover before pay settles in <small>2 is safe; 3 if self-funded</small></label><div class="unit"><input class="in" id="cMonths" type="number" min="1" max="12" step="1" value="2"></div></div>
+          <div class="cin"><label for="cSetup">Setting up: bedding, kitchen, furniture</label><div class="money"><input class="in" id="cSetup" type="number" min="0" step="10" value="450"></div></div>
+          <div class="cin"><label for="cWinter">Winter clothes</label><div class="money"><input class="in" id="cWinter" type="number" min="0" step="10" value="200"></div></div>
+          <div class="cin"><label for="cTemp">Airbnb / hotel before your lease <small>nights × about $90</small></label><div class="money"><input class="in" id="cTemp" type="number" min="0" step="10" value="0"></div></div>
+          <div class="cin"><label for="cBuffer">Emergency buffer</label><div class="money"><input class="in" id="cBuffer" type="number" min="0" step="10" value="300"></div></div>
+        </div>
+      </div>
+
+      <div data-reveal="rise" style="--d:100ms">
+        <div class="result">
+          <p class="eyebrow" style="margin-bottom:10px"><svg aria-hidden="true"><use href="#o-shapla"/></svg>Bring about</p>
+          <table id="calcOut"></table>
+          <div class="formula" id="calcFormula"></div>
+        </div>
+        <div class="card" style="margin-top:22px">
+          <h3 style="font-size:1.4rem">When does the first paycheck come? <span class="tag">TA / RA</span></h3>
+          <p style="font-size:15.5px">University of Utah pays graduate assistants twice a month: work from the <b>1st–15th</b> is paid on the <b>22nd</b>; work from the <b>16th–end of month</b> is paid on the <b>7th</b> of the next month. For a typical fall start on August 16:</p>
+          <div class="paytl">
+            <div class="pt"><i class="fas fa-plane"></i><b>Early Aug</b><span>you land</span></div>
+            <div class="pt"><i class="fas fa-briefcase"></i><b>Aug 16</b><span>contract starts</span></div>
+            <div class="pt red"><i class="fas fa-dollar-sign"></i><b>Sep 7</b><span>first pay — if HR paperwork is done</span></div>
+            <div class="pt"><i class="fas fa-rotate"></i><b>Sep 22</b><span>then every 7th &amp; 22nd</span></div>
+          </div>
+          <p class="muted" style="font-size:14px;margin-top:18px">Rent for August and September, plus the deposit, is usually due before Sep 7. If your I-9 or direct deposit is late, the first payment slips to the next pay day — so plan for at least two months.</p>
+        </div>
+        <div class="note tip"><i class="fas fa-lightbulb"></i><span>Carry part as cash endorsed on your passport and part on a dual-currency (international) card from your Bangladeshi bank. Deposit the cash in a US account in your first week — cash isn't welcome in many shops.</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+<section id="packing" class="section jaali">
+  <div class="wrap sec-in">
+    <div class="head" data-reveal>
+      <span class="eyebrow"><svg aria-hidden="true"><use href="#o-shapla"/></svg>Shopping &amp; packing</span>
+      <h2 class="title">What to buy and pack <em>in Bangladesh</em></h2>
+      <svg class="flourish" viewBox="0 0 240 30" aria-hidden="true"><path d="M0 15H86M154 15H240" stroke="currentColor" stroke-width="1"/><path d="M0 19H70M170 19H240" stroke="currentColor" stroke-width=".6" stroke-dasharray="4 4"/><path d="M95 15l5-5 5 5-5 5zM135 15l5-5 5 5-5 5z" fill="var(--red)"/><use href="#o-shapla" x="106" y="1" width="28" height="24" style="color:var(--green);--o2:var(--red)"/></svg>
+      <p class="lede" style="margin-top:14px">Tick things off as you pack. Ticks are saved on this device.</p>
+    </div>
+    <div class="pack">
+      <div class="card kanthaed">
+        <div class="card-top"><span class="res-ic r"><i class="fas fa-folder-open"></i></span><h3>Documents</h3></div>
+        <p class="muted" style="font-size:14.5px">Keep these in your hand luggage, never in a checked bag.</p>
+        <ul class="checklist" data-key="docs">
+          <li><label><input type="checkbox"><span>Passport with your F-1 visa</span></label></li>
+          <li><label><input type="checkbox"><span>Signed I-20</span></label></li>
+          <li><label><input type="checkbox"><span>SEVIS I-901 receipt</span></label></li>
+          <li><label><input type="checkbox"><span>Admission and funding / TA-RA letters</span></label></li>
+          <li><label><input type="checkbox"><span>Bank statements or sponsor papers</span></label></li>
+          <li><label><input type="checkbox"><span>Original transcripts and certificates</span></label></li>
+          <li><label><input type="checkbox"><span>MMR vaccine record in English</span></label></li>
+          <li><label><input type="checkbox"><span>A few passport-size photos</span></label></li>
+          <li><label><input type="checkbox"><span>Address of where you'll sleep the first night</span></label></li>
+        </ul>
+      </div>
+      <div class="card kanthaed">
+        <div class="card-top"><span class="res-ic g"><i class="fas fa-suitcase-rolling"></i></span><h3>Buy at home, pack</h3></div>
+        <ul class="checklist" data-key="pack">
+          <li><label><input type="checkbox"><span>A warm jacket, sweater and gloves for the first weeks <small>Heavier winter coats are easy to buy here later</small></span></label></li>
+          <li><label><input type="checkbox"><span>Comfortable walking shoes and sandals</span></label></li>
+          <li><label><input type="checkbox"><span>One formal outfit, plus panjabi or saree for Eid and Boishakh</span></label></li>
+          <li><label><input type="checkbox"><span>Spices and masala packets, sealed <small>Declare all food at customs</small></span></label></li>
+          <li><label><input type="checkbox"><span>Your regular medicines with an English prescription, and spare glasses</span></label></li>
+          <li><label><input type="checkbox"><span>US plug adapters (type A/B, 120 V)</span></label></li>
+          <li><label><input type="checkbox"><span>A bedsheet and towel for the first night</span></label></li>
+          <li><label><input type="checkbox"><span>Lip balm and moisturiser <small>Salt Lake air is very dry</small></span></label></li>
+        </ul>
+      </div>
+      <div class="card kanthaed">
+        <div class="card-top"><span class="res-ic r"><i class="fas fa-ban"></i></span><h3>Don't pack</h3></div>
+        <ul class="no-list">
+          <li><i class="fas fa-xmark"></i><span>Meat or meat products, even cooked or dried</span></li>
+          <li><i class="fas fa-xmark"></i><span>Fresh fruit, vegetables, seeds, plants or soil</span></li>
+          <li><i class="fas fa-xmark"></i><span>Power banks or spare batteries in checked bags (carry-on only)</span></li>
+          <li><i class="fas fa-xmark"></i><span>Large amounts of medicine without a prescription</span></li>
+          <li><i class="fas fa-xmark"></i><span>Over $10,000 in cash without declaring it</span></li>
+        </ul>
+        <div class="note tip"><i class="fas fa-lightbulb"></i><span>When in doubt, declare it. Declaring food is free; hiding it can mean a fine.</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+  <div class="wrap next-step"><a href="#step-4"><span>Next · Step 4</span><b>Land at SLC</b><i class="fas fa-arrow-down"></i></a></div>
+</div>
 
 <!-- ================================================================
-     BANKS
+     STEP 4 — ARRIVAL DAY
      ================================================================ -->
-<section id="banks" class="section bg-ivory jaali">
+<div class="stage" id="step-4">
+  <div class="stage-head">
+    <div class="wrap sh">
+      <span class="sh-num" aria-hidden="true">04</span>
+      <div>
+        <span class="sh-when">Step 4 of 6 · Arrival day</span>
+        <h2>Land at <em>SLC</em></h2>
+        <p>From the immigration desk to your first meal in Salt Lake City.</p>
+        <nav class="sh-sub" aria-label="In this step"><a href="#arrival">Arrival steps</a><a href="#request">Request pickup</a></nav>
+      </div>
+    </div>
+  </div>
+<section id="arrival" class="section jaali">
+  <div class="wrap sec-in">
+    <div class="head" data-reveal>
+      <span class="eyebrow"><svg aria-hidden="true"><use href="#o-shapla"/></svg>Arrival day</span>
+      <h2 class="title">Landing at <em>Salt Lake City</em></h2>
+      <svg class="flourish" viewBox="0 0 240 30" aria-hidden="true"><path d="M0 15H86M154 15H240" stroke="currentColor" stroke-width="1"/><path d="M0 19H70M170 19H240" stroke="currentColor" stroke-width=".6" stroke-dasharray="4 4"/><path d="M95 15l5-5 5 5-5 5zM135 15l5-5 5 5-5 5z" fill="var(--red)"/><use href="#o-shapla" x="106" y="1" width="28" height="24" style="color:var(--green);--o2:var(--red)"/></svg>
+      <p class="lede" style="margin-top:14px">A long journey, but you are not doing the last part alone.</p>
+    </div>
+    <div class="steps">
+      <div class="step"><div><h3>Leaving Dhaka</h3>
+        <p>Documents in your hand luggage. Share your flight number with your family and your pickup person.</p></div></div>
+      <div class="step"><div><h3>Immigration at your first US airport</h3>
+        <p>Show your passport, visa and I-20, and answer simply: "I'm a student at the University of Utah." Then collect your bags, go through customs, and drop them again for the flight to Salt Lake City.</p></div></div>
+      <div class="step"><div><h3>Land at SLC and message us</h3>
+        <p>Connect to the free airport Wi-Fi and message your pickup person on WhatsApp. We usually meet you at baggage claim of <a class="ext" href="https://www.google.com/maps/search/?api=1&amp;query=Salt+Lake+City+International+Airport" target="_blank" rel="noopener">Salt Lake City International (SLC)</a>.</p></div></div>
+      <div class="step"><div><h3>No driver? Take Uber or Lyft</h3>
+        <p>They don't take cash, so carry a card that works internationally (a dual-currency card from your Bangladeshi bank). Campus is about 20–25 minutes away.</p></div></div>
+      <div class="step"><div><h3>First meal, then sleep</h3>
+        <p>If you asked for it on the form, we'll take you to eat and help with a first grocery run. Then rest: jet lag is real.</p></div></div>
+      <div class="step"><div><h3>Within a few days: get your I-94</h3>
+        <p>Download it free at <a class="ext" href="https://i94.cbp.dhs.gov/" target="_blank" rel="noopener">i94.cbp.dhs.gov</a>. Check it says <b>F-1</b> and <b>D/S</b>; you'll need it for the ISSS check-in.</p></div></div>
+    </div>
+    <div class="note tip"><i class="fas fa-plane-arrival"></i><span>Want a pickup? <a href="#request">Send your arrival details</a> at least two weeks before you fly.</span></div>
+  </div>
+</section>
+  <div class="wrap next-step"><a href="#step-5"><span>Next · Step 5</span><b>Get set up</b><i class="fas fa-arrow-down"></i></a></div>
+</div>
+
+<!-- ================================================================
+     STEP 5 — FIRST MONTH
+     ================================================================ -->
+<div class="stage" id="step-5">
+  <div class="stage-head">
+    <div class="wrap sh">
+      <span class="sh-num" aria-hidden="true">05</span>
+      <div>
+        <span class="sh-when">Step 5 of 6 · First month after arriving</span>
+        <h2>Get <em>set up</em></h2>
+        <p>UCard, bank, phone, SSN, payroll, transit and groceries, roughly in this order.</p>
+        <nav class="sh-sub" aria-label="In this step"><a href="#first-weeks">First two weeks</a><a href="#ta-ra">TA / RA pay</a><a href="#banks">Banks</a><a href="#transit">Getting around</a><a href="#shopping">Groceries</a><a href="#health">Health</a></nav>
+      </div>
+    </div>
+  </div>
+<section id="first-weeks" class="section jaali">
+  <div class="kantha top"></div>
+  <div class="wrap sec-in">
+    <div class="head" data-reveal>
+      <span class="eyebrow"><svg aria-hidden="true"><use href="#o-shapla"/></svg>After you land</span>
+      <h2 class="title">Your first <em>two weeks</em></h2>
+      <svg class="flourish" viewBox="0 0 240 30" aria-hidden="true"><path d="M0 15H86M154 15H240" stroke="currentColor" stroke-width="1"/><path d="M0 19H70M170 19H240" stroke="currentColor" stroke-width=".6" stroke-dasharray="4 4"/><path d="M95 15l5-5 5 5-5 5zM135 15l5-5 5 5-5 5z" fill="var(--red)"/><use href="#o-shapla" x="106" y="1" width="28" height="24" style="color:var(--green);--o2:var(--red)"/></svg>
+      <p class="lede" style="margin-top:14px">Do these roughly in order — each step unlocks the next. Tick them off as you go; ticks are saved on this device.</p>
+    </div>
+    <div class="steps" id="weekSteps">
+      <div class="step" data-reveal="rise"><label class="tick"><input type="checkbox" data-step="1"> Done</label><div>
+        <h3>Finish the ISSS post-arrival check-in</h3>
+        <p>In <a class="ext" href="https://isss.utah.edu/new-students/immigration-check-in.php" target="_blank" rel="noopener">UAtlas → Requests → Immigration Check-in</a>: add your US address, upload your I-94 (download it free at <a class="ext" href="https://i94.cbp.dhs.gov/" target="_blank" rel="noopener">i94.cbp.dhs.gov</a>) and an emergency contact. ISSS is in the Union Building, Room 410 · 801-581-8876.</p>
+      </div></div>
+      <div class="step" data-reveal="rise"><label class="tick"><input type="checkbox" data-step="2"> Done</label><div>
+        <h3>Get your UCard</h3>
+        <p>The UCard is your student ID, library card <b>and free transit pass</b>. The U is mobile-first: upload your photo on the <a class="ext" href="https://ucard.utah.edu/" target="_blank" rel="noopener">UCard website</a> (approval takes 24–48 h) and add the card to your phone. Prefer plastic? Visit the UCard Office, <a class="ext" href="https://www.google.com/maps/search/?api=1&amp;query=A.+Ray+Olpin+University+Union+University+of+Utah" target="_blank" rel="noopener">Olpin Union, Room 158</a>, Mon–Fri 8 am–5 pm, with your passport.</p>
+        <p class="muted" style="font-size:14.5px">It only works for transit once you're enrolled for the current semester.</p>
+      </div></div>
+      <div class="step" data-reveal="rise"><label class="tick"><input type="checkbox" data-step="3"> Done</label><div>
+        <h3>Get a phone plan</h3>
+        <p>If you're on our temporary SIM, choose your own plan before it runs out — see <a href="#prep">Phone &amp; SIM</a>.</p>
+      </div></div>
+      <div class="step" data-reveal="rise"><label class="tick"><input type="checkbox" data-step="4"> Done</label><div>
+        <h3>Open a bank account</h3>
+        <p>Deposit your cash and get a debit card. Several banks open accounts without an SSN — see <a href="#banks">banks near campus</a> for where to go and what to bring.</p>
+      </div></div>
+      <div class="step" data-reveal="rise"><label class="tick"><input type="checkbox" data-step="5"> Done</label><div>
+        <h3>TA or RA? Start your HR paperwork</h3>
+        <p>I-9 in person, W-4, direct deposit and GLACIER — so your first paycheck isn't delayed. Full steps in <a href="#ta-ra">TA / RA steps</a>.</p>
+      </div></div>
+      <div class="step" data-reveal="rise"><label class="tick"><input type="checkbox" data-step="6"> Done</label><div>
+        <h3>Apply for your Social Security Number</h3>
+        <p>Needed for work. Once you've done the post-arrival check-in and are enrolled full-time, request the SSN letter through UAtlas — <a href="#ta-ra">steps here</a>. Office: <a class="ext" href="https://www.google.com/maps/search/?api=1&amp;query=Social+Security+Administration+175+E+400+S+Salt+Lake+City+UT" target="_blank" rel="noopener">Social Security Administration, 175 E 400 S, Suite 500</a> — easy by TRAX.</p>
+      </div></div>
+      <div class="step" data-reveal="rise"><label class="tick"><input type="checkbox" data-step="7"> Done</label><div>
+        <h3>TB test &amp; health portal</h3>
+        <p>Book a TB test at the <a href="#health">Student Health Center</a> (about $10) and fill in the TB Risk Assessment in your patient portal. Upload your MMR record if you haven't.</p>
+      </div></div>
+      <div class="step" data-reveal="rise"><label class="tick"><input type="checkbox" data-step="8"> Done</label><div>
+        <h3>Learn to get around</h3>
+        <p>TRAX, buses, campus shuttles and SafeRide — <a href="#transit">how to use them</a>. Then come and find us at the next event!</p>
+      </div></div>
+    </div>
+  </div>
+</section>
+<section id="ta-ra" class="section jaali">
+  <div class="kantha top"></div>
+  <div class="wrap sec-in">
+    <div class="head" data-reveal>
+      <span class="eyebrow"><svg aria-hidden="true"><use href="#o-shapla"/></svg>PhD &amp; MS on a TA / RA</span>
+      <h2 class="title">Getting set up <em>to be paid</em></h2>
+      <svg class="flourish" viewBox="0 0 240 30" aria-hidden="true"><path d="M0 15H86M154 15H240" stroke="currentColor" stroke-width="1"/><path d="M0 19H70M170 19H240" stroke="currentColor" stroke-width=".6" stroke-dasharray="4 4"/><path d="M95 15l5-5 5 5-5 5zM135 15l5-5 5 5-5 5z" fill="var(--red)"/><use href="#o-shapla" x="106" y="1" width="28" height="24" style="color:var(--green);--o2:var(--red)"/></svg>
+      <p class="lede" style="margin-top:14px">Your department's grad coordinator is your guide — but this is the usual order. Tap a step to open it.</p>
+    </div>
+
+    <div data-reveal>
+      <details class="acc" open><summary><span class="n">1</span>Before you arrive<span class="when">Pre-arrival</span></summary><div class="body">
+        <ul>
+          <li>Accept your offer and keep the <b>offer letter</b> — you'll need it for HR and the SSN.</li>
+          <li>Complete the ISSS <b>pre-arrival</b> check-in in UAtlas.</li>
+          <li>Register for <b>at least 9 credits</b>. Your tuition benefit covers up to 12 graduate credits, but your department must submit a <b>Tuition Benefit</b> form each semester, and you accept it in Campus Information Services — miss it and you can be charged tuition.</li>
+          <li>Ask your grad coordinator for the department's <b>new-hire paperwork</b> list and how to book your I-9 appointment.</li>
+        </ul></div></details>
+
+      <details class="acc"><summary><span class="n">2</span>Check in, UCard, enrolment<span class="when">Days 1–3</span></summary><div class="body">
+        <ul>
+          <li>Finish the ISSS <b>post-arrival</b> check-in (address, I-94).</li>
+          <li>Meet your grad coordinator / advisor; get your UCard; confirm you're registered full-time.</li>
+          <li>Change your default Campus Information Services (CIS) password and log in to <b>Employee Self Service</b>.</li>
+        </ul></div></details>
+
+      <details class="acc"><summary><span class="n">3</span>HR paperwork — I-9, W-4, direct deposit<span class="when">Before your start date</span></summary><div class="body">
+        <ul>
+          <li><b>Form I-9</b> — in person, with <b>original</b> documents (photocopies aren't accepted). For F-1 students this is usually your passport + I-20 + I-94.</li>
+          <li>In <b>Employee Self Service → Payroll, Taxes and Salary</b>: fill your <b>W-4</b>, choose electronic W-2, and set up <b>direct deposit</b> to your new US account. Without direct deposit a paper cheque is mailed to your CIS address.</li>
+          <li>Finish any trainings your department assigns (TA training, lab safety, etc.).</li>
+        </ul>
+        <div class="note tip"><i class="fas fa-calendar-check"></i><span>Paid twice a month: 1st–15th on the <b>22nd</b>, 16th–end on the <b>7th</b>. A late I-9 or direct deposit pushes your first pay to the next date — see <a href="#money">money</a>.</span></div>
+      </div></details>
+
+      <details class="acc"><summary><span class="n">4</span>Taxes for nonresidents — GLACIER<span class="when">First weeks</span></summary><div class="body">
+        <p>As a nonresident alien you'll be invited to complete a <b>GLACIER</b> tax review. It decides whether a tax treaty applies (with Form 8233 if so) and sets up your FICA exemption — F-1 students are generally exempt from Social Security/Medicare tax for their first 5 calendar years, as long as you're enrolled.</p>
+        <p>Nonresident W-4s are always filed as <b>Single</b> with no extra allowances. Questions: University Tax Services, <a href="https://financialservices.utah.edu/tax-services/foreign-nationals/employee-compensation/" class="ext" target="_blank" rel="noopener">financialservices.utah.edu</a> · 801-581-6976.</p>
+        <p class="muted" style="font-size:14.5px">Every spring, all F-1 students file Form 8843 — and a 1040-NR if you earned income. ISSS shares free nonresident tax software each year.</p>
+      </div></details>
+
+      <details class="acc"><summary><span class="n">5</span>Social Security Number<span class="when">After check-in &amp; enrolment</span></summary><div class="body">
+        <ol>
+          <li>Download ISSS's <a class="ext" href="https://isss.utah.edu/forms-publications/documents/f-1/on-campus-employment-offer-letter-for-social-security-number-application-and-instructions.pdf" target="_blank" rel="noopener">On-Campus Employment Offer Letter for SSN Application</a>. Your department / HR fills in the top part.</li>
+          <li>Submit it in <b>UAtlas</b> (“Social Security Number Application Letter for On-Campus Employment” e-form). Processing takes up to <b>10 business days</b>.</li>
+          <li>When ISSS emails your umail, take the <b>original</b> form to ISSS (Union 410) for a signature.</li>
+          <li>Fill the SS-5 application online at <a class="ext" href="https://www.ssa.gov/number-card/request-number-first-time" target="_blank" rel="noopener">ssa.gov</a> and book an appointment.</li>
+          <li>Bring to the <a class="ext" href="https://www.google.com/maps/search/?api=1&amp;query=Social+Security+Administration+175+E+400+S+Salt+Lake+City+UT" target="_blank" rel="noopener">Social Security office (175 E 400 S, Suite 500)</a>: the signed letter, passport (and old passport if it holds your visa), I-20, I-94, and your SS-5 confirmation.</li>
+          <li>Your card arrives by post in a few weeks — give the number to HR and your bank.</li>
+        </ol>
+      </div></details>
+
+      <details class="acc"><summary><span class="n">6</span>Health insurance &amp; TB test<span class="when">First month</span></summary><div class="body">
+        <ul>
+          <li>TA/RAs on a tuition benefit get <b>GSHIP</b> — the Graduate School pays 100% of the single-student premium and enrols you; don't buy a plan yourself. (Spouse/children aren't subsidised.)</li>
+          <li>Take the TB test at the Student Health Center after you arrive.</li>
+        </ul></div></details>
+
+      <details class="acc"><summary><span class="n">7</span>Keep it going<span class="when">Every semester</span></summary><div class="body">
+        <ul>
+          <li>Stay enrolled (9+ credits) — your FICA exemption and tuition benefit depend on it, including in summer if you're paid.</li>
+          <li>RAs on grants: complete <b>effort reporting</b> (ePAR) when prompted each quarter.</li>
+          <li>Keep your I-20 signed for travel and tell ISSS when you move house.</li>
+        </ul></div></details>
+    </div>
+  </div>
+</section>
+<section id="banks" class="section jaali">
   <div class="kantha top"></div>
   <div class="wrap sec-in">
     <div class="head" data-reveal>
@@ -1165,36 +1448,56 @@ footer a:hover{color:#ff8a98}
     </div>
   </div>
 </section>
-
-<!-- ================================================================
-     ID & DRIVER LICENCE
-     ================================================================ -->
-<section id="license" class="section bg-paper jaali">
+<section id="transit" class="section jaali">
   <div class="kantha top"></div>
   <div class="wrap sec-in">
     <div class="head" data-reveal>
-      <span class="eyebrow"><svg aria-hidden="true"><use href="#o-shapla"/></svg>ID &amp; driving</span>
-      <h2 class="title">State ID or <em>driver licence</em></h2>
+      <span class="eyebrow"><svg aria-hidden="true"><use href="#o-shapla"/></svg>Getting around</span>
+      <h2 class="title">TRAX and buses are <em>free</em> with your UCard</h2>
       <svg class="flourish" viewBox="0 0 240 30" aria-hidden="true"><path d="M0 15H86M154 15H240" stroke="currentColor" stroke-width="1"/><path d="M0 19H70M170 19H240" stroke="currentColor" stroke-width=".6" stroke-dasharray="4 4"/><path d="M95 15l5-5 5 5-5 5zM135 15l5-5 5 5-5 5z" fill="var(--red)"/><use href="#o-shapla" x="106" y="1" width="28" height="24" style="color:var(--green);--o2:var(--red)"/></svg>
-      <p class="lede" style="margin-top:14px">A <b>Utah ID card</b> lets you leave your passport at home (it can't be used to drive). A Bangladeshi licence is only valid in Utah for <b>6 months</b> — after that you need a Utah licence. F-1 students get a <b>limited-term</b> licence or ID, valid for the length of your stay.</p>
     </div>
-    <div class="steps">
-      <div class="step" data-reveal="rise"><div><h3>Wait for your SSN</h3><p>You need your Social Security card — or, if you aren't eligible, a letter from the Social Security office saying so.</p></div></div>
-      <div class="step" data-reveal="rise"><div><h3>Gather your documents</h3>
-        <ul><li>Passport with visa, I-94 and I-20</li><li>Social Security card (or ineligibility letter)</li><li><b>Two</b> proofs of your Utah address with your name — lease, bank statement, utility bill</li><li>For a licence: your Bangladeshi licence or proof of a Utah driver-education course</li></ul></div></div>
-      <div class="step" data-reveal="rise"><div><h3>Book an appointment</h3><p>Start the application and book a slot on the <a class="ext" href="https://dld.utah.gov/make-appointment" target="_blank" rel="noopener">Utah Driver License Division</a> website (choose “limited-term”). <a class="ext" href="https://www.google.com/maps/search/?api=1&amp;query=Utah+Driver+License+Division+office+Salt+Lake+City" target="_blank" rel="noopener">Find an office</a> — most need TRAX plus a bus.</p></div></div>
-      <div class="step" data-reveal="rise"><div><h3>Study &amp; take the tests</h3><p>Read the <a class="ext" href="https://dld.utah.gov/" target="_blank" rel="noopener">Utah Driver Handbook</a>. At the office: eye test, photo, medical questions and the <b>written knowledge test</b>. The <b>road test</b> is often done with a certified third-party tester (driving school).</p></div></div>
-      <div class="step" data-reveal="rise"><div><h3>Get your card</h3><p>You'll leave with a temporary paper licence; the card comes by post. Check the current fees on dld.utah.gov before you go.</p></div></div>
+
+    <div class="grid g2">
+      <div class="card kanthaed" data-reveal="rise">
+        <div class="card-top"><span class="res-ic r"><i class="fas fa-train-subway"></i></span><h3>UTA — TRAX, buses &amp; more</h3></div>
+        <p>Once you're enrolled, your UCard is your transit pass for <b>buses, TRAX, FrontRunner, S-Line and UTA On Demand</b> (not ski buses). Schedules and maps: <a class="ext" href="https://www.rideuta.com/" target="_blank" rel="noopener">rideuta.com</a> · <a class="ext" href="https://rideuta.com/Fares-And-Passes/Pass-Programs/UTA-School-Pass-Programs/University-of-Utah" target="_blank" rel="noopener">U of U pass details</a>.</p>
+        <div class="note warn"><i class="fas fa-id-card"></i><span><b>Tap on and tap off — every ride.</b> On TRAX tap your UCard at the reader on the platform before boarding and again when you get off; on buses tap by the door when you get on and when you get off.</span></div>
+        <p style="margin-top:16px">Before your UCard works, pay a regular fare. On a bus, pull the cord above the window before your stop — buses only stop when asked. TRAX stops at every station.</p>
+      </div>
+      <div class="card kanthaed" data-reveal="rise" style="--d:80ms">
+        <div class="card-top"><span class="res-ic g"><i class="fas fa-bus"></i></span><h3>On campus</h3></div>
+        <ul>
+          <li><b>Campus shuttles</b> — free, no tap needed. Routes and live tracking at <a class="ext" href="https://www.uofubus.com/" target="_blank" rel="noopener">uofubus.com</a> or the <b>TransLoc</b> app. Weekdays only; limited routes after 6 pm.</li>
+          <li><b>SafeRide</b> — a free evening ride between campus locations (weekdays, roughly 6 pm–12:30 am). Book it in TransLoc → <b>OnDemand</b>. Great after late lab work.</li>
+          <li>Ask the shuttle driver if you're unsure of your stop — they're friendly.</li>
+        </ul>
+        <p class="muted" style="font-size:14.5px">Handy apps: <b>Transit</b> (live UTA times), <b>TransLoc</b> (shuttles), Google Maps, Apple Maps.</p>
+      </div>
+    </div>
+
+    <h3 style="font-size:1.7rem;margin:50px 0 18px" data-reveal>Find any bus or TRAX in three taps</h3>
+    <div class="grid g2">
+      <div class="card" data-reveal="rise">
+        <h4 style="margin-top:0"><i class="fab fa-google" style="color:var(--red)"></i> Google Maps</h4>
+        <div class="howto">
+          <div class="h"><b><span>1</span>Search</b><p>Type where you're going, e.g. “Walmart”, and tap <b>Directions</b>.</p></div>
+          <div class="h"><b><span>2</span>Transit</b><p>Tap the <b>train icon</b> to see bus and TRAX options.</p></div>
+          <div class="h"><b><span>3</span>Follow</b><p>Pick a route — it shows the stop, the line number and when to get off.</p></div>
+        </div>
+      </div>
+      <div class="card" data-reveal="rise" style="--d:80ms">
+        <h4 style="margin-top:0"><i class="fab fa-apple" style="color:var(--green)"></i> Apple Maps</h4>
+        <div class="howto">
+          <div class="h"><b><span>1</span>Search</b><p>Search the place, tap it, then tap the <b>directions</b> button.</p></div>
+          <div class="h"><b><span>2</span>Transit</b><p>Choose <b>Transit</b> at the top instead of Drive.</p></div>
+          <div class="h"><b><span>3</span>Go</b><p>Tap <b>Go</b> for step-by-step directions and live times.</p></div>
+        </div>
+      </div>
     </div>
   </div>
 </section>
-
-<!-- ================================================================
-     SHOPPING
-     ================================================================ -->
-<section id="shopping" class="section bg-ivory jaali">
+<section id="shopping" class="section jaali">
   <div class="kantha top"></div>
-  <div class="orn spin-rev" style="width:600px;height:600px;right:-300px;bottom:-220px;color:rgba(0,75,55,.08);--o2:rgba(224,40,60,.15)" aria-hidden="true"><svg><use href="#o-star"/></svg></div>
   <div class="wrap sec-in">
     <div class="head" data-reveal>
       <span class="eyebrow"><svg aria-hidden="true"><use href="#o-shapla"/></svg>Shopping</span>
@@ -1234,11 +1537,7 @@ footer a:hover{color:#ff8a98}
     </div>
   </div>
 </section>
-
-<!-- ================================================================
-     HEALTH & WELLBEING
-     ================================================================ -->
-<section id="health" class="section bg-paper jaali">
+<section id="health" class="section jaali">
   <div class="kantha top"></div>
   <div class="wrap sec-in">
     <div class="head" data-reveal>
@@ -1276,69 +1575,73 @@ footer a:hover{color:#ff8a98}
     </div>
   </div>
 </section>
+  <div class="wrap next-step"><a href="#step-6"><span>Next · Step 6</span><b>Settle in</b><i class="fas fa-arrow-down"></i></a></div>
+</div>
 
 <!-- ================================================================
-     CONTACT
+     STEP 6 — SETTLE IN
      ================================================================ -->
-<section id="contact" class="section bg-ivory jaali">
-  <div class="kantha top"></div>
-  <div class="orn spin-slow" style="width:600px;height:600px;left:50%;top:50%;margin:-300px 0 0 -300px;color:rgba(0,75,55,.07);--o2:rgba(224,40,60,.12)" aria-hidden="true"><svg><use href="#o-mandala"/></svg></div>
-  <div class="wrap sec-in">
-    <div class="head center" data-reveal>
-      <span class="eyebrow"><svg aria-hidden="true"><use href="#o-shapla"/></svg>Contact for help</span>
-      <h2 class="title">We're <em>one message</em> away</h2>
-      <svg class="flourish" viewBox="0 0 240 30" aria-hidden="true"><path d="M0 15H86M154 15H240" stroke="currentColor" stroke-width="1"/><path d="M0 19H70M170 19H240" stroke="currentColor" stroke-width=".6" stroke-dasharray="4 4"/><path d="M95 15l5-5 5 5-5 5zM135 15l5-5 5 5-5 5z" fill="var(--red)"/><use href="#o-shapla" x="106" y="1" width="28" height="24" style="color:var(--green);--o2:var(--red)"/></svg>
-    </div>
-    <div class="contacts">
-      <a class="person" href="https://www.facebook.com/BSAUofU" target="_blank" rel="noopener" data-reveal="rise">
-        <div class="av"><i class="fab fa-facebook-f"></i></div><h3>Facebook</h3><p>Posts, events and messages — the quickest way to reach us</p>
-        <span class="btn btn-ghost btn-sm">BSAUofU <i class="fas fa-arrow-up-right-from-square" style="font-size:12px"></i></span>
-      </a>
-      <a class="person" href="mailto:bsauu.uofu@gmail.com" data-reveal="rise" style="--d:80ms">
-        <div class="av red"><i class="fas fa-envelope"></i></div><h3>Email</h3><p>Pickup requests and anything longer</p>
-        <span class="btn btn-red btn-sm">bsauu.uofu@gmail.com</span>
-      </a>
-      <a class="person" href="https://www.instagram.com/bsa_uofu_utah/" target="_blank" rel="noopener" data-reveal="rise" style="--d:160ms">
-        <div class="av"><i class="fab fa-instagram"></i></div><h3>Instagram</h3><p>Photos and reels from our events</p>
-        <span class="btn btn-ghost btn-sm">@bsa_uofu_utah <i class="fas fa-arrow-up-right-from-square" style="font-size:12px"></i></span>
-      </a>
+<div class="stage" id="step-6">
+  <div class="stage-head">
+    <div class="wrap sh">
+      <span class="sh-num" aria-hidden="true">06</span>
+      <div>
+        <span class="sh-when">Step 6 of 6 · 1–3 months in</span>
+        <h2>Settle <em>in</em></h2>
+        <p>State ID or driving licence, staying in status, and finding your people.</p>
+        <nav class="sh-sub" aria-label="In this step"><a href="#license">ID &amp; licence</a><a href="#settle">Stay in status</a></nav>
+      </div>
     </div>
   </div>
-</section>
-
-
-<!-- ================================================================
-     DEPARTMENTAL CONTACTS — add or edit a <tr> row per department
-     ================================================================ -->
-<section id="departments" class="section bg-paper jaali">
+<section id="license" class="section jaali">
   <div class="kantha top"></div>
   <div class="wrap sec-in">
     <div class="head" data-reveal>
-      <span class="eyebrow"><svg aria-hidden="true"><use href="#o-shapla"/></svg>Departmental info</span>
-      <h2 class="title">Ask someone from <em>your department</em></h2>
+      <span class="eyebrow"><svg aria-hidden="true"><use href="#o-shapla"/></svg>ID &amp; driving</span>
+      <h2 class="title">State ID or <em>driver licence</em></h2>
       <svg class="flourish" viewBox="0 0 240 30" aria-hidden="true"><path d="M0 15H86M154 15H240" stroke="currentColor" stroke-width="1"/><path d="M0 19H70M170 19H240" stroke="currentColor" stroke-width=".6" stroke-dasharray="4 4"/><path d="M95 15l5-5 5 5-5 5zM135 15l5-5 5 5-5 5z" fill="var(--red)"/><use href="#o-shapla" x="106" y="1" width="28" height="24" style="color:var(--green);--o2:var(--red)"/></svg>
-      <p class="lede" style="margin-top:14px">Questions about advisors, courses, TA duties or labs are best answered by someone already there. Press <b>Ask</b> and we'll pass your question on.</p>
+      <p class="lede" style="margin-top:14px">A <b>Utah ID card</b> lets you leave your passport at home (it can't be used to drive). A Bangladeshi licence is only valid in Utah for <b>6 months</b> — after that you need a Utah licence. F-1 students get a <b>limited-term</b> licence or ID, valid for the length of your stay.</p>
     </div>
-    <div class="tbl-wrap" data-reveal>
-      <table class="tbl">
-        <thead><tr><th>Department</th><th>Who can help</th><th>Level</th><th></th></tr></thead>
-        <tbody>
-          <tr><th scope="row">Chemistry</th><td>Abdullah Arafat · Md Alamgir Kabir</td><td>PhD</td><td><button type="button" class="chip dept-ask" data-dept="Chemistry"><i class="far fa-envelope"></i>Ask</button></td></tr>
-          <tr><th scope="row">Chemical Engineering</th><td>Wahidur Rahman</td><td>PhD</td><td><button type="button" class="chip dept-ask" data-dept="Chemical Engineering"><i class="far fa-envelope"></i>Ask</button></td></tr>
-          <tr><th scope="row">Computer Science</th><td>Shamit Fatin</td><td>PhD</td><td><button type="button" class="chip dept-ask" data-dept="Computer Science"><i class="far fa-envelope"></i>Ask</button></td></tr>
-          <tr><th scope="row">Electrical &amp; Computer Engineering</th><td>Shad Iqbal Pathan</td><td>Undergraduate</td><td><button type="button" class="chip dept-ask" data-dept="Electrical &amp; Computer Engineering"><i class="far fa-envelope"></i>Ask</button></td></tr>
-          <tr><th scope="row">Geology &amp; Geophysics</th><td>Faiyad H Rishal</td><td>PhD</td><td><button type="button" class="chip dept-ask" data-dept="Geology &amp; Geophysics"><i class="far fa-envelope"></i>Ask</button></td></tr>
-          <tr><th scope="row">Mechanical Engineering</th><td>Toushiqul Islam (Sizan)</td><td>PhD</td><td><button type="button" class="chip dept-ask" data-dept="Mechanical Engineering"><i class="far fa-envelope"></i>Ask</button></td></tr>
-          <tr><th scope="row">Nutrition &amp; Integrative Physiology</th><td>Md Shariful Islam</td><td>PhD</td><td><button type="button" class="chip dept-ask" data-dept="Nutrition &amp; Integrative Physiology"><i class="far fa-envelope"></i>Ask</button></td></tr>
-          <tr><th scope="row">Oncological Sciences</th><td>Mumtaz Shirin</td><td>PhD</td><td><button type="button" class="chip dept-ask" data-dept="Oncological Sciences"><i class="far fa-envelope"></i>Ask</button></td></tr>
-          <tr><th scope="row">Physics &amp; Astronomy</th><td>Arshe Alavee Aziz</td><td>PhD</td><td><button type="button" class="chip dept-ask" data-dept="Physics &amp; Astronomy"><i class="far fa-envelope"></i>Ask</button></td></tr>
-          <tr><th scope="row">Health &amp; Human Services</th><td>Monisha Deepta</td><td>—</td><td><button type="button" class="chip dept-ask" data-dept="Health &amp; Human Services"><i class="far fa-envelope"></i>Ask</button></td></tr>
-        </tbody>
-      </table>
+    <div class="steps">
+      <div class="step" data-reveal="rise"><div><h3>Wait for your SSN</h3><p>You need your Social Security card — or, if you aren't eligible, a letter from the Social Security office saying so.</p></div></div>
+      <div class="step" data-reveal="rise"><div><h3>Gather your documents</h3>
+        <ul><li>Passport with visa, I-94 and I-20</li><li>Social Security card (or ineligibility letter)</li><li><b>Two</b> proofs of your Utah address with your name — lease, bank statement, utility bill</li><li>For a licence: your Bangladeshi licence or proof of a Utah driver-education course</li></ul></div></div>
+      <div class="step" data-reveal="rise"><div><h3>Book an appointment</h3><p>Start the application and book a slot on the <a class="ext" href="https://dld.utah.gov/make-appointment" target="_blank" rel="noopener">Utah Driver License Division</a> website (choose “limited-term”). <a class="ext" href="https://www.google.com/maps/search/?api=1&amp;query=Utah+Driver+License+Division+office+Salt+Lake+City" target="_blank" rel="noopener">Find an office</a> — most need TRAX plus a bus.</p></div></div>
+      <div class="step" data-reveal="rise"><div><h3>Study &amp; take the tests</h3><p>Read the <a class="ext" href="https://dld.utah.gov/" target="_blank" rel="noopener">Utah Driver Handbook</a>. At the office: eye test, photo, medical questions and the <b>written knowledge test</b>. The <b>road test</b> is often done with a certified third-party tester (driving school).</p></div></div>
+      <div class="step" data-reveal="rise"><div><h3>Get your card</h3><p>You'll leave with a temporary paper licence; the card comes by post. Check the current fees on dld.utah.gov before you go.</p></div></div>
     </div>
-    <p class="muted" style="margin-top:18px" data-reveal>Department not listed? <button type="button" class="chip dept-ask" data-dept=""><i class="far fa-envelope"></i>Email us</button> — we'll find a Bangladeshi student or alum in your field.</p>
   </div>
 </section>
+<section id="settle" class="section jaali">
+  <div class="wrap sec-in">
+    <div class="head" data-reveal>
+      <span class="eyebrow"><svg aria-hidden="true"><use href="#o-shapla"/></svg>Settle in</span>
+      <h2 class="title">Make Salt Lake <em>home</em></h2>
+      <svg class="flourish" viewBox="0 0 240 30" aria-hidden="true"><path d="M0 15H86M154 15H240" stroke="currentColor" stroke-width="1"/><path d="M0 19H70M170 19H240" stroke="currentColor" stroke-width=".6" stroke-dasharray="4 4"/><path d="M95 15l5-5 5 5-5 5zM135 15l5-5 5 5-5 5z" fill="var(--red)"/><use href="#o-shapla" x="106" y="1" width="28" height="24" style="color:var(--green);--o2:var(--red)"/></svg>
+    </div>
+    <div class="grid g3">
+      <div class="card kanthaed">
+        <div class="card-top"><span class="res-ic r"><i class="fas fa-people-group"></i></span><h3>Join the community</h3></div>
+        <p>Eid, Pohela Boishakh, Victory Day, cricket and potlucks. See what's coming on the <a href="../index.html#events">events calendar</a>.</p>
+      </div>
+      <div class="card kanthaed">
+        <div class="card-top"><span class="res-ic g"><i class="fas fa-shield-halved"></i></span><h3>Stay in status</h3></div>
+        <ul>
+          <li>Stay full-time every semester.</li>
+          <li>Update your address in UAtlas within 10 days of moving.</li>
+          <li>Get a travel signature on your I-20 before leaving the US.</li>
+          <li>Keep your passport valid.</li>
+        </ul>
+      </div>
+      <div class="card kanthaed">
+        <div class="card-top"><span class="res-ic r"><i class="fas fa-hand-holding-heart"></i></span><h3>Help the next batch</h3></div>
+        <p>A year from now someone will land where you did. Offer a pickup or join the <a href="#departments">department list</a>. <a href="mailto:bsauu.uofu@gmail.com">Email us</a> to sign up.</p>
+      </div>
+    </div>
+  </div>
+</section>
+  <div class="wrap next-step"><a href="#top"><span>You made it</span><b>Back to your journey</b><i class="fas fa-arrow-up"></i></a></div>
+</div>
 
 <footer>
   <div class="wrap">
@@ -1615,16 +1918,15 @@ let ticking = false;
 function onScroll(){
   const y = window.scrollY, vh = window.innerHeight, max = document.documentElement.scrollHeight - vh;
   bar.style.width = (max > 0 ? y / max * 100 : 0) + '%';
-  nav.classList.toggle('solid', y > 40);
-  chips.classList.toggle('show', y > vh * 0.7);
   toTop.classList.toggle('show', y > vh);
-  let cur = null;
-  sections.forEach(s => { if(s.getBoundingClientRect().top <= 160) cur = s.id; });
-  chipLinks.forEach(a => {
-    const on = a.getAttribute('href') === '#' + cur;
-    if(on && !a.classList.contains('on')) a.scrollIntoView({ block:'nearest', inline:'center' });
-    a.classList.toggle('on', on);
-  });
+  /* the small journey bar appears once the big timeline at the top has scrolled away */
+  const tl = $('#timeline');
+  chips.classList.toggle('show', tl ? tl.getBoundingClientRect().bottom < 90 : y > vh * 0.7);
+  let cur = -1;
+  sections.forEach((s, i) => { if(s.getBoundingClientRect().top <= 170) cur = i; });
+  chipLinks.forEach((a, i) => { a.classList.toggle('on', i === cur); a.classList.toggle('past', i < cur); });
+  const fill = $('#jrFill');
+  if(fill) fill.style.width = (cur <= 0 ? 0 : cur / (chipLinks.length - 1) * 100) + '%';
   ticking = false;
 }
 window.addEventListener('scroll', () => { if(!ticking){ ticking = true; requestAnimationFrame(onScroll); } }, { passive:true });
