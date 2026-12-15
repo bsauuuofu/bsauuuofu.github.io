@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated": "2026-12-15T22:10:40.324Z",
+  "updated": "2026-12-15T22:16:00.848Z",
   "albums": [
     {
       "id": "album-hbsx7b",
@@ -108,8 +108,8 @@
     {
       "id": "album-6pphdk",
       "title": "Picnic and New Student Orientation 2026",
-      "season": "Fall 2026",
-      "blurb": "",
+      "season": "Oct 3, 2026",
+      "blurb": "A refreshing morning walk through Red Butte Garden! Come admire the beautiful fall colors, enjoy the fresh air, and connect with friends and community members as we explore the Garden together. \n\n📅 Date: Oct 3, 2026\n📍 Venue:  South Fork Park, 4988 S Fork Rd, Provo, UT\n⏰ Time: 10:00 AM\nParticipants: 250 people",
       "folder": "assets/gallery/picnic-and-new-student-orientation-v4ft",
       "cover": 0,
       "photos": [
@@ -130,6 +130,12 @@
         },
         {
           "src": "assets/gallery/picnic-and-new-student-orientation-v4ft/mvg5abha9hf.jpg"
+        },
+        {
+          "src": "assets/gallery/picnic-and-new-student-orientation-v4ft/mxp9a5or15g.jpg"
+        },
+        {
+          "src": "assets/gallery/picnic-and-new-student-orientation-v4ft/mxp9ai7y9ar.jpg"
         }
       ]
     },
