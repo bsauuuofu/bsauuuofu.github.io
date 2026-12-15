@@ -1,10 +1,36 @@
 {
   "version": 1,
-  "updated": "2026-12-14T21:14:50.419Z",
+  "updated": "2026-12-15T21:55:03.602Z",
   "albums": [
     {
+      "id": "album-hbsx7b",
+      "title": "Inddor Games Competition",
+      "season": "",
+      "blurb": "",
+      "folder": "assets/gallery/inddor-games-competition-2qfu",
+      "cover": 0,
+      "photos": [
+        {
+          "src": "assets/gallery/inddor-games-competition-2qfu/mxp8p89zh99.jpg"
+        }
+      ]
+    },
+    {
+      "id": "album-0i6r71",
+      "title": "16 December Victory day movie watch party",
+      "season": "Fall 2026",
+      "blurb": "",
+      "folder": "assets/gallery/16-december-victory-day-movie-watch-part-sl4f",
+      "cover": 0,
+      "photos": [
+        {
+          "src": "assets/gallery/16-december-victory-day-movie-watch-part-sl4f/mxp8nnshbtd.jpg"
+        }
+      ]
+    },
+    {
       "id": "album-a8857j",
-      "title": "Bangladeshi Football Competition 2026",
+      "title": "Bangladeshi Football Tournament 2026",
       "season": "Fall 2026",
       "blurb": "",
       "folder": "assets/gallery/bangladeshi-football-competition-2026-pumd",
