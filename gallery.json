@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated": "2026-12-15T22:06:03.095Z",
+  "updated": "2026-12-15T22:10:40.324Z",
   "albums": [
     {
       "id": "album-hbsx7b",
@@ -136,8 +136,8 @@
     {
       "id": "album-hq4qg1",
       "title": "Stroll and Social 2026",
-      "season": "Fall 2026",
-      "blurb": "",
+      "season": "Sep 12, 2026",
+      "blurb": "A refreshing morning walk through Red Butte Garden! Come admire the beautiful fall colors, enjoy the fresh air, and connect with friends and community members as we explore the Garden together. \n\n📅 Date: Sep 12, 2026\n📍 Venue:  Red Butte Garden, 2188 Red Butte Canyon Road, Salt Lake City, UT 84108\n⏰ Time: 9:00 AM\nParticipants: 21 people",
       "folder": "assets/gallery/stroll-and-social-2026-u3jr",
       "cover": 0,
       "photos": [
@@ -155,8 +155,8 @@
     {
       "id": "get_involved_fair_2026",
       "title": "Get Involved Fair 2026 Tabling",
-      "season": "Fall 2026",
-      "blurb": "Our table on campus, meeting the students who joined us this year.",
+      "season": "August 21, 2026",
+      "blurb": "Our table on campus, meeting the students who joined us this year.\n\n📅 Date: August 21, 2026\n📍 Venue:  Union Patio, Salt Lake City, UT 84112; Salt Lake City, UT 84108\n⏰ Time: 10:00 AM & 2:00 PM\nParticipants: Revolving",
       "folder": "assets/get_involved_fair_2026",
       "cover": 0,
       "photos": [
@@ -177,6 +177,9 @@
         },
         {
           "src": "assets/get_involved_fair_2026/6.jpg"
+        },
+        {
+          "src": "assets/get_involved_fair_2026/mxp94nslmwn.jpg"
         }
       ]
     },
@@ -184,7 +187,7 @@
       "id": "2026_watch_party",
       "title": "World Cup final 2026 Watch Party",
       "season": "Summer 2026",
-      "blurb": "BSAUU is hosting two watch parties where we can come together to cheer, celebrate, and enjoy the games as a community. \n\nQuater Final and Final\n📅 Date: July 11 & 19, 2026  \n📍 Venue:  East Village Community Center & Cottonwood Community Center, Salt Lake City, UT 84112; Salt Lake City, UT 84108\n⏰ Time: 2:30 PM & 12:30 PM",
+      "blurb": "BSAUU is hosting two watch parties where we can come together to cheer, celebrate, and enjoy the games as a community. \n\nQuater Final and Final\n📅 Date: July 11 & 19, 2026  \n📍 Venue:  East Village Community Center & Cottonwood Community Center, Salt Lake City, UT 84112; Salt Lake City, UT 84108\n⏰ Time: 2:30 PM & 12:30 PM\nParticipants: 132 people",
       "folder": "assets/2026_watch_party",
       "cover": 0,
       "photos": [
@@ -205,6 +208,9 @@
         },
         {
           "src": "assets/2026_watch_party/6.jpg"
+        },
+        {
+          "src": "assets/2026_watch_party/mxp943v7k2o.jpg"
         }
       ]
     },
@@ -212,7 +218,7 @@
       "id": "album-eletma",
       "title": "Farewell to Outgoing Students 2026",
       "season": "May 8, 2026",
-      "blurb": "Farewell Celebration honoring all our graduating members!\n\n📅 Date: Friday, May 8, 2026  \n📍 Venue: Theatre A Ray Olpin University Union, Salt Lake City, UT  \n⏰ Time: 5:30 PM - 6:00 PM",
+      "blurb": "Farewell Celebration honoring all our graduating members!\n\n📅 Date: Friday, May 8, 2026  \n📍 Venue: Theatre A Ray Olpin University Union, Salt Lake City, UT  \n⏰ Time: 5:30 PM - 6:00 PM\nParticipants: 9 people",
       "folder": "assets/gallery/farewell-to-outgoing-students-v40w",
       "cover": 0,
       "photos": [
