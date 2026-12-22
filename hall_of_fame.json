@@ -1,0 +1,77 @@
+{
+  "version": 1,
+  "years": [
+    {
+      "id": "y2026",
+      "label": "2026",
+      "competitions": [
+        {
+          "title": "Bangladeshi Football Tournament",
+          "rows": [
+            {
+              "award": "Champions",
+              "name": "Weekend Warriors",
+              "note": "Captain: Munawar Jawad"
+            },
+            {
+              "award": "Runners-up",
+              "name": "SLC Ruthless VIII",
+              "note": "Captain: Abrar Akib"
+            },
+            {
+              "award": "Player of the Tournament",
+              "name": "Sohel Rana"
+            },
+            {
+              "award": "Golden Boot",
+              "name": "Neel Nilave"
+            },
+            {
+              "award": "Golden Gloves",
+              "name": "Syed Fahim Ahmed"
+            },
+            {
+              "award": "Emerging Player",
+              "name": "Mehedi Ha"
+            }
+          ]
+        },
+        {
+          "title": "Bangladeshi Cricket Tournament",
+          "rows": [
+            {
+              "award": "Champions",
+              "name": "Utah Fires",
+              "note": "Captain: Adnan Roman"
+            },
+            {
+              "award": "Runners-up",
+              "name": "Utah Bears",
+              "note": "Captain: Mahbub Mayan"
+            },
+            {
+              "award": "MVP",
+              "name": "Adnan Roman"
+            },
+            {
+              "award": "Best Batsman",
+              "name": "Adnan Roman"
+            },
+            {
+              "award": "Best Bowler",
+              "name": "Shamit Fatin"
+            },
+            {
+              "award": "Emerging Player",
+              "name": "Nobin Hossain"
+            },
+            {
+              "award": "Most Impactful Player",
+              "name": "Abrar Nadib"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

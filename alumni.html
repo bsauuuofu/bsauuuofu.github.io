@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Alumni | BSAUU</title>
+<meta name="description" content="Where Bangladeshi alumni of the University of Utah are now.">
+<meta name="theme-color" content="#004b37">
+<link rel="icon" type="image/png" href="assets/logo.png">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/pages.css">
+<link rel="stylesheet" href="css/map.css">
+<script src="firebase-config.js"></script>
+<script src="js/site-data.js"></script>
+</head>
+<body>
+<nav id="navbar" class="solid">
+  <div class="wrap nav-row">
+    <a href="index.html" class="brand">
+      <span class="brand-mark"><img src="assets/logo.png" alt="" width="30" height="30"></span>
+      <span class="brand-text"><span id="brandName">BSAUU</span><span class="brand-sub">University of Utah</span></span>
+    </a>
+    <div class="nav-links">
+      <a href="index.html#about" class="navlink">About us</a>
+      <a href="index.html#events" class="navlink">Calendar</a>
+      <a href="index.html#gallery" class="navlink">Gallery</a>
+      <a href="index.html#resources" class="navlink">Resources</a>
+      <a href="new_students.html" class="navlink">New student</a>
+      <a href="index.html#committee" class="navlink">Committee</a>
+      <a href="hall_of_fame.html" class="navlink">Hall of Fame</a>
+      <a href="alumni.html" class="navlink" data-active="true" aria-current="page">Alumni</a>
+      <a href="index.html#join" class="btn btn-red btn-sm">Join us</a>
+    </div>
+    <button id="burger" aria-label="Open menu" aria-expanded="false"><i class="fas fa-bars"></i></button>
+  </div>
+  <div id="mobileMenu"><div class="mm-box">
+      <a href="index.html#about">About us</a>
+      <a href="index.html#events">Calendar</a>
+      <a href="index.html#gallery">Gallery</a>
+      <a href="index.html#resources">Resources</a>
+      <a href="new_students.html">New student</a>
+      <a href="index.html#committee">Committee</a>
+      <a href="hall_of_fame.html">Hall of Fame</a>
+      <a href="alumni.html" data-active="true" aria-current="page">Alumni</a>
+      <a href="index.html#join" class="btn btn-red" style="margin-top:8px;color:#fff;text-align:center">Join us</a>
+  </div></div>
+</nav>
+
+<!-- Edited in admin.html -> Alumni. Nothing to change in this file. -->
+<main class="page map-page">
+  <div class="wrap wide">
+    <div class="page-head">
+      <h1 class="title">Our <em>alumni</em></h1>
+      <p class="lede" id="note">Point at a dot, or tap it, to see who is there.</p>
+    </div>
+    <div class="map-box" id="map" role="region" aria-label="World map of alumni"></div>
+  </div>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="f-bottom" style="margin-top:0">
+      <p>&copy; 2026 Bangladesh Student Association at the University of Utah.</p>
+      <p><a href="index.html">Back to the main site</a></p>
+    </div>
+  </div>
+</footer>
+
+<script src="js/world-map-data.js"></script>
+<script src="js/world-map.js"></script>
+<script>
+const box = document.getElementById('map');
+const pop = document.createElement('div');
+pop.className = 'pop wm-skip'; pop.hidden = true;
+let active = null, pinned = false, timer = 0;
+
+function place(){
+  if(!active) return;
+  if(active.style.visibility === 'hidden') return close();
+  const b = box.getBoundingClientRect(), d = active.getBoundingClientRect();
+  const x = d.left - b.left + d.width / 2, y = d.top - b.top + d.height / 2, w = pop.offsetWidth, h = pop.offsetHeight;
+  const top = y - h - 12 >= 0 ? y - h - 12 : Math.min(y + 12, b.height - h - 8);   // above the dot if it fits, otherwise below
+  pop.style.left = Math.max(8, Math.min(b.width - w - 8, x - w / 2)) + 'px';
+  pop.style.top = Math.max(8, top) + 'px';
+}
+function open(p, dot){
+  clearTimeout(timer);
+  if(active !== dot){
+    if(active) active.classList.remove('on');
+    active = dot; dot.classList.add('on');
+    const e = SITE.esc, li = SITE.url(p.linkedin), em = SITE.mail(p.email);
+    pop.innerHTML = `<span class="face"><span aria-hidden="true">${e(SITE.initials(p.name))}</span></span>
+      <b>${e(p.name)}</b><span class="where">${e(p.place || '')}</span>
+      ${li || em ? `<div class="links">
+        ${li ? `<a href="${e(li)}" target="_blank" rel="noopener noreferrer"><i class="fab fa-linkedin-in" aria-hidden="true"></i>LinkedIn</a>` : ''}
+        ${em ? `<a href="mailto:${e(em)}"><i class="fas fa-envelope" aria-hidden="true"></i>${e(em)}</a>` : ''}</div>` : ''}`;
+    if(p.photo){                                         // no photo, or it fails to load: the initials stay
+      const img = new Image(); img.alt = '';
+      img.onload = () => { if(active === dot) pop.querySelector('.face').append(img); };
+      SITE.setImg(img, p.photo);
+    }
+  }
+  pop.hidden = false; place();
+}
+function close(){ clearTimeout(timer); if(active) active.classList.remove('on'); active = null; pinned = false; pop.hidden = true; }
+const later = () => { if(!pinned){ clearTimeout(timer); timer = setTimeout(close, 260); } };   // time to move onto the card
+
+const map = WorldMap(box, {
+  onMove: place,
+  onPick: close,
+  onDot(p, dot){
+    dot.addEventListener('pointerenter', e => { if(e.pointerType === 'mouse' && !pinned) open(p, dot); });
+    dot.addEventListener('pointerleave', e => { if(e.pointerType === 'mouse') later(); });
+    dot.addEventListener('focus', () => { if(dot.matches(':focus-visible')) open(p, dot); });
+    dot.addEventListener('click', () => { if(active === dot && pinned) return close(); open(p, dot); pinned = true; });
+  }
+});
+box.querySelector('.wm-dots').after(pop);
+pop.addEventListener('pointerenter', () => clearTimeout(timer));
+pop.addEventListener('pointerleave', e => { if(e.pointerType === 'mouse') later(); });
+document.addEventListener('keydown', e => { if(e.key === 'Escape') close(); });
+
+SITE.load('alumni').then(d => {
+  const people = ((d || {}).people || []).filter(p => p && p.name && !p.hidden);
+  if(!people.length) document.getElementById('note').textContent = 'Alumni will appear on this map soon.';
+  map.setPoints(people.map(p => ({ ...p, label: [p.name, p.place].filter(Boolean).join(', ') })));
+}).catch(() => { document.getElementById('note').textContent = 'The alumni list could not be loaded. Please refresh the page.'; });
+
+const burger = document.getElementById('burger'), menu = document.getElementById('mobileMenu');
+burger.addEventListener('click', () => {
+  const open = menu.classList.toggle('open');
+  burger.setAttribute('aria-expanded', String(open));
+  burger.innerHTML = open ? '<i class="fas fa-times"></i>' : '<i class="fas fa-bars"></i>';
+});
+</script>
+</body>
+</html>

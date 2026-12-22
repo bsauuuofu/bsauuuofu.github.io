@@ -1,0 +1,98 @@
+{
+  "version": 1,
+  "departments": [
+    {
+      "dept": "Chemistry",
+      "level": "PhD",
+      "people": [
+        {
+          "name": "Abdullah Arafat"
+        },
+        {
+          "name": "Md Alamgir Kabir"
+        }
+      ]
+    },
+    {
+      "dept": "Chemical Engineering",
+      "level": "PhD",
+      "people": [
+        {
+          "name": "Wahidur Rahman"
+        }
+      ]
+    },
+    {
+      "dept": "Computer Science",
+      "level": "PhD",
+      "people": [
+        {
+          "name": "Shamit Fatin"
+        }
+      ]
+    },
+    {
+      "dept": "Electrical & Computer Engineering",
+      "level": "Undergraduate",
+      "people": [
+        {
+          "name": "Shad Iqbal Pathan"
+        }
+      ]
+    },
+    {
+      "dept": "Geology & Geophysics",
+      "level": "PhD",
+      "people": [
+        {
+          "name": "Faiyad H Rishal"
+        }
+      ]
+    },
+    {
+      "dept": "Mechanical Engineering",
+      "level": "PhD",
+      "people": [
+        {
+          "name": "Toushiqul Islam (Sizan)"
+        }
+      ]
+    },
+    {
+      "dept": "Nutrition & Integrative Physiology",
+      "level": "PhD",
+      "people": [
+        {
+          "name": "Md Shariful Islam"
+        }
+      ]
+    },
+    {
+      "dept": "Oncological Sciences",
+      "level": "PhD",
+      "people": [
+        {
+          "name": "Mumtaz Shirin"
+        }
+      ]
+    },
+    {
+      "dept": "Physics & Astronomy",
+      "level": "PhD",
+      "people": [
+        {
+          "name": "Arshe Alavee Aziz"
+        }
+      ]
+    },
+    {
+      "dept": "Health & Human Services",
+      "level": "",
+      "people": [
+        {
+          "name": "Monisha Deepta"
+        }
+      ]
+    }
+  ]
+}

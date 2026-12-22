@@ -1,0 +1,1176 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<!--
+========================================================================
+  BSAUU SITE EDITOR — the only admin page
+========================================================================
+  Sign in with an admin email and password (Firebase Authentication).
+     Events & gallery        albums, photos, captions      -> index.html
+     Committee               terms, members, photos        -> index.html
+     New student contacts    people by department   -> new_students.html
+     Hall of Fame            winners by year        -> hall_of_fame.html
+     Alumni                  people on the world map     -> alumni.html
+
+  "Publish" saves to Firebase; the website shows it on the next refresh.
+  Connection settings: firebase-config.js.  Who may publish: the
+  "admins" list in the database, enforced by database.rules.json.
+========================================================================
+-->
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex, nofollow">
+<title>Site editor | BSAUU</title>
+<link rel="icon" type="image/png" href="assets/logo.png">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/map.css">
+<style>
+:root{
+  --paper:#fffdf8; --paper-2:#f7f2e8; --ink:#16211c; --muted:#5d6a63;
+  --green:#004b37; --green-700:#00382a; --green-900:#021c14;
+  --red:#e0283c; --red-700:#b5172b; --flag-red:#f42a41;
+  --line:rgba(0,75,55,.18);
+  --serif:'Cormorant Garamond',Georgia,serif;
+  --sans:'Jost',system-ui,-apple-system,'Segoe UI',sans-serif;
+  --ease:cubic-bezier(.16,1,.3,1);
+  --shadow:0 24px 60px -30px rgba(2,28,20,.4);
+  --card:#fff; --jaali:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='48' height='72' viewBox='0 0 48 72'%3E%3Cpath d='M24 0C24 18 48 18 48 36C48 54 24 54 24 72M24 0C24 18 0 18 0 36C0 54 24 54 24 72' fill='none' stroke='%23004b37' stroke-opacity='.075'/%3E%3C/svg%3E");
+  --kantha:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='44' height='18' viewBox='0 0 44 18'%3E%3Cg stroke='%23fffdf8' stroke-opacity='.55' stroke-width='1.5' stroke-linecap='round'%3E%3Cpath d='M3 3h9M32 3h9M3 15h9M32 15h9'/%3E%3C/g%3E%3Cpath d='M22 3l6 6-6 6-6-6z' fill='none' stroke='%23f42a41' stroke-width='1.4'/%3E%3Ccircle cx='22' cy='9' r='1.6' fill='%23f42a41'/%3E%3C/svg%3E");
+}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:var(--paper-2) var(--jaali);color:var(--ink);font-family:var(--sans);font-size:16px;line-height:1.55;min-height:100vh}
+h1,h2,h3{font-family:var(--serif);font-weight:600;margin:0;line-height:1.1;color:var(--green-900)}
+button,input,textarea{font:inherit;color:inherit}
+button{cursor:pointer;background:none;border:0;padding:0}
+a{color:var(--green)}
+.hidden{display:none!important}
+:focus-visible{outline:3px solid var(--red);outline-offset:2px;border-radius:6px}
+
+/* buttons */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:.55rem;border-radius:999px;padding:11px 22px;font-weight:500;letter-spacing:.02em;transition:background .25s,color .25s,transform .25s var(--ease),box-shadow .25s;white-space:nowrap;text-decoration:none}
+.btn:hover{transform:translateY(-2px)}
+.btn:disabled{opacity:.45;cursor:not-allowed;transform:none}
+.btn-red{background:var(--red);color:#fff;box-shadow:0 12px 24px -14px rgba(224,40,60,.9)}
+.btn-red:hover{background:var(--red-700)}
+.btn-green{background:var(--green);color:#fff}
+.btn-green:hover{background:var(--green-700)}
+.btn-ghost{border:1.5px solid var(--line);color:var(--green-900);background:#fff}
+.btn-ghost:hover{border-color:var(--green)}
+.btn-danger{color:var(--red-700);border:1.5px solid rgba(224,40,60,.35);background:#fff}
+.btn-danger:hover{background:var(--red);color:#fff;border-color:var(--red)}
+.btn-sm{padding:8px 16px;font-size:14px}
+.btn-light{border:1.5px solid rgba(255,253,248,.4);color:#fff}
+.btn-light:hover{background:rgba(255,253,248,.12)}
+
+/* form fields */
+label.f{display:block;margin-bottom:18px}
+label.f > span{display:block;font-size:12px;letter-spacing:.18em;text-transform:uppercase;font-weight:600;color:var(--red);margin-bottom:7px}
+label.f small{display:block;color:var(--muted);font-size:13px;margin-top:6px}
+.in{width:100%;border:1.5px solid var(--line);background:#fff;border-radius:12px;padding:12px 14px;font-size:16px;transition:border-color .2s,box-shadow .2s}
+.in:focus{outline:0;border-color:var(--green);box-shadow:0 0 0 4px rgba(0,75,55,.1)}
+textarea.in{resize:vertical;min-height:110px;line-height:1.5}
+.row2{display:grid;gap:14px}
+@media (min-width:640px){.row2{grid-template-columns:1fr 1fr}}
+.check{display:flex;align-items:center;gap:10px;font-size:15px;cursor:pointer;user-select:none}
+.check input{width:18px;height:18px;accent-color:var(--green)}
+
+/* ---------- top bar ---------- */
+.top{position:sticky;top:0;z-index:30;background:var(--green-900);color:var(--paper)}
+.top::after{content:'';position:absolute;left:0;right:0;bottom:-9px;height:9px;background:var(--kantha) repeat-x center/26px 11px;background-color:var(--green-900)}
+.top-in{max-width:1320px;margin:0 auto;padding:12px 20px;display:flex;align-items:center;gap:16px;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:12px;margin-right:auto;text-decoration:none;color:inherit}
+.brand-mark{width:42px;height:42px;border-radius:50%;background:var(--paper);display:grid;place-items:center;box-shadow:0 0 0 1.5px var(--flag-red),0 0 0 4px var(--green-900),0 0 0 5px rgba(255,253,248,.35)}
+.brand-mark img{width:26px;height:26px;object-fit:contain}
+.brand b{font-family:var(--serif);font-size:1.45rem;letter-spacing:.03em;display:block;line-height:1}
+.brand small{font-size:10.5px;letter-spacing:.22em;text-transform:uppercase;color:#ffb3bd}
+.who{display:flex;align-items:center;gap:10px;font-size:14px;color:rgba(255,253,248,.8)}
+.who img{width:30px;height:30px;border-radius:50%;border:2px solid rgba(255,253,248,.4)}
+.status{font-size:13px;padding:6px 14px;border-radius:999px;background:rgba(255,253,248,.1);color:rgba(255,253,248,.85);white-space:nowrap}
+.status.dirty{background:var(--flag-red);color:#fff}
+
+/* ---------- login ---------- */
+.login{max-width:980px;margin:60px auto;padding:0 20px;display:grid;gap:26px}
+@media (min-width:900px){.login{grid-template-columns:1.05fr .95fr;align-items:start}}
+.card{background:#fff;border:1px solid var(--line);border-radius:24px;padding:34px;box-shadow:var(--shadow)}
+.card h1{font-size:2.4rem;margin-bottom:6px}
+.card h1 em{color:var(--red)}
+.lede{color:var(--muted);margin:0 0 26px}
+.err{background:#fff1f2;border:1px solid rgba(224,40,60,.35);color:var(--red-700);padding:12px 14px;border-radius:12px;font-size:14.5px;margin-bottom:18px}
+.help{background:var(--green-900);color:rgba(255,253,248,.85);border:0}
+.help h2{color:var(--paper);font-size:1.7rem;margin-bottom:12px}
+.help ol{padding-left:20px;margin:0 0 16px}
+.help li{margin-bottom:9px}
+.help b{color:#fff}
+.help a{color:#ff9aa6}
+.help .note{font-size:13.5px;color:rgba(255,253,248,.65);border-top:1px solid rgba(255,253,248,.15);padding-top:14px;margin:0}
+.adv summary{cursor:pointer;color:var(--muted);font-size:14px;margin-bottom:12px}
+
+/* ---------- editor layout ---------- */
+.app{max-width:1320px;margin:0 auto;padding:34px 20px 120px;display:grid;gap:26px}
+@media (min-width:960px){.app{grid-template-columns:330px minmax(0,1fr);align-items:start}}
+.side{background:#fff;border:1px solid var(--line);border-radius:22px;padding:16px;box-shadow:var(--shadow)}
+@media (min-width:960px){.side{position:sticky;top:92px;max-height:calc(100vh - 116px);overflow:auto}}
+.side-head{display:flex;align-items:center;justify-content:space-between;padding:6px 6px 14px;border-bottom:1px solid var(--line);margin-bottom:10px}
+.side-head h2{font-size:1.5rem}
+.alist{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:6px}
+.aitem{display:flex;align-items:center;gap:12px;padding:9px;border-radius:14px;cursor:pointer;border:1.5px solid transparent;transition:background .2s,border-color .2s}
+.aitem:hover{background:var(--paper)}
+.aitem.on{background:var(--paper);border-color:var(--green)}
+.athumb{width:54px;height:54px;border-radius:12px;flex:none;background:var(--paper-2) center/cover;display:grid;place-items:center;color:var(--line);font-size:20px;overflow:hidden}
+.athumb img{width:100%;height:100%;object-fit:cover}
+.ainfo{min-width:0;flex:1}
+.ainfo b{display:block;font-family:var(--serif);font-size:1.15rem;line-height:1.2;color:var(--green-900);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ainfo span{display:block;font-size:12.5px;color:var(--muted)}
+.tag{display:inline-block;font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;padding:2px 8px;border-radius:99px;background:var(--paper-2);color:var(--muted);margin-left:4px}
+.tag.red{background:#ffe4e7;color:var(--red-700)}
+.amove{display:flex;flex-direction:column;gap:2px}
+.amove button{width:28px;height:24px;border-radius:8px;color:var(--muted);font-size:12px}
+.amove button:hover{background:var(--paper-2);color:var(--green)}
+.amove button:disabled{opacity:.25;cursor:default;background:none}
+
+.main{min-width:0}
+.panel{background:#fff;border:1px solid var(--line);border-radius:24px;padding:30px;box-shadow:var(--shadow);margin-bottom:24px}
+.panel-head{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:24px}
+.panel-head h2{font-size:2rem;margin-right:auto}
+.kicker{font-family:var(--serif);font-style:italic;color:var(--red);font-size:1.1rem;margin-bottom:2px}
+.count{font-size:12.5px;color:var(--muted);text-align:right;margin-top:4px}
+
+/* photos */
+.ph-head{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;margin-bottom:6px}
+.ph-head h3{font-size:1.6rem}
+.hint{color:var(--muted);font-size:14px;margin:0 0 20px}
+.grid{display:grid;gap:16px;grid-template-columns:repeat(auto-fill,minmax(180px,1fr))}
+.ph{position:relative;border:1px solid var(--line);border-radius:16px;overflow:hidden;background:var(--paper);display:flex;flex-direction:column}
+.ph.cover{border-color:var(--red);box-shadow:0 0 0 2px rgba(224,40,60,.25)}
+.ph-img{position:relative;aspect-ratio:4/3;background:var(--paper-2);cursor:zoom-in}
+.ph-img img{width:100%;height:100%;object-fit:cover;display:block}
+.badge{position:absolute;top:8px;left:8px;font-size:10.5px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;padding:3px 9px;border-radius:99px;color:#fff;background:var(--red)}
+.badge.new{left:auto;right:8px;background:var(--green)}
+.ph-tools{display:flex;justify-content:space-between;padding:6px 6px 0}
+.ph-tools button{width:34px;height:32px;border-radius:9px;color:var(--muted);font-size:14px;transition:background .2s,color .2s}
+.ph-tools button:hover{background:var(--paper-2);color:var(--green)}
+.ph-tools button.star.on{color:var(--red)}
+.ph-tools button.del:hover{background:#ffe4e7;color:var(--red-700)}
+.ph-tools button:disabled{opacity:.25;cursor:default;background:none}
+.ph input{border:0;border-top:1px solid var(--line);background:#fff;padding:10px 12px;font-size:14px;width:100%;margin-top:6px}
+.ph input:focus{outline:0;background:var(--paper)}
+
+.drop{border:2px dashed rgba(0,75,55,.35);border-radius:16px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;text-align:center;min-height:200px;padding:20px;cursor:pointer;color:var(--green);background:rgba(0,75,55,.03);transition:background .2s,border-color .2s}
+.drop:hover,.drop.over{background:rgba(0,75,55,.08);border-color:var(--green)}
+.drop i{font-size:28px;color:var(--red)}
+.drop b{font-family:var(--serif);font-size:1.25rem}
+.drop small{color:var(--muted);font-size:12.5px}
+
+.empty{text-align:center;padding:60px 24px}
+.empty h2{font-size:2.2rem;margin-bottom:8px}
+.empty p{color:var(--muted);max-width:52ch;margin:0 auto 24px}
+.empty .acts{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+
+/* bottom publish bar */
+.bar{position:fixed;left:0;right:0;bottom:0;z-index:40;transform:translateY(110%);transition:transform .45s var(--ease)}
+.bar.show{transform:none}
+.bar-in{max-width:900px;margin:0 auto 18px;background:var(--green-900);color:var(--paper);border-radius:999px;padding:10px 10px 10px 26px;display:flex;align-items:center;gap:12px;box-shadow:0 24px 50px -20px rgba(2,28,20,.8)}
+.bar-in p{margin:0 auto 0 0;font-size:15px}
+.bar-in p b{color:#ff9aa6}
+@media (max-width:640px){.bar-in{border-radius:22px;flex-wrap:wrap;margin:0 10px 10px;padding:14px}.bar-in p{width:100%}}
+
+/* view switch */
+.views{display:flex;gap:4px;background:rgba(255,253,248,.08);padding:4px;border-radius:999px}
+.views button{color:rgba(255,253,248,.75);padding:8px 16px;border-radius:999px;font-size:14.5px;font-weight:500;position:relative;transition:background .25s,color .25s}
+.views button:hover{color:#fff}
+.views button.on{background:var(--paper);color:var(--green-900)}
+.views button.has-changes::after{content:'';position:absolute;top:6px;right:8px;width:7px;height:7px;border-radius:50%;background:var(--flag-red)}
+@media (max-width:720px){.views{order:5;width:100%;justify-content:center}}
+
+/* committee */
+.avatar{position:relative;display:inline-grid;place-items:center;width:44px;height:44px;border-radius:50%;overflow:hidden;flex:none;
+  background:radial-gradient(circle at 35% 30%,#0a6b4f,var(--green) 55%,var(--green-900));box-shadow:0 0 0 2px #fff,0 0 0 3px rgba(224,40,60,.5)}
+.avatar .ini{font-family:var(--serif);font-weight:600;color:var(--paper);font-size:1.05rem;letter-spacing:.03em}
+.avatar img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.avatar.big{width:112px;height:112px;box-shadow:0 0 0 4px #fff,0 0 0 5.5px var(--green),0 0 0 9px #fff,0 0 0 10px rgba(224,40,60,.5)}
+.avatar.big .ini{font-size:2.5rem}
+.athumb.stack{background:none;display:flex;align-items:center;width:62px;overflow:visible}
+.athumb.stack .avatar{width:32px;height:32px;margin-right:-14px}
+.athumb.stack .avatar .ini{font-size:.8rem}
+.mlist{display:flex;flex-direction:column;gap:16px}
+.mrow{display:grid;gap:18px;padding:22px;border:1px solid var(--line);border-radius:18px;background:var(--paper)}
+@media (min-width:760px){.mrow{grid-template-columns:150px minmax(0,1fr) 40px;align-items:start}}
+.mphoto{display:flex;flex-direction:column;align-items:center;gap:10px;text-align:center}
+.mphoto .avatar{margin:8px 0 6px}
+.mfields label.f{margin-bottom:12px}
+.mtools{display:flex;gap:4px}
+@media (min-width:760px){.mtools{flex-direction:column}}
+.mtools button{width:36px;height:34px;border-radius:9px;color:var(--muted)}
+.mtools button:hover{background:#fff;color:var(--green)}
+.mtools button.del:hover{background:#ffe4e7;color:var(--red-700)}
+.mtools button:disabled{opacity:.25;cursor:default;background:none}
+.btn-xs{padding:6px 14px;font-size:13px}
+.linkbtn{font-size:13px;color:var(--red-700);text-decoration:underline;text-underline-offset:3px}
+.muted{color:var(--muted);font-size:12.5px;line-height:1.3}
+.tag.green{background:#dff1ea;color:var(--green)}
+.in.bad{border-color:var(--red);box-shadow:0 0 0 4px rgba(224,40,60,.1)}
+.bad-note{color:var(--red-700)!important}
+select.in{appearance:auto}
+
+/* busy overlay + toasts */
+.busy{position:fixed;inset:0;z-index:60;background:rgba(2,28,20,.7);backdrop-filter:blur(4px);display:grid;place-items:center;padding:20px}
+.busy-box{background:#fff;border-radius:22px;padding:30px 34px;width:min(440px,100%);text-align:center}
+.busy-box i{font-size:30px;color:var(--red);margin-bottom:12px}
+.busy-box p{margin:0 0 14px;font-size:16px}
+.prog{height:8px;border-radius:99px;background:var(--paper-2);overflow:hidden}
+.prog span{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--green),var(--red));transition:width .3s}
+.toasts{position:fixed;top:84px;right:18px;z-index:70;display:flex;flex-direction:column;gap:10px;max-width:min(380px,calc(100vw - 36px))}
+.toast{background:#fff;border-left:4px solid var(--green);border-radius:12px;padding:12px 16px;box-shadow:var(--shadow);font-size:14.5px;animation:tin .4s var(--ease)}
+.toast.bad{border-left-color:var(--red)}
+@keyframes tin{from{opacity:0;transform:translateX(20px)}}
+
+/* big photo preview */
+.peek{position:fixed;inset:0;z-index:80;background:rgba(2,20,14,.92);display:grid;place-items:center;padding:30px;cursor:zoom-out}
+.peek img{max-width:100%;max-height:100%;border-radius:12px}
+
+/* map picker, city search, rows */
+.pick{height:300px;border:1px solid var(--line);border-radius:16px;background:var(--paper)}
+.pick .wm-dot{pointer-events:none}
+.sugg{position:relative}
+.sugg ul{position:absolute;left:0;right:0;top:100%;z-index:20;margin:4px 0 0;padding:6px;list-style:none;background:#fff;border:1px solid var(--line);border-radius:14px;box-shadow:var(--shadow);max-height:270px;overflow:auto}
+.sugg li button{display:block;width:100%;text-align:left;padding:10px 12px;border-radius:9px}
+.sugg li button:hover,.sugg li button:focus-visible{background:var(--paper-2)}
+.rows{display:grid;gap:12px}
+.rowline{display:grid;gap:10px;padding:14px;border:1px solid var(--line);border-radius:16px;background:var(--paper)}
+.rowline .mtools{flex-direction:row}
+.rowline small.bad-note:empty{display:none}
+@media (min-width:760px){.rowline{grid-template-columns:repeat(3,minmax(0,1fr)) auto;align-items:start}.rowline .mtools{padding-top:7px}}
+.rowline .in{padding:10px 12px}
+.comp-head{display:flex;gap:12px;align-items:end;margin-bottom:16px}
+.comp-head label.f{flex:1;margin:0}
+.filter{margin:4px 0 10px;padding:10px 12px;font-size:15px}
+.ok{background:#dff1ea;border:1px solid rgba(0,75,55,.25);color:var(--green-700);padding:12px 14px;border-radius:12px;font-size:14.5px;margin-bottom:18px}
+.uid{display:block;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:14px;margin-top:6px;user-select:all;overflow-wrap:anywhere}
+.views{flex-wrap:wrap}
+.views button{padding:8px 13px}
+@media (max-width:1240px){.views{order:5;width:100%;justify-content:center}}
+@media (max-width:720px){.views{border-radius:20px}.views button i{display:none}}
+
+</style>
+<script src="firebase-config.js"></script>
+<script src="js/site-data.js"></script>
+</head>
+<body>
+
+<header class="top">
+  <div class="top-in">
+    <a class="brand" href="index.html" title="Back to the website">
+      <span class="brand-mark"><img src="assets/logo.png" alt=""></span>
+      <span><b>BSAUU</b><small>Site editor</small></span>
+    </a>
+    <nav class="views hidden" id="views" aria-label="What to edit">
+      <button data-view="gallery"><i class="far fa-images"></i> Events &amp; gallery</button>
+      <button data-view="committee"><i class="fas fa-users"></i> Committee</button>
+      <button data-view="contacts"><i class="far fa-address-book"></i> New student contacts</button>
+      <button data-view="hall"><i class="fas fa-trophy"></i> Hall of Fame</button>
+      <button data-view="alumni"><i class="fas fa-earth-asia"></i> Alumni</button>
+    </nav>
+    <span class="status hidden" id="status">All changes published</span>
+    <a class="btn btn-light btn-sm" id="viewSite" href="index.html" target="_blank" rel="noopener"><i class="fas fa-up-right-from-square"></i> View site</a>
+    <button class="btn btn-light btn-sm hidden" id="signOut"><i class="fas fa-right-from-bracket"></i> Sign out</button>
+  </div>
+</header>
+
+<!-- ================= SIGN IN ================= -->
+<section class="login" id="loginView">
+  <div class="card">
+    <h1>Site <em>editor</em></h1>
+    <p class="lede">Sign in with your admin account to update the website.</p>
+    <div class="err hidden" id="loginErr" role="alert"></div>
+    <div class="ok hidden" id="loginOk" role="status"></div>
+    <form id="loginForm">
+      <label class="f"><span>Email</span><input class="in" id="fEmail" type="email" autocomplete="username" required spellcheck="false"></label>
+      <label class="f"><span>Password</span><input class="in" id="fPass" type="password" autocomplete="current-password" required></label>
+      <label class="check" style="margin:4px 0 22px"><input type="checkbox" id="fRemember"> Keep me signed in on this device</label>
+      <button class="btn btn-red" type="submit" id="loginBtn">Sign in</button>
+      <button class="linkbtn" type="button" id="forgot" style="margin-left:16px">Forgot password?</button>
+    </form>
+  </div>
+
+  <div class="card help hidden" id="setupHelp">
+    <h2>Connect Firebase first</h2>
+    <ol>
+      <li>In the <a href="https://console.firebase.google.com/" target="_blank" rel="noopener">Firebase console</a>, create a project.</li>
+      <li><b>Realtime Database</b> → Create database → start in <b>locked mode</b>. Open its <b>Rules</b> tab, paste everything from <b>database.rules.json</b>, and press Publish.</li>
+      <li><b>Authentication</b> → Get started → turn on <b>Email/Password</b>. In <b>Users</b>, add each admin's email and password, and copy the <b>User UID</b>.</li>
+      <li>Back in the database's <b>Data</b> tab, add a key <b>admins</b>, and under it each UID with the value <b>true</b> (boolean, not text).</li>
+      <li><b>Project settings</b> → Your apps → Web. Copy <b>apiKey</b> and <b>databaseURL</b> into <b>firebase-config.js</b> and upload that file to GitHub.</li>
+    </ol>
+    <p class="note">Then reload this page and sign in.</p>
+  </div>
+  <div class="card help" id="loginHelp">
+    <h2>Need access?</h2>
+    <p>Accounts are added by whoever manages the BSAUU Firebase project, under Authentication → Users. The account must also be on the database's <b>admins</b> list before it can publish.</p>
+    <p class="note">Leave “Keep me signed in” off on a shared computer.</p>
+  </div>
+</section>
+
+<!-- ================= EDITOR ================= -->
+<div class="app hidden" id="appView">
+  <aside class="side">
+    <div class="side-head">
+      <h2 id="sideTitle"></h2>
+      <button class="btn btn-green btn-sm" id="addItem"><i class="fas fa-plus"></i> <span id="addBtnText"></span></button>
+    </div>
+    <input class="in filter hidden" id="filter" type="search" placeholder="Find a name or city" aria-label="Find a name or city">
+    <ul class="alist" id="albumList"></ul>
+    <p class="hint" id="sideHint" style="margin:14px 6px 4px;font-size:13px"></p>
+  </aside>
+  <main class="main" id="editor"></main>
+</div>
+<div class="bar" id="bar">
+  <div class="bar-in">
+    <p><b>●</b> <span id="barText">You have unsaved changes</span></p>
+    <button class="btn btn-light btn-sm" id="discard">Discard</button>
+    <button class="btn btn-red" id="publish"><i class="fas fa-cloud-arrow-up"></i> Publish to website</button>
+  </div>
+</div>
+
+<div class="busy hidden" id="busy"><div class="busy-box"><i class="fas fa-circle-notch fa-spin"></i><p id="busyText">Working…</p><div class="prog"><span id="busyProg"></span></div></div></div>
+<div class="toasts" id="toasts" aria-live="polite"></div>
+<input type="file" id="filePick" accept="image/*" multiple hidden>
+
+<script src="js/world-map-data.js"></script>
+<script src="js/world-map.js"></script>
+<script>
+const PHOTO_SIDE = 1600, THUMB_SIDE = 320;   // gallery photos: long side in pixels
+const PORTRAIT   = 480;                      // people: cropped square, this many pixels
+const JPEG_Q     = 0.82;
+const SESSION_KEY = 'bsauu-admin-session';
+
+/* ---------------- state ---------------- */
+let view = 'gallery';
+const section = o => Object.assign({ data:{}, rev:null, dirty:false, sel:0, page:'index.html' }, o);
+const G = section({ key:'gallery',   name:'gallery',              page:'index.html#gallery' });
+const C = section({ key:'committee', name:'committee',            page:'index.html#committee' });
+const P = section({ key:'contacts',  name:'new student contacts', page:'new_students.html#departments' });
+const H = section({ key:'hall',      name:'Hall of Fame',         page:'hall_of_fame.html' });
+const A = section({ key:'alumni',    name:'alumni',               page:'alumni.html' });
+const ALL = [G, C, P, H, A], REC = Object.fromEntries(ALL.map(r => [r.key, r]));
+let deleted = new Set();      // photos in Firebase to delete on publish
+
+const $ = id => document.getElementById(id);
+const el = (tag, props = {}, kids = []) => {
+  const n = document.createElement(tag);
+  for(const [k, v] of Object.entries(props)){
+    if(k === 'class') n.className = v;
+    else if(k === 'text') n.textContent = v;
+    else if(k.startsWith('on')) n.addEventListener(k.slice(2), v);
+    else if(v === true) n.setAttribute(k, '');
+    else if(v !== false && v != null) n.setAttribute(k, v);
+  }
+  (Array.isArray(kids) ? kids : [kids]).forEach(c => c != null && n.append(c));
+  return n;
+};
+const icon = cls => el('i', { class:cls });
+
+/* ---------------- small helpers ---------------- */
+function toast(msg, bad){
+  const t = el('div', { class:'toast' + (bad ? ' bad' : ''), text:msg });
+  $('toasts').append(t);
+  setTimeout(() => t.remove(), bad ? 9000 : 5000);
+}
+function busy(text, frac){
+  $('busy').classList.toggle('hidden', text === false);
+  if(text !== false){ $('busyText').textContent = text; $('busyProg').style.width = ((frac || 0) * 100) + '%'; }
+}
+const slug = s => (s || '').toLowerCase().normalize('NFKD').replace(/[̀-ͯ]/g, '')
+  .replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '').slice(0, 40);
+const rand = n => Math.random().toString(36).slice(2, 2 + n);
+
+const initials = SITE.initials;
+const fixURL  = u => { u = String(u || '').trim(); if(!u) return ''; return /^https?:\/\//i.test(u) ? u : 'https://' + u.replace(/^\/+/, ''); };
+const okURL   = u => !u || /^https?:\/\/[^\s"<>]+\.[^\s"<>]+/i.test(fixURL(u));
+const okMail  = e => !e || /^[^\s@<>"]+@[^\s@<>"]+\.[^\s@<>"]+$/.test(String(e).trim());
+
+const blobToURL = blob => new Promise((res, rej) => { const r = new FileReader(); r.onload = () => res(r.result); r.onerror = () => rej(r.error); r.readAsDataURL(blob); });
+const plural = (n, one, many) => `${n} ${n === 1 ? one : many || one + 's'}`;
+
+/* ---------------- Firebase: sign in and database ---------------- */
+let session = null;           // { email, uid, idToken, refreshToken, until }
+class FbError extends Error{ constructor(code, status){ super(code); this.code = code; this.status = status; } }
+
+async function fb(address, opts){
+  const r = await fetch(address, opts);
+  let body = null; try{ body = await r.json(); }catch(e){}
+  if(!r.ok){ const e = body && body.error; throw new FbError(typeof e === 'string' ? e : (e && e.message) || r.statusText, r.status); }
+  return body;
+}
+const authCall = (action, body) => fb(`https://identitytoolkit.googleapis.com/v1/accounts:${action}?key=${encodeURIComponent(SITE.apiKey)}`,
+  { method:'POST', headers:{ 'Content-Type':'application/json' }, body: JSON.stringify(body) });
+
+function keep(remember){
+  try{
+    localStorage.removeItem(SESSION_KEY); sessionStorage.removeItem(SESSION_KEY);
+    (remember ? localStorage : sessionStorage).setItem(SESSION_KEY, JSON.stringify({ email:session.email, uid:session.uid, refreshToken:session.refreshToken }));
+  }catch(e){}
+}
+function forget(){ session = null; try{ localStorage.removeItem(SESSION_KEY); sessionStorage.removeItem(SESSION_KEY); }catch(e){} }
+
+/* sign-in tokens last an hour; get a new one shortly before that */
+async function freshToken(){
+  if(Date.now() < session.until) return session.idToken;
+  const d = await fb(`https://securetoken.googleapis.com/v1/token?key=${encodeURIComponent(SITE.apiKey)}`,
+    { method:'POST', headers:{ 'Content-Type':'application/x-www-form-urlencoded' }, body:`grant_type=refresh_token&refresh_token=${encodeURIComponent(session.refreshToken)}` });
+  Object.assign(session, { idToken:d.id_token, refreshToken:d.refresh_token, uid:d.user_id, until: Date.now() + (d.expires_in - 300) * 1000 });
+  return session.idToken;
+}
+async function db(path, method, body){
+  const t = await freshToken();
+  return fb(`${SITE.db}/${path}.json?auth=${encodeURIComponent(t)}${method ? '&print=silent' : ''}`, method ? { method, body: JSON.stringify(body) } : { cache:'no-store' });
+}
+
+function friendly(err){
+  if(err instanceof TypeError) return 'Could not reach Firebase. Check your internet connection, and the databaseURL in firebase-config.js.';
+  const c = String(err.code || err.message || err);
+  if(/INVALID_LOGIN_CREDENTIALS|INVALID_PASSWORD|EMAIL_NOT_FOUND|INVALID_EMAIL/.test(c)) return 'That email and password do not match an admin account.';
+  if(/USER_DISABLED/.test(c)) return 'This account has been turned off in Firebase.';
+  if(/TOO_MANY_ATTEMPTS/.test(c)) return 'Too many tries. Wait a few minutes, or reset your password.';
+  if(/OPERATION_NOT_ALLOWED|PASSWORD_LOGIN_DISABLED|CONFIGURATION_NOT_FOUND/.test(c)) return 'Email/Password sign-in is not turned on in Firebase (Authentication → Sign-in method).';
+  if(/API key not valid|API_KEY_INVALID/i.test(c)) return 'The apiKey in firebase-config.js is not right.';
+  if(/TOKEN_EXPIRED|INVALID_REFRESH_TOKEN|USER_NOT_FOUND|Auth token is expired/i.test(c)) return 'Your sign-in has expired. Sign in again.';
+  if(/permission denied/i.test(c)) return 'Firebase refused this. The account may no longer be on the admins list, or database.rules.json has not been published in Firebase.';
+  return 'Firebase said: ' + c;
+}
+function say(id, msg){ ['loginErr', 'loginOk'].forEach(x => $(x).classList.toggle('hidden', x !== id)); if(id) $(id).textContent = msg; }
+
+async function enter(){
+  let admin;
+  try{ admin = await db('admins/' + session.uid); }
+  catch(e){ if(e.status === 401 && /permission/i.test(e.code)) admin = null; else throw e; }
+  if(admin !== true){
+    say('loginErr', `${session.email} is signed in but is not on the admins list yet. In the database, add this UID under "admins" with the value true:`);
+    $('loginErr').append(el('span', { class:'uid', text:session.uid }));
+    forget(); return;
+  }
+  await loadAll();
+  $('loginView').classList.add('hidden'); $('appView').classList.remove('hidden');
+  ['signOut', 'status', 'views'].forEach(id => $(id).classList.remove('hidden'));
+  $('signOut').title = session.email;
+  render();
+}
+async function signIn(){
+  say();
+  $('loginBtn').disabled = true;
+  try{
+    const d = await authCall('signInWithPassword', { email:$('fEmail').value.trim(), password:$('fPass').value, returnSecureToken:true });
+    $('fPass').value = '';
+    session = { email:d.email, uid:d.localId, idToken:d.idToken, refreshToken:d.refreshToken, until: Date.now() + (d.expiresIn - 300) * 1000 };
+    keep($('fRemember').checked);
+    await enter();
+  }catch(err){ forget(); say('loginErr', friendly(err)); }
+  finally{ $('loginBtn').disabled = false; }
+}
+async function resume(){
+  let s = null;
+  try{ s = JSON.parse(localStorage.getItem(SESSION_KEY) || sessionStorage.getItem(SESSION_KEY)); }catch(e){}
+  if(!s || !s.refreshToken) return;
+  session = Object.assign(s, { until:0 });
+  busy('Signing you in…', .2);
+  try{ await enter(); }catch(err){ if(!(err instanceof TypeError)) forget(); say('loginErr', friendly(err)); }
+  finally{ busy(false); }
+}
+async function forgot(){
+  const email = $('fEmail').value.trim();
+  if(!okMail(email) || !email){ say('loginErr', 'Type your email above first, then press “Forgot password?”.'); $('fEmail').focus(); return; }
+  try{ await authCall('sendOobCode', { requestType:'PASSWORD_RESET', email }); }
+  catch(err){ if(!/EMAIL_NOT_FOUND/.test(err.code || '')) return say('loginErr', friendly(err)); }
+  say('loginOk', `If ${email} has an account, a password reset link is on its way.`);
+}
+function signOut(){
+  if(anyDirty() && !confirm('You have unpublished changes. Sign out and lose them?')) return;
+  ALL.forEach(r => r.dirty = false); forget(); location.reload();
+}
+
+/* ---------------- data shapes ---------------- */
+function normalizeGallery(d){
+  const albums = Array.isArray(d && d.albums) ? d.albums : [];
+  return { albums: albums.map(a => ({
+    id: a.id || 'album-' + rand(5),
+    title: a.title || '', season: a.season || '', blurb: a.blurb || '',
+    hidden: !!a.hidden, folder: a.folder || '',
+    cover: Number.isInteger(a.cover) ? a.cover : 0,
+    photos: (a.photos || []).filter(p => p && p.src).map(p => ({ src: p.src, caption: p.caption || '' }))
+  }))};
+}
+function cleanGallery(){
+  return { version:1, updated: new Date().toISOString(), albums: G.data.albums.map(a => ({
+    id:a.id, title:a.title.trim(), season:a.season.trim(), blurb:a.blurb.trim(), hidden:a.hidden || undefined,
+    folder:a.folder || undefined,
+    cover: Math.max(0, Math.min(a.cover, a.photos.length - 1)),
+    photos: a.photos.map(p => p.caption.trim() ? { src:p.src, caption:p.caption.trim() } : { src:p.src })
+  }))};
+}
+function normalizeCommittee(d){
+  const terms = Array.isArray(d && d.terms) ? d.terms : [];
+  return { terms: terms.map(t => ({
+    id: t.id || 'term-' + rand(5),
+    label: t.label || '', intro: t.intro || '', layout: t.layout === 'list' ? 'list' : 'cards', hidden: !!t.hidden,
+    members: (t.members || []).filter(Boolean).map(m => ({
+      name: m.name || '', role: m.role || '', dept: m.dept || '', linkedin: m.linkedin || '', email: m.email || '', photo: m.photo || ''
+    }))
+  }))};
+}
+function cleanCommittee(){
+  const opt = v => (v || '').trim() || undefined;
+  return { version:1, updated: new Date().toISOString(), terms: C.data.terms.map(t => ({
+    id:t.id, label:t.label.trim(), intro:opt(t.intro), layout:t.layout, hidden:t.hidden || undefined,
+    members: t.members.map(m => ({
+      name:m.name.trim(), role:opt(m.role), dept:opt(m.dept),
+      linkedin: m.linkedin.trim() ? fixURL(m.linkedin) : undefined, email:opt(m.email), photo:opt(m.photo)
+    }))
+  }))};
+}
+
+
+const list = v => (Array.isArray(v) ? v : v ? Object.values(v) : []).filter(Boolean);
+const opt = v => String(v || '').trim() || undefined;
+const stamp = o => Object.assign({ version:1, updated:new Date().toISOString() }, o);
+
+function normalizeContacts(d){
+  return { departments: list(d && d.departments).map(x => ({ dept:x.dept || '', level:x.level || '', hidden:!!x.hidden,
+    people: list(x.people).map(p => ({ name:p.name || '', email:p.email || '', linkedin:p.linkedin || '' })) })) };
+}
+const cleanContacts = () => stamp({ departments: P.data.departments.map(x => ({ dept:x.dept.trim(), level:opt(x.level), hidden:x.hidden || undefined,
+  people: x.people.map(p => ({ name:p.name.trim(), email:opt(p.email), linkedin:p.linkedin.trim() ? fixURL(p.linkedin) : undefined })) })) });
+
+function normalizeHall(d){
+  return { years: list(d && d.years).map(y => ({ id:y.id || 'y-' + rand(5), label:y.label || '', hidden:!!y.hidden,
+    competitions: list(y.competitions).map(c => ({ title:c.title || '', rows: list(c.rows).map(r => ({ award:r.award || '', name:r.name || '', note:r.note || '' })) })) })) };
+}
+const cleanHall = () => stamp({ years: H.data.years.map(y => ({ id:y.id, label:y.label.trim(), hidden:y.hidden || undefined,
+  competitions: y.competitions.map(c => ({ title:c.title.trim(), rows: c.rows.map(r => ({ award:opt(r.award), name:r.name.trim(), note:opt(r.note) })) })) })) });
+
+function normalizeAlumni(d){
+  return { people: list(d && d.people).map(p => ({ id:p.id || 'a-' + rand(6), name:p.name || '', place:p.place || '', lat:p.lat ?? null, lng:p.lng ?? null,
+    linkedin:p.linkedin || '', email:p.email || '', photo:p.photo || '', hidden:!!p.hidden })) };
+}
+const cleanAlumni = () => stamp({ people: A.data.people.map(p => ({ id:p.id, name:p.name.trim(), place:opt(p.place), lat:p.lat, lng:p.lng,
+  linkedin:p.linkedin.trim() ? fixURL(p.linkedin) : undefined, email:opt(p.email), photo:opt(p.photo), hidden:p.hidden || undefined })) });
+
+Object.assign(G, { normalize:normalizeGallery,   clean:cleanGallery,   items:() => G.data.albums });
+Object.assign(C, { normalize:normalizeCommittee, clean:cleanCommittee, items:() => C.data.terms });
+Object.assign(P, { normalize:normalizeContacts,  clean:cleanContacts,  items:() => P.data.departments });
+Object.assign(H, { normalize:normalizeHall,      clean:cleanHall,      items:() => H.data.years });
+Object.assign(A, { normalize:normalizeAlumni,    clean:cleanAlumni,    items:() => A.data.people });
+
+/* ---------------- load ---------------- */
+async function loadAll(){
+  busy('Loading the website’s content…', .3);
+  const first = [];
+  try{
+    await Promise.all(ALL.map(async rec => {
+      let d = await db('content/' + rec.key);
+      rec.rev = d ? d.updated || '' : null; rec.sel = 0; rec.dirty = false;
+      if(!d){ d = await SITE.fromFile(rec.key).catch(() => null); if(d){ rec.dirty = true; first.push(rec.name); } }   // first time: start from the site's files
+      rec.data = rec.normalize(d || {});
+    }));
+  }finally{ busy(false); }
+  deleted = new Set();
+  if(first.length) toast('First time here: the website’s current content has been copied in. Press Publish once to move it into Firebase.');
+}
+
+/* ---------------- dirty tracking ---------------- */
+const anyDirty = () => ALL.some(r => r.dirty);
+function photoOwners(){
+  return [...G.data.albums.flatMap(a => a.photos), ...C.data.terms.flatMap(t => t.members), ...A.data.people];
+}
+const photoOf = o => 'src' in o ? o.src : o.photo;
+function updateStatus(){
+  const d = anyDirty(), n = photoOwners().filter(o => o._new).length;
+  $('bar').classList.toggle('show', d);
+  $('status').classList.toggle('dirty', d);
+  $('status').textContent = d ? 'Unpublished changes' : 'All changes published';
+  $('barText').textContent = d ? 'Unpublished: ' + ALL.filter(r => r.dirty).map(r => r.name).join(', ') + (n ? ` (${plural(n, 'new photo')})` : '') : '';
+  document.querySelectorAll('#views button').forEach(b => b.classList.toggle('has-changes', REC[b.dataset.view].dirty));
+}
+function markDirty(rec){ rec.dirty = true; updateStatus(); }
+
+/* ---------------- image preparation ---------------- */
+/* resize in the browser so the repository stays small; square = crop to a centred square */
+function prepImage(file, max, square, quality = JPEG_Q){
+  return new Promise((resolve, reject) => {
+    const url = URL.createObjectURL(file);
+    const img = new Image();
+    img.onload = () => {
+      let sx = 0, sy = 0, sw = img.naturalWidth, sh = img.naturalHeight;
+      if(square){ const s = Math.min(sw, sh); sx = (sw - s) / 2; sy = (sh - s) / 3; sw = sh = s; }   // a little above centre keeps faces in
+      const k = Math.min(1, max / Math.max(sw, sh));
+      const c = document.createElement('canvas');
+      c.width = Math.round(sw * k); c.height = Math.round(sh * k);
+      const ctx = c.getContext('2d');
+      ctx.fillStyle = '#fff'; ctx.fillRect(0, 0, c.width, c.height);
+      ctx.drawImage(img, sx, sy, sw, sh, 0, 0, c.width, c.height);
+      URL.revokeObjectURL(url);
+      c.toBlob(b => b ? resolve(b) : reject(new Error('Could not convert ' + file.name)), 'image/jpeg', quality);
+    };
+    img.onerror = () => { URL.revokeObjectURL(url); reject(new Error(`"${file.name}" could not be opened. Use JPG or PNG (iPhone HEIC photos: export as JPG first).`)); };
+    img.src = url;
+  });
+}
+function forgetFile(obj, key){
+  if(obj._new){ URL.revokeObjectURL(obj._preview); delete obj._new; delete obj._thumb; delete obj._preview; }
+  else if(SITE.isDb(obj[key])) deleted.add(obj[key]);
+}
+const newId = () => 'db:' + Date.now().toString(36) + rand(8);
+
+/* ================================================================
+   GALLERY editing
+   ================================================================ */
+function addAlbum(){
+  G.data.albums.unshift({ id:'album-' + rand(6), title:'', season:'', blurb:'', hidden:false, folder:'', cover:0, photos:[] });
+  G.sel = 0; markDirty(G); render();
+  setTimeout(() => { const t = $('aTitle'); if(t) t.focus(); }, 50);
+}
+function deleteAlbum(i){
+  const a = G.data.albums[i];
+  if(!confirm(`Delete the album "${a.title || 'Untitled'}" and its ${a.photos.length} photo${a.photos.length === 1 ? '' : 's'}? This happens when you press Publish.`)) return;
+  a.photos.forEach(p => forgetFile(p, 'src'));
+  G.data.albums.splice(i, 1);
+  G.sel = Math.max(0, Math.min(G.sel, G.data.albums.length - 1));
+  markDirty(G); render();
+}
+function movePhoto(a, i, d){
+  const j = i + d; if(j < 0 || j >= a.photos.length) return;
+  [a.photos[i], a.photos[j]] = [a.photos[j], a.photos[i]];
+  if(a.cover === i) a.cover = j; else if(a.cover === j) a.cover = i;
+  markDirty(G); render();
+}
+function deletePhoto(a, i){
+  forgetFile(a.photos[i], 'src');
+  a.photos.splice(i, 1);
+  if(a.cover === i) a.cover = 0; else if(a.cover > i) a.cover--;
+  markDirty(G); render();
+}
+async function addFiles(files){
+  const a = G.data.albums[G.sel]; if(!a) return;
+  const pics = Array.from(files).filter(f => f.type.startsWith('image/') || /\.(jpe?g|png|webp|gif|heic)$/i.test(f.name));
+  if(!pics.length) return;
+  let ok = 0;
+  for(let i = 0; i < pics.length; i++){
+    busy(`Preparing photo ${i + 1} of ${pics.length}…`, i / pics.length);
+    try{
+      const big = await prepImage(pics[i], PHOTO_SIDE, false), small = await prepImage(pics[i], THUMB_SIDE, false);
+      a.photos.push({ src:newId(), caption:'', _new:big, _thumb:small, _preview:URL.createObjectURL(big) });
+      ok++;
+    }catch(err){ toast(err.message, true); }
+  }
+  busy(false);
+  if(ok) markDirty(G);
+  render();
+}
+
+/* ================================================================
+   COMMITTEE editing
+   ================================================================ */
+function addTerm(){
+  const prev = C.data.terms[0];
+  let members = [];
+  if(prev && prev.members.length && confirm(`Start the new committee with the same roles as "${prev.label}"?\n\nOK = copy the roles (you fill in the names)\nCancel = start empty`)){
+    members = prev.members.map(m => ({ name:'', role:m.role, dept:'', linkedin:'', email:'', photo:'' }));
+  }
+  /* guess the next label from "2026 – 2027" */
+  let label = '';
+  const y = prev && prev.label.match(/(\d{4})\D+(\d{4})/);
+  if(y) label = `${+y[1] + 1} – ${+y[2] + 1}`;
+  C.data.terms.unshift({ id:'term-' + rand(6), label, intro:'', layout:'cards', hidden:false, members });
+  C.sel = 0; markDirty(C); render();
+  setTimeout(() => { const t = $('tLabel'); if(t){ t.focus(); t.select(); } }, 50);
+}
+function deleteTerm(i){
+  const t = C.data.terms[i];
+  if(!confirm(`Delete the committee "${t.label || 'Untitled'}" and its ${t.members.length} member${t.members.length === 1 ? '' : 's'}? This happens when you press Publish.`)) return;
+  t.members.forEach(m => forgetFile(m, 'photo'));
+  C.data.terms.splice(i, 1);
+  C.sel = Math.max(0, Math.min(C.sel, C.data.terms.length - 1));
+  markDirty(C); render();
+}
+function addMember(t){
+  t.members.push({ name:'', role:'', dept:'', linkedin:'', email:'', photo:'' });
+  markDirty(C); render();
+  setTimeout(() => { const all = document.querySelectorAll('.mname'); if(all.length) all[all.length - 1].focus(); }, 50);
+}
+function moveMember(t, i, d){
+  const j = i + d; if(j < 0 || j >= t.members.length) return;
+  [t.members[i], t.members[j]] = [t.members[j], t.members[i]];
+  markDirty(C); render();
+}
+function deleteMember(t, i){
+  const m = t.members[i];
+  if(!confirm(`Remove ${m.name || 'this member'} from ${t.label || 'this committee'}?`)) return;
+  forgetFile(m, 'photo');
+  t.members.splice(i, 1);
+  markDirty(C); render();
+}
+async function setPortrait(rec, m, file){
+  if(!file) return;
+  busy('Preparing photo…', .5);
+  try{
+    const blob = await prepImage(file, PORTRAIT, true);
+    forgetFile(m, 'photo');
+    m.photo = newId(); m._new = blob; m._preview = URL.createObjectURL(blob);
+    markDirty(rec);
+  }catch(err){ toast(err.message, true); }
+  busy(false); render();
+}
+function removePortrait(rec, m){ forgetFile(m, 'photo'); m.photo = ''; markDirty(rec); render(); }
+
+/* ---------------- contacts, winners, alumni ---------------- */
+function addDept(){ P.data.departments.push({ dept:'', level:'', hidden:false, people:[{ name:'', email:'', linkedin:'' }] }); P.sel = P.data.departments.length - 1; markDirty(P); render(); focusOn('#pDept'); }
+function addYear(){
+  const y = H.data.years.map(x => parseInt(x.label)).filter(Boolean), now = new Date().getFullYear();
+  H.data.years.unshift({ id:'y-' + rand(6), label:String(y.length ? Math.max(...y) + 1 : now), hidden:false, competitions:[{ title:'', rows:[{ award:'Champions', name:'', note:'' }] }] });
+  H.sel = 0; markDirty(H); render(); focusOn('#hYear');
+}
+function addAlum(){ $('filter').value = ''; A.data.people.unshift({ id:'a-' + rand(6), name:'', place:'', lat:null, lng:null, linkedin:'', email:'', photo:'', hidden:false }); A.sel = 0; markDirty(A); render(); focusOn('#alName'); }
+function focusOn(sel, last){ setTimeout(() => { const n = document.querySelectorAll(sel); if(n.length) n[last ? n.length - 1 : 0].focus(); }, 50); }
+function removeItem(rec, i, what){
+  if(!confirm(`Delete ${what}? This happens when you press Publish.`)) return;
+  const x = rec.items()[i]; if('photo' in x) forgetFile(x, 'photo');
+  rec.items().splice(i, 1); rec.sel = Math.max(0, Math.min(rec.sel, rec.items().length - 1)); markDirty(rec); render();
+}
+
+/* ================================================================
+   PUBLISH — photos first, then all text in one step
+   ================================================================ */
+function problem(){
+  const bad = p => !okURL(p.linkedin) || !okMail(p.email), LINK = 'A LinkedIn link or email address doesn’t look right. It is marked in red.';
+  const rules = [
+    [G, a => !a.title.trim() && 'Every album needs a title.'],
+    [C, t => (!t.label.trim() || t.members.some(m => !m.name.trim())) && 'Every committee needs a label (e.g. 2027 – 2028), and every member needs a name.'],
+    [C, t => t.members.some(bad) && LINK],
+    [P, d => (!d.dept.trim() || d.people.some(p => !p.name.trim())) && 'Every department needs a name, and so does every person in it.'],
+    [P, d => d.people.some(bad) && LINK],
+    [H, y => (!y.label.trim() || y.competitions.some(c => !c.title.trim() || c.rows.some(r => !r.name.trim()))) && 'Every year, competition and winner needs a name. Remove any empty rows.'],
+    [A, p => (!p.name.trim() || p.lat == null) && 'Every alum needs a name and a location on the map.'],
+    [A, p => bad(p) && LINK]
+  ];
+  for(const [rec, test] of rules){
+    if(!rec.dirty) continue;
+    const i = rec.items().findIndex(x => test(x));
+    if(i >= 0) return { rec, i, msg:test(rec.items()[i]) };
+  }
+}
+async function publish(){
+  const wrong = problem();
+  if(wrong){ view = wrong.rec.key; wrong.rec.sel = wrong.i; $('filter').value = ''; render(); toast(wrong.msg, true); return; }
+  const jobs = ALL.filter(r => r.dirty), uploads = photoOwners().filter(o => o._new);
+  try{
+    busy('Checking for other people’s changes…', .02);
+    for(const rec of jobs){
+      const now = await db(`content/${rec.key}/updated`);
+      if((now ?? null) !== rec.rev){
+        busy(false);
+        if(!confirm(`Someone else published changes to the ${rec.name} since you opened the editor. Replace their version with yours?\n\n(Cancel, then Discard, to load their version instead.)`)) return;
+      }
+    }
+    for(let i = 0; i < uploads.length; i++){
+      busy(`Uploading photo ${i + 1} of ${uploads.length}…`, (i + .5) / (uploads.length + 1));
+      const o = uploads[i], id = photoOf(o).slice(3);
+      await db('photos/' + id, 'PUT', await blobToURL(o._new));
+      if(o._thumb) await db('thumbs/' + id, 'PUT', await blobToURL(o._thumb));
+    }
+    busy('Publishing…', .95);
+    const patch = {}, inUse = new Set(photoOwners().map(photoOf));
+    for(const rec of jobs) patch['content/' + rec.key] = JSON.parse(JSON.stringify(rec.clean()));
+    for(const src of deleted) if(!inUse.has(src)){ patch['photos/' + src.slice(3)] = null; patch['thumbs/' + src.slice(3)] = null; }
+    await db('', 'PATCH', patch);
+
+    uploads.forEach(o => { delete o._new; delete o._thumb; });
+    jobs.forEach(rec => { rec.rev = patch['content/' + rec.key].updated; rec.dirty = false; });
+    deleted = new Set();
+    busy(false); render();
+    toast('Published. Refresh the website to see it.');
+  }catch(err){
+    busy(false);
+    toast('Not published, and the website has not changed. ' + friendly(err), true);
+  }
+}
+async function discard(){
+  if(!confirm('Throw away all unpublished changes and reload what is on the website?')) return;
+  photoOwners().forEach(o => o._new && URL.revokeObjectURL(o._preview));
+  try{ await loadAll(); render(); }catch(err){ toast(friendly(err), true); }
+}
+
+/* ================================================================
+   DRAWING
+   ================================================================ */
+function repoImg(src, preview, cls, full){
+  const img = el('img', { alt:'', loading:'lazy', class: cls || null });
+  img.addEventListener('error', () => img.dispatchEvent(new CustomEvent('gone')));
+  if(preview) img.src = preview; else SITE.setImg(img, src, !full && G.data.albums.some(a => a.photos.some(p => p.src === src)));
+  return img;
+}
+function avatar(m, big){
+  const box = el('span', { class:'avatar' + (big ? ' big' : '') }, el('span', { class:'ini', text: initials(m.name) }));
+  if(m.photo){
+    const img = repoImg(m.photo, m._preview);
+    img.addEventListener('gone', () => img.remove());
+    box.append(img);
+  }
+  return box;
+}
+function moveBtns(i, len, fn, labels){
+  return el('span', { class:'amove' }, [
+    el('button', { title:labels[0], 'aria-label':labels[0], disabled: i === 0, onclick: e => { e.stopPropagation(); fn(i, -1); } }, icon('fas fa-chevron-up')),
+    el('button', { title:labels[1], 'aria-label':labels[1], disabled: i === len - 1, onclick: e => { e.stopPropagation(); fn(i, 1); } }, icon('fas fa-chevron-down'))
+  ]);
+}
+function swapIn(list, rec){
+  return (i, d) => {
+    const j = i + d; if(j < 0 || j >= list.length) return;
+    [list[i], list[j]] = [list[j], list[i]];
+    if(rec.sel === i) rec.sel = j; else if(rec.sel === j) rec.sel = i;
+    markDirty(rec); render();
+  };
+}
+
+
+const SIDE = {
+  gallery:  { title:'Albums',      add:'New album',     fn:addAlbum, hint:'The order here is the order of the slideshow. Use ↑ ↓ to move an album.' },
+  committee:{ title:'Committees',  add:'New committee', fn:addTerm,  hint:'The committee at the top is the one the website shows first. Older ones become tabs.' },
+  contacts: { title:'Departments', add:'Department',    fn:addDept,  hint:'This is the “Ask someone from your department” table on the New student page.' },
+  hall:     { title:'Years',       add:'New year',      fn:addYear,  hint:'The year at the top is shown first.' },
+  alumni:   { title:'Alumni',      add:'Add alum',      fn:addAlum,  hint:'Each person is one dot on the map.' }
+};
+function sideItem(rec, x, i){
+  const hid = x.hidden ? el('span', { class:'tag', text:'Hidden' }) : null, txt = t => document.createTextNode(t);
+  if(rec === G){
+    const cover = x.photos[Math.min(x.cover, x.photos.length - 1)];
+    return [el('span', { class:'athumb' }, cover ? repoImg(cover.src, cover._preview) : icon('far fa-images')), x.title || 'Untitled album',
+      [txt([x.season, plural(x.photos.length, 'photo')].filter(Boolean).join(' · ')), hid]];
+  }
+  if(rec === C) return [el('span', { class:'athumb stack' }, x.members.slice(0, 3).map(m => avatar(m))), x.label || 'Untitled committee',
+    [txt(plural(x.members.length, 'member')), i === C.data.terms.findIndex(t => !t.hidden) ? el('span', { class:'tag green', text:'Shown first' }) : null, hid]];
+  if(rec === P) return [null, x.dept || 'New department', [txt(x.people.map(p => p.name).filter(Boolean).join(', ') || 'No one yet'), hid]];
+  if(rec === H) return [null, x.label || 'New year', [txt(plural(x.competitions.length, 'competition')), hid]];
+  return [avatar(x), x.name || 'New person', [txt(x.place || 'No location yet'), hid]];
+}
+function renderSide(){
+  const rec = REC[view], s = SIDE[view], items = rec.items(), q = view === 'alumni' ? $('filter').value.trim().toLowerCase() : '';
+  $('sideTitle').textContent = s.title; $('addBtnText').textContent = s.add; $('sideHint').textContent = s.hint;
+  $('filter').classList.toggle('hidden', view !== 'alumni' || items.length < 8);
+  const ul = $('albumList'); ul.innerHTML = '';
+  items.forEach((x, i) => {
+    if(q && !(x.name + ' ' + x.place).toLowerCase().includes(q)) return;
+    const [pic, title, sub] = sideItem(rec, x, i), pick = () => { rec.sel = i; render(); };
+    ul.append(el('li', { class:'aitem' + (i === rec.sel ? ' on' : ''), tabindex:0, onclick:pick, onkeydown: e => { if(e.key === 'Enter' && e.target === e.currentTarget) pick(); } }, [
+      pic, el('span', { class:'ainfo' }, [el('b', { text:title }), el('span', {}, sub)]),
+      view === 'alumni' ? null : moveBtns(i, items.length, swapIn(items, rec), ['Move up', 'Move down'])
+    ]));
+  });
+  if(!ul.children.length) ul.append(el('li', { class:'hint', style:'padding:10px 8px', text: q ? 'No one matches.' : 'Nothing here yet.' }));
+}
+
+function emptyPanel(kicker, title, text, actions){
+  return el('div', { class:'panel empty' }, [
+    el('p', { class:'kicker', text:kicker }), el('h2', { text:title }), el('p', { text:text }),
+    el('div', { class:'acts' }, actions)
+  ]);
+}
+
+function renderGalleryEditor(box){
+  const a = G.data.albums[G.sel];
+  if(!a){
+    box.append(emptyPanel('Empty gallery', 'No albums yet', 'Create the first album, add photos, then press Publish.',
+      [el('button', { class:'btn btn-red', onclick: addAlbum }, [icon('fas fa-plus'), ' New album'])]));
+    return;
+  }
+  const title = el('input', { class:'in', id:'aTitle', value:a.title, placeholder:'e.g. Pohela Boishakh 1434', maxlength:90 });
+  title.addEventListener('input', () => { a.title = title.value; markDirty(G); renderSide(); });
+  const season = el('input', { class:'in', value:a.season, placeholder:'e.g. Spring 2027', maxlength:40 });
+  season.addEventListener('input', () => { a.season = season.value; markDirty(G); renderSide(); });
+  const blurb = el('textarea', { class:'in', placeholder:'A sentence or two about the event.', maxlength:400 });
+  blurb.value = a.blurb;
+  const cnt = el('div', { class:'count', text:`${a.blurb.length} / 400` });
+  blurb.addEventListener('input', () => { a.blurb = blurb.value; cnt.textContent = `${a.blurb.length} / 400`; markDirty(G); });
+  const show = el('input', { type:'checkbox', checked: !a.hidden });
+  show.addEventListener('change', () => { a.hidden = !show.checked; markDirty(G); renderSide(); });
+
+  box.append(el('section', { class:'panel' }, [
+    el('div', { class:'panel-head' }, [
+      el('div', {}, [ el('p', { class:'kicker', text:`Album ${G.sel + 1} of ${G.data.albums.length}` }), el('h2', { text:'Album details' }) ]),
+      el('label', { class:'check' }, [show, ' Show on website']),
+      el('button', { class:'btn btn-danger btn-sm', onclick: () => deleteAlbum(G.sel) }, [icon('far fa-trash-can'), ' Delete album'])
+    ]),
+    el('div', { class:'row2' }, [
+      el('label', { class:'f' }, [el('span', { text:'Title' }), title]),
+      el('label', { class:'f' }, [el('span', { text:'Season / date label' }), season, el('small', { text:'Shown as the red tag on the photo.' })])
+    ]),
+    el('label', { class:'f', style:'margin-bottom:0' }, [el('span', { text:'Description' }), blurb, cnt])
+  ]));
+
+  const grid = el('div', { class:'grid' });
+  a.photos.forEach((p, i) => {
+    const cap = el('input', { value:p.caption, placeholder:'Caption (optional)', maxlength:160 });
+    cap.addEventListener('input', () => { p.caption = cap.value; markDirty(G); });
+    const isCover = i === Math.min(a.cover, a.photos.length - 1);
+    grid.append(el('div', { class:'ph' + (isCover ? ' cover' : '') }, [
+      el('div', { class:'ph-img', title:'Click to see it larger', onclick: () => peek(p.src, p._preview) }, [
+        repoImg(p.src, p._preview),
+        isCover ? el('span', { class:'badge', text:'Cover' }) : null,
+        p._new ? el('span', { class:'badge new', text:'New' }) : null
+      ]),
+      el('div', { class:'ph-tools' }, [
+        el('button', { class:'star' + (isCover ? ' on' : ''), title:'Use as album cover', 'aria-label':'Use as album cover',
+          onclick: () => { a.cover = i; markDirty(G); render(); } }, icon(isCover ? 'fas fa-star' : 'far fa-star')),
+        el('button', { title:'Move left', 'aria-label':'Move left', disabled: i === 0, onclick: () => movePhoto(a, i, -1) }, icon('fas fa-arrow-left')),
+        el('button', { title:'Move right', 'aria-label':'Move right', disabled: i === a.photos.length - 1, onclick: () => movePhoto(a, i, 1) }, icon('fas fa-arrow-right')),
+        el('button', { class:'del', title:'Remove photo', 'aria-label':'Remove photo', onclick: () => deletePhoto(a, i) }, icon('far fa-trash-can'))
+      ]),
+      cap
+    ]));
+  });
+  const drop = el('div', { class:'drop', tabindex:0, role:'button', onclick: () => $('filePick').click(),
+    onkeydown: e => { if(e.key === 'Enter' || e.key === ' '){ e.preventDefault(); $('filePick').click(); } } }, [
+    icon('fas fa-cloud-arrow-up'), el('b', { text:'Add photos' }),
+    el('small', { text:'Drop images here or click to choose. They are resized automatically.' })
+  ]);
+  ['dragenter','dragover'].forEach(ev => drop.addEventListener(ev, e => { e.preventDefault(); drop.classList.add('over'); }));
+  ['dragleave','drop'].forEach(ev => drop.addEventListener(ev, e => { e.preventDefault(); drop.classList.remove('over'); }));
+  drop.addEventListener('drop', e => addFiles(e.dataTransfer.files));
+  grid.append(drop);
+
+  box.append(el('section', { class:'panel' }, [
+    el('div', { class:'ph-head' }, [ el('h3', { text:`Photos (${a.photos.length})` }) ]),
+    el('p', { class:'hint', text:'The starred photo is the album cover. Use the arrows to change the order — it is the order people see in the slideshow.' }),
+    grid
+  ]));
+}
+
+function renderCommitteeEditor(box){
+  const t = C.data.terms[C.sel];
+  if(!t){
+    box.append(emptyPanel('No committee yet', 'No committees yet', 'Add the first committee, then press Publish.',
+      [el('button', { class:'btn btn-red', onclick: addTerm }, [icon('fas fa-plus'), ' New committee'])]));
+    return;
+  }
+
+  const label = el('input', { class:'in', id:'tLabel', value:t.label, placeholder:'e.g. 2027 – 2028', maxlength:40 });
+  label.addEventListener('input', () => { t.label = label.value; markDirty(C); renderSide(); });
+  const intro = el('input', { class:'in', value:t.intro, placeholder:'Optional, e.g. “Thank you to the outgoing committee…”', maxlength:240 });
+  intro.addEventListener('input', () => { t.intro = intro.value; markDirty(C); });
+  const layout = el('select', { class:'in' }, [
+    el('option', { value:'cards', text:'Photo cards (circles with photo or initials)' }),
+    el('option', { value:'list',  text:'Simple list (role and name only)' })
+  ]);
+  layout.value = t.layout;
+  layout.addEventListener('change', () => { t.layout = layout.value; markDirty(C); });
+  const show = el('input', { type:'checkbox', checked: !t.hidden });
+  show.addEventListener('change', () => { t.hidden = !show.checked; markDirty(C); renderSide(); });
+
+  box.append(el('section', { class:'panel' }, [
+    el('div', { class:'panel-head' }, [
+      el('div', {}, [ el('p', { class:'kicker', text:`Committee ${C.sel + 1} of ${C.data.terms.length}` }), el('h2', { text:'Committee details' }) ]),
+      el('label', { class:'check' }, [show, ' Show on website']),
+      el('button', { class:'btn btn-danger btn-sm', onclick: () => deleteTerm(C.sel) }, [icon('far fa-trash-can'), ' Delete committee'])
+    ]),
+    el('div', { class:'row2' }, [
+      el('label', { class:'f' }, [el('span', { text:'Term (tab label)' }), label, el('small', { text:'Shown as the tab above the committee.' })]),
+      el('label', { class:'f' }, [el('span', { text:'Layout' }), layout])
+    ]),
+    el('label', { class:'f', style:'margin-bottom:0' }, [el('span', { text:'Intro line' }), intro])
+  ]));
+
+  /* members */
+  const list = el('div', { class:'mlist' });
+  t.members.forEach((m, i) => {
+    const field = (key, lbl, ph, extra = {}) => {
+      const inp = el('input', Object.assign({ class:'in' + (key === 'name' ? ' mname' : ''), value:m[key], placeholder:ph, maxlength:160 }, extra));
+      const note = el('small', { class:'bad-note' });
+      const check = () => {
+        const bad = (key === 'linkedin' && !okURL(m.linkedin)) || (key === 'email' && !okMail(m.email));
+        inp.classList.toggle('bad', bad);
+        note.textContent = bad ? (key === 'email' ? 'This doesn’t look like an email address.' : 'Paste the full LinkedIn profile link.') : '';
+      };
+      inp.addEventListener('input', () => {
+        m[key] = inp.value; markDirty(C); check();
+        if(key === 'name'){ ini.textContent = initials(m.name); renderSide(); }
+      });
+      inp.addEventListener('blur', () => { if(key === 'linkedin' && m.linkedin.trim() && okURL(m.linkedin)){ m.linkedin = fixURL(m.linkedin); inp.value = m.linkedin; } });
+      check();
+      return el('label', { class:'f' }, [el('span', { text:lbl }), inp, note]);
+    };
+    const av = avatar(m, true);
+    const ini = av.querySelector('.ini');
+    const pick = el('input', { type:'file', accept:'image/*', hidden:true });
+    pick.addEventListener('change', () => setPortrait(C, m, pick.files[0]));
+
+    list.append(el('div', { class:'mrow' }, [
+      el('div', { class:'mphoto' }, [
+        av,
+        el('button', { class:'btn btn-ghost btn-xs', onclick: () => pick.click() }, [icon('fas fa-camera'), m.photo ? ' Change' : ' Add photo']),
+        m.photo ? el('button', { class:'linkbtn', onclick: () => removePortrait(C, m) }, 'Use initials instead') : el('small', { class:'muted', text:'No photo: initials are shown' }),
+        m._new ? el('span', { class:'tag green', text:'New photo' }) : null,
+        pick
+      ]),
+      el('div', { class:'mfields' }, [
+        el('div', { class:'row2' }, [ field('name', 'Name', 'Full name'), field('role', 'Role', 'e.g. Treasurer') ]),
+        field('dept', 'Department / program', 'e.g. PhD, Chemistry'),
+        el('div', { class:'row2' }, [
+          field('linkedin', 'LinkedIn', 'linkedin.com/in/…', { type:'url', inputmode:'url' }),
+          field('email', 'Email', 'name@example.com', { type:'email', inputmode:'email' })
+        ])
+      ]),
+      el('div', { class:'mtools' }, [
+        el('button', { title:'Move up', 'aria-label':'Move up', disabled: i === 0, onclick: () => moveMember(t, i, -1) }, icon('fas fa-chevron-up')),
+        el('button', { title:'Move down', 'aria-label':'Move down', disabled: i === t.members.length - 1, onclick: () => moveMember(t, i, 1) }, icon('fas fa-chevron-down')),
+        el('button', { class:'del', title:'Remove member', 'aria-label':'Remove member', onclick: () => deleteMember(t, i) }, icon('far fa-trash-can'))
+      ])
+    ]));
+  });
+
+  box.append(el('section', { class:'panel' }, [
+    el('div', { class:'ph-head' }, [ el('h3', { text:`Members (${t.members.length})` }) ]),
+    el('p', { class:'hint', text:'The order here is the order on the website. LinkedIn and email are optional — their buttons only appear when filled in. Photos are cropped to a square automatically.' }),
+    list,
+    el('button', { class:'btn btn-green', style:'margin-top:18px', onclick: () => addMember(t) }, [icon('fas fa-user-plus'), ' Add member'])
+  ]));
+}
+
+/* a labelled box bound to obj[key] */
+function field(rec, obj, key, label, ph, extra = {}, after){
+  const inp = el('input', Object.assign({ class:'in', value:obj[key], placeholder:ph, maxlength:160 }, label ? {} : { 'aria-label':ph }, extra)), note = el('small', { class:'bad-note' });
+  const check = () => {
+    const bad = (key === 'linkedin' && !okURL(obj[key])) || (key === 'email' && !okMail(obj[key]));
+    inp.classList.toggle('bad', bad);
+    note.textContent = bad ? (key === 'email' ? 'This doesn’t look like an email address.' : 'Paste the full LinkedIn profile link.') : '';
+  };
+  inp.addEventListener('input', () => { obj[key] = inp.value; markDirty(rec); check(); if(after) after(); });
+  check();
+  return label ? el('label', { class:'f' }, [el('span', { text:label }), inp, note]) : el('div', {}, [inp, note]);
+}
+function showBox(rec, x){
+  const c = el('input', { type:'checkbox', checked:!x.hidden });
+  c.addEventListener('change', () => { x.hidden = !c.checked; markDirty(rec); renderSide(); });
+  return el('label', { class:'check' }, [c, ' Show on website']);
+}
+const headRow = (title, rec, x, what) => el('div', { class:'panel-head' }, [el('h2', { text:title }), showBox(rec, x),
+  el('button', { class:'btn btn-danger btn-sm', onclick: () => removeItem(rec, rec.sel, what()) }, [icon('far fa-trash-can'), ' Delete'])]);
+function rowTools(rec, arr, i){
+  const b = (label, ic, off, fn, cls) => el('button', { title:label, 'aria-label':label, disabled:off, class:cls || null, onclick:() => { fn(); markDirty(rec); render(); } }, icon(ic));
+  const swap = d => () => { [arr[i], arr[i + d]] = [arr[i + d], arr[i]]; };
+  return el('div', { class:'mtools' }, [b('Move up', 'fas fa-chevron-up', i === 0, swap(-1)), b('Move down', 'fas fa-chevron-down', i === arr.length - 1, swap(1)), b('Remove', 'far fa-trash-can', false, () => arr.splice(i, 1), 'del')]);
+}
+
+function renderContactsEditor(box){
+  const d = P.data.departments[P.sel];
+  if(!d) return box.append(emptyPanel('Contacts', 'No departments yet', 'Add a department and the people new students can ask.', [el('button', { class:'btn btn-red', onclick:addDept }, [icon('fas fa-plus'), ' Department'])]));
+  box.append(el('section', { class:'panel' }, [
+    headRow('Department', P, d, () => d.dept || 'this department'),
+    el('div', { class:'row2' }, [field(P, d, 'dept', 'Department', 'e.g. Chemistry', { id:'pDept' }, renderSide), field(P, d, 'level', 'Level', 'e.g. PhD')])
+  ]), el('section', { class:'panel' }, [
+    el('div', { class:'ph-head' }, el('h3', { text:'People who can help' })),
+    el('p', { class:'hint', text:'Email and LinkedIn are optional and public. The “Ask” button always goes to the BSAUU inbox.' }),
+    el('div', { class:'rows' }, d.people.map((p, i) => el('div', { class:'rowline' }, [
+      field(P, p, 'name', '', 'Name', { class:'in pname' }, renderSide), field(P, p, 'email', '', 'Email', { type:'email' }), field(P, p, 'linkedin', '', 'LinkedIn link', { inputmode:'url' }), rowTools(P, d.people, i)]))),
+    el('button', { class:'btn btn-green', style:'margin-top:18px', onclick:() => { d.people.push({ name:'', email:'', linkedin:'' }); markDirty(P); render(); focusOn('.pname', true); } }, [icon('fas fa-user-plus'), ' Add person'])
+  ]));
+}
+
+function renderHallEditor(box){
+  const y = H.data.years[H.sel];
+  if(!y) return box.append(emptyPanel('Hall of Fame', 'No winners yet', 'Add a year, then its competitions and winners.', [el('button', { class:'btn btn-red', onclick:addYear }, [icon('fas fa-plus'), ' New year'])]));
+  box.append(el('section', { class:'panel' }, [headRow('Year', H, y, () => 'the year ' + y.label), field(H, y, 'label', 'Year', 'e.g. 2027', { id:'hYear', maxlength:20 }, renderSide)]));
+  y.competitions.forEach((c, k) => box.append(el('section', { class:'panel' }, [
+    el('div', { class:'comp-head' }, [field(H, c, 'title', 'Competition', 'e.g. Bangladeshi Cricket Tournament', { class:'in ctitle' }), rowTools(H, y.competitions, k)]),
+    el('p', { class:'hint', text:'The first row is shown large, as the winner.' }),
+    el('div', { class:'rows' }, c.rows.map((r, i) => el('div', { class:'rowline' }, [
+      field(H, r, 'award', '', 'Award, e.g. Champions'), field(H, r, 'name', '', 'Winner’s name', { class:'in wname' + k }), field(H, r, 'note', '', 'Extra line, e.g. Captain: …'), rowTools(H, c.rows, i)]))),
+    el('button', { class:'btn btn-ghost btn-sm', style:'margin-top:16px', onclick:() => { c.rows.push({ award:'', name:'', note:'' }); markDirty(H); render(); focusOn('.wname' + k, true); } }, [icon('fas fa-plus'), ' Add winner'])
+  ])));
+  box.append(el('button', { class:'btn btn-green', onclick:() => { y.competitions.push({ title:'', rows:[{ award:'Champions', name:'', note:'' }] }); markDirty(H); render(); focusOn('.ctitle', true); } }, [icon('fas fa-plus'), ' Add competition']));
+}
+
+/* ---------- alumni: city search + map ---------- */
+let cities = null;
+const country = (() => { let n; try{ n = new Intl.DisplayNames(['en'], { type:'region' }); }catch(e){} return c => { try{ return n.of(c); }catch(e){ return c; } }; })();
+const plain = t => t.normalize('NFKD').replace(/[̀-ͯ]/g, '').toLowerCase();
+async function findCity(q){
+  if(!cities) cities = await (await fetch('js/cities.json')).json();
+  q = plain(q.split(',')[0].trim());
+  const a = [], b = [];                                    // already sorted by population
+  for(const c of cities){ const n = plain(c[0]); if(n.startsWith(q)) a.push(c); else if(b.length < 8 && n.includes(' ' + q)) b.push(c); if(a.length >= 8) break; }
+  return a.concat(b).slice(0, 8).map(c => ({ label:[c[0], c[1], c[2] === 'US' ? 'USA' : country(c[2])].filter(Boolean).join(', '), lat:c[3], lng:c[4] }));
+}
+function renderAlumniEditor(box){
+  const p = A.data.people[A.sel];
+  if(!p) return box.append(emptyPanel('Alumni', 'No alumni yet', 'Add each person with their city. Ask them first: names, emails and photos here are public.', [el('button', { class:'btn btn-red', onclick:addAlum }, [icon('fas fa-user-plus'), ' Add alum'])]));
+  const av = avatar(p, true), pick = el('input', { type:'file', accept:'image/*', hidden:true });
+  pick.addEventListener('change', () => setPortrait(A, p, pick.files[0]));
+  const place = el('input', { class:'in', id:'alPlace', value:p.place, placeholder:'Start typing a city', maxlength:120, autocomplete:'off' });
+  const drop = el('ul', { class:'hidden' }), where = el('small');
+  const pinText = () => where.textContent = p.lat == null ? 'Pick a city from the list, or click the map below.' : 'On the map. Click the map below to move the dot; the text above is what visitors read.';
+  const mapBox = el('div', { class:'pick' });
+  let map, ask = 0;
+  const pin = (lat, lng, zoom) => { p.lat = lat; p.lng = lng; markDirty(A); map.setPoints([p]); if(zoom) map.focus(lat, lng, zoom); pinText(); };
+  place.addEventListener('input', async () => {
+    p.place = place.value; markDirty(A); renderSide();
+    const mine = ++ask, q = place.value.trim(); if(q.length < 2) return drop.classList.add('hidden');
+    let hits = []; try{ hits = await findCity(q); }catch(e){}
+    if(mine !== ask) return;
+    drop.innerHTML = ''; drop.classList.toggle('hidden', !hits.length);
+    hits.forEach(h => drop.append(el('li', {}, el('button', { type:'button', text:h.label, onclick:() => { ask++; p.place = place.value = h.label; drop.classList.add('hidden'); pin(h.lat, h.lng, 5); renderSide(); } }))));
+  });
+  const wrap = el('div', { class:'sugg' }, [place, drop]);
+  wrap.addEventListener('focusout', e => { if(!wrap.contains(e.relatedTarget)) setTimeout(() => drop.classList.add('hidden'), 150); });
+
+  box.append(el('section', { class:'panel' }, [
+    headRow('Alum', A, p, () => p.name || 'this person'),
+    el('div', { class:'mrow', style:'grid-template-columns:none;background:none;border:0;padding:0' }, [
+      el('div', { style:'display:flex;align-items:center;gap:22px;flex-wrap:wrap;padding:8px' }, [av,
+        el('button', { class:'btn btn-ghost btn-xs', onclick:() => pick.click() }, [icon('fas fa-camera'), p.photo ? ' Change photo' : ' Add photo']),
+        p.photo ? el('button', { class:'linkbtn', onclick:() => removePortrait(A, p) }, 'Use initials instead') : el('small', { class:'muted', text:'No photo: initials are shown' }), pick]),
+      field(A, p, 'name', 'Name', 'Full name', { id:'alName' }, () => { av.querySelector('.ini').textContent = initials(p.name); renderSide(); })
+    ]),
+    el('div', { class:'row2' }, [field(A, p, 'linkedin', 'LinkedIn', 'linkedin.com/in/…', { inputmode:'url' }), field(A, p, 'email', 'Email (public)', 'name@example.com', { type:'email' })]),
+    el('div', { style:'margin-bottom:14px' }, [el('label', { class:'f', for:'alPlace', style:'margin:0' }, el('span', { text:'Location' })), wrap, el('label', { class:'f', style:'margin:0' }, where)]),
+    mapBox
+  ]));
+  map = WorldMap(mapBox, { onPick:(lat, lng) => pin(lat, lng) });
+  map.setPoints(p.lat == null ? [] : [p]); if(p.lat != null) map.focus(p.lat, p.lng, 3);
+  pinText();
+}
+
+const EDITORS = { gallery:renderGalleryEditor, committee:renderCommitteeEditor, contacts:renderContactsEditor, hall:renderHallEditor, alumni:renderAlumniEditor };
+function render(){
+  document.querySelectorAll('#views button').forEach(b => b.classList.toggle('on', b.dataset.view === view));
+  $('viewSite').href = REC[view].page;
+  renderSide();
+  const box = $('editor'); box.innerHTML = '';
+  EDITORS[view](box);
+  updateStatus();
+}
+function peek(src, preview){ const d = el('div', { class:'peek', onclick:() => d.remove() }, repoImg(src, preview, null, true)); document.body.append(d); }
+
+/* ---------------- wiring ---------------- */
+$('loginForm').addEventListener('submit', e => { e.preventDefault(); signIn(); });
+$('forgot').addEventListener('click', forgot);
+$('signOut').addEventListener('click', signOut);
+$('addItem').addEventListener('click', () => SIDE[view].fn());
+$('filter').addEventListener('input', renderSide);
+$('publish').addEventListener('click', publish);
+$('discard').addEventListener('click', discard);
+$('filePick').addEventListener('change', e => { addFiles(e.target.files); e.target.value = ''; });
+document.querySelectorAll('#views button').forEach(b => b.addEventListener('click', () => { view = b.dataset.view; history.replaceState(null, '', '#' + view); render(); window.scrollTo(0, 0); }));
+window.addEventListener('beforeunload', e => { if(anyDirty()){ e.preventDefault(); e.returnValue = ''; } });
+document.addEventListener('keydown', e => { if(e.key === 'Escape') document.querySelectorAll('.peek').forEach(n => n.remove()); });
+
+if(REC[location.hash.slice(1)]) view = location.hash.slice(1);
+if(SITE.ready) resume();
+else{
+  $('setupHelp').classList.remove('hidden'); $('loginHelp').classList.add('hidden');
+  ['fEmail', 'fPass', 'fRemember', 'loginBtn', 'forgot'].forEach(id => $(id).disabled = true);
+}
+</script>
+</body>
+</html>
