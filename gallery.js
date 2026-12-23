@@ -54,12 +54,14 @@ function buildHall(list){
 
     const g = document.createElement('button');
     g.type = 'button'; g.className = 'g-stop';
+    g.title = a.title;
     g.innerHTML = `<span class="g-pic">${a.coverGuess ? `<img ${SITE.srcAttr(a.coverGuess, 200)} alt="" loading="lazy" decoding="async">` : ''}</span><span class="g-name">${escHTML(a.title)}</span>`;
     g.addEventListener('click', () => { walkTo(i + 1); window.scrollTo({ top:0, behavior: calm ? 'auto' : 'smooth' }); });
     guide.append(g);
   });
   stops = [...track.children];
   document.getElementById('guideBox').hidden = !list.length;
+  measure(); if(document.fonts) document.fonts.ready.then(measure);
   look();
 }
 
@@ -73,7 +75,7 @@ function hangPicture(ex, a, i){
   const about = ex.querySelector('.about'), more = ex.querySelector('.more');
   if(more){
     const p = about.querySelector('p');
-    new ResizeObserver(() => { if(!about.classList.contains('open')) more.hidden = p.scrollHeight <= p.clientHeight + 2; }).observe(p);
+    new ResizeObserver(() => { if(!about.classList.contains('open')) { const h = p.scrollHeight <= p.clientHeight + 2; if(h !== more.hidden){ more.hidden = h; requestAnimationFrame(measure); } } }).observe(p);
     more.addEventListener('click', () => { if(!moved) more.textContent = about.classList.toggle('open') ? 'Show less' : 'Read more'; });
   }
 
@@ -141,9 +143,14 @@ function look(){
     if(on) guide.scrollTo({ left:g.offsetLeft - guide.clientWidth / 2 + g.offsetWidth / 2, behavior: calm ? 'auto' : 'smooth' });
   });
 }
+/* every label gets the height of the tallest one, so all pictures hang on the same line */
+function measure(){
+  const m = hall.parentElement; m.style.setProperty('--lab', '0px');
+  m.style.setProperty('--lab', Math.max(0, ...[...document.querySelectorAll('.label')].filter(l => !l.querySelector('.about.open')).map(l => l.offsetHeight)) + 'px');
+}
 let waiting = false;
 hall.addEventListener('scroll', () => { if(!waiting){ waiting = true; requestAnimationFrame(() => { waiting = false; look(); }); } }, { passive:true });
-new ResizeObserver(() => { const n = now; if(stops[n]) hall.scrollLeft = middle(stops[n]); look(); }).observe(hall);
+new ResizeObserver(() => { measure(); const n = now; if(stops[n]) hall.scrollLeft = middle(stops[n]); look(); }).observe(hall);
 prev.addEventListener('click', () => walkTo(now - 1));
 next.addEventListener('click', () => walkTo(now + 1));
 document.getElementById('enter').addEventListener('click', () => walkTo(1));
