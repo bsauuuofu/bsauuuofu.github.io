@@ -50,28 +50,25 @@
 </nav>
 
 <!-- Edited in admin.html -> Events & gallery. Nothing to change in this file. -->
-<main class="page" id="gallery">
-  <div class="wrap wide">
-    <div class="page-head">
-      <h1 class="title">The <em>gallery</em></h1>
-      <p class="lede">Use the arrows to move between events. Tap any photo to open the full set.</p>
+<main id="gallery">
+  <div class="museum">
+    <div class="hall" id="hall" tabindex="-1">
+      <div class="track" id="track">
+        <section class="intro" aria-label="Entrance">
+          <h1>The <em>gallery</em></h1>
+          <p id="introCount">Hanging the pictures…</p>
+          <p><span class="mouse-only">Move the mouse across a frame to flip through its photos. Click it to see them all.</span><span class="touch-only">Swipe to walk along the wall. Tap a frame to see its photos.</span></p>
+          <button class="btn btn-red" type="button" id="enter">Start walking <i class="fas fa-arrow-right" aria-hidden="true"></i></button>
+        </section>
+        <!-- one exhibit per album, built by js/gallery.js -->
+      </div>
     </div>
+    <button class="go prev" id="goPrev" type="button" aria-label="Previous event"><i class="fas fa-arrow-left"></i></button>
+    <button class="go next" id="goNext" type="button" aria-label="Next event"><i class="fas fa-arrow-right"></i></button>
   </div>
-
-  <!-- slides are built by js/gallery.js -->
-  <div class="slider" id="slider" aria-roledescription="carousel" aria-label="Event albums">
-    <div class="sl-viewport"><div class="slides" id="stack"></div></div>
-  </div>
-
-  <div class="wrap wide">
-    <div class="sl-bar">
-      <button class="sl-arrow prev" id="slPrev" aria-label="Previous event"><i class="fas fa-arrow-left"></i></button>
-      <div class="sl-progress"><span id="slProg"></span></div>
-      <span class="sl-count" id="slCount"></span>
-      <button class="sl-arrow next" id="slNext" aria-label="Next event"><i class="fas fa-arrow-right"></i></button>
-    </div>
-    <div id="rail" hidden></div>
-    <p class="gal-foot">More albums after every event. Send us your photos and we'll add them.</p>
+  <div class="guide-box" id="guideBox" hidden>
+    <div class="wrap wide guide-head"><h2>Go to an event</h2><span id="where" aria-live="polite"></span></div>
+    <div class="guide" id="guide"></div>
   </div>
 </main>
 

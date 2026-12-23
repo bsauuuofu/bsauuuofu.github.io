@@ -21,6 +21,20 @@ window.SITE = (() => {
     return (Array.from(w[0])[0] + (w.length > 1 ? Array.from(w[w.length - 1])[0] : '')).toUpperCase();
   }
 
+  /* Older events have "Date: / Venue: / Time:" lines typed into the description. Move them to their own fields. */
+  function eventInfo(a){
+    const f = { date:a.season || '', time:a.time || '', venue:a.venue || '', location:a.location || '' }, rest = [];
+    String(a.blurb || '').split(/\r?\n/).forEach(line => {
+      const m = line.match(/^[^\p{L}\p{N}]*(date|time|venue|location)\s*:\s*(.+)$/iu), k = m && m[1].toLowerCase();
+      if(!m) return rest.push(line.trimEnd());
+      const v = m[2].trim().replace(/[;,]+$/, '');
+      if(!f[k]) f[k] = v;
+      else if(k !== 'date' && f[k] !== v) rest.push(line.trimEnd());       // never drop something that says more
+    });
+    f.about = rest.join('\n').replace(/\n{3,}/g, '\n\n').trim();
+    return f;
+  }
+
   async function load(name){
     if(!ready) return null;
     const stop = new AbortController(), timer = setTimeout(() => stop.abort(), 15000);
@@ -58,5 +72,5 @@ window.SITE = (() => {
     test.src = main(id, w);
   }
 
-  return { ready, db, driveURL, driveReady, apiKey: String(cfg.apiKey || '').trim(), load, setImg, srcAttr, isDrive, esc, url, mail, initials };
+  return { eventInfo, ready, db, driveURL, driveReady, apiKey: String(cfg.apiKey || '').trim(), load, setImg, srcAttr, isDrive, esc, url, mail, initials };
 })();

@@ -509,7 +509,7 @@ function normalizeGallery(d){
   const albums = Array.isArray(d && d.albums) ? d.albums : [];
   return { albums: albums.map(a => ({
     id: a.id || 'album-' + rand(5),
-    title: a.title || '', season: a.season || '', blurb: a.blurb || '',
+    ...(f => ({ season:f.date, time:f.time, venue:f.venue, location:f.location, blurb:f.about }))(SITE.eventInfo(a)), title: a.title || '',
     hidden: !!a.hidden,
     cover: Number.isInteger(a.cover) ? a.cover : 0,
     photos: (a.photos || []).filter(p => p && p.src).map(p => ({ src: p.src, caption: p.caption || '' }))
@@ -517,7 +517,7 @@ function normalizeGallery(d){
 }
 function cleanGallery(){
   return { version:1, updated: new Date().toISOString(), albums: G.data.albums.map(a => ({
-    id:a.id, title:a.title.trim(), season:a.season.trim(), blurb:a.blurb.trim(), hidden:a.hidden || undefined,
+    id:a.id, title:a.title.trim(), season:a.season.trim(), time:opt(a.time), venue:opt(a.venue), location:opt(a.location), blurb:a.blurb.trim(), hidden:a.hidden || undefined,
     cover: Math.max(0, Math.min(a.cover, a.photos.length - 1)),
     photos: a.photos.map(p => p.caption.trim() ? { src:p.src, caption:p.caption.trim() } : { src:p.src })
   }))};
@@ -673,7 +673,7 @@ const newId = () => 'new:' + rand(10);      // becomes gd:<file id> once it is i
    GALLERY editing
    ================================================================ */
 function addAlbum(){
-  G.data.albums.unshift({ id:'album-' + rand(6), title:'', season:'', blurb:'', hidden:false, folder:'', cover:0, photos:[] });
+  G.data.albums.unshift({ id:'album-' + rand(6), title:'', season:'', time:'', venue:'', location:'', blurb:'', hidden:false, cover:0, photos:[] });
   G.sel = 0; markDirty(G); render();
   setTimeout(() => { const t = $('aTitle'); if(t) t.focus(); }, 50);
 }
@@ -947,12 +947,10 @@ function renderGalleryEditor(box){
   }
   const title = el('input', { class:'in', id:'aTitle', value:a.title, placeholder:'e.g. Pohela Boishakh 1434', maxlength:90 });
   title.addEventListener('input', () => { a.title = title.value; markDirty(G); renderSide(); });
-  const season = el('input', { class:'in', value:a.season, placeholder:'e.g. Spring 2027', maxlength:40 });
-  season.addEventListener('input', () => { a.season = season.value; markDirty(G); renderSide(); });
-  const blurb = el('textarea', { class:'in', placeholder:'A sentence or two about the event.', maxlength:400 });
+  const blurb = el('textarea', { class:'in', placeholder:'About the event. Press Enter for a new line; it shows as a new line on the website.', maxlength:1200, rows:6 });
   blurb.value = a.blurb;
-  const cnt = el('div', { class:'count', text:`${a.blurb.length} / 400` });
-  blurb.addEventListener('input', () => { a.blurb = blurb.value; cnt.textContent = `${a.blurb.length} / 400`; markDirty(G); });
+  const cnt = el('div', { class:'count', text:`${a.blurb.length} / 1200` });
+  blurb.addEventListener('input', () => { a.blurb = blurb.value; cnt.textContent = `${a.blurb.length} / 1200`; markDirty(G); });
   const show = el('input', { type:'checkbox', checked: !a.hidden });
   show.addEventListener('change', () => { a.hidden = !show.checked; markDirty(G); renderSide(); });
 
@@ -964,8 +962,13 @@ function renderGalleryEditor(box){
     ]),
     el('div', { class:'row2' }, [
       el('label', { class:'f' }, [el('span', { text:'Title' }), title]),
-      el('label', { class:'f' }, [el('span', { text:'Season / date label' }), season, el('small', { text:'Shown as the red tag on the photo.' })])
+      field(G, a, 'season', 'Date', 'e.g. Dec 19, 2026', { maxlength:60 }, renderSide)
     ]),
+    el('div', { class:'row2' }, [
+      field(G, a, 'time', 'Time (optional)', 'e.g. 6:00–8:00 PM', { maxlength:80 }),
+      field(G, a, 'venue', 'Venue (optional)', 'e.g. Union Ballroom')
+    ]),
+    field(G, a, 'location', 'Location (optional)', 'e.g. 200 Central Campus Dr, Salt Lake City, UT 84112'),
     el('label', { class:'f', style:'margin-bottom:0' }, [el('span', { text:'Description' }), blurb, cnt])
   ]));
 
