@@ -23,28 +23,28 @@
       <span class="brand-text"><span id="brandName">BSAUU</span><span class="brand-sub">University of Utah</span></span>
     </a>
     <div class="nav-links">
-      <a href="index.html#about" class="navlink">About us</a>
+      <a href="index.html" class="navlink">Home</a>
       <a href="index.html#events" class="navlink">Calendar</a>
-      <a href="index.html#gallery" class="navlink">Gallery</a>
-      <a href="index.html#resources" class="navlink">Resources</a>
-      <a href="new_students.html" class="navlink">New student</a>
       <a href="index.html#committee" class="navlink">Committee</a>
+      <a href="index.html#resources" class="navlink">Resources</a>
+      <a href="gallery.html" class="navlink">Gallery</a>
       <a href="hall_of_fame.html" class="navlink" data-active="true" aria-current="page">Hall of Fame</a>
-      <a href="alumni.html" class="navlink">Alumni</a>
+      <a href="new_students.html" class="navlink">New students</a>
+      <a href="alumni.html" class="navlink">Alumni network</a>
       <a href="index.html#join" class="btn btn-red btn-sm">Join us</a>
     </div>
     <button id="burger" aria-label="Open menu" aria-expanded="false"><i class="fas fa-bars"></i></button>
   </div>
   <div id="mobileMenu"><div class="mm-box">
-      <a href="index.html#about">About us</a>
-      <a href="index.html#events">Calendar</a>
-      <a href="index.html#gallery">Gallery</a>
-      <a href="index.html#resources">Resources</a>
-      <a href="new_students.html">New student</a>
-      <a href="index.html#committee">Committee</a>
-      <a href="hall_of_fame.html" data-active="true" aria-current="page">Hall of Fame</a>
-      <a href="alumni.html">Alumni</a>
-      <a href="index.html#join" class="btn btn-red" style="margin-top:8px;color:#fff;text-align:center">Join us</a>
+      <a href="index.html" class="mlink">Home</a>
+      <a href="index.html#events" class="mlink">Calendar</a>
+      <a href="index.html#committee" class="mlink">Committee</a>
+      <a href="index.html#resources" class="mlink">Resources</a>
+      <a href="gallery.html" class="mlink">Gallery</a>
+      <a href="hall_of_fame.html" class="mlink" data-active="true" aria-current="page">Hall of Fame</a>
+      <a href="new_students.html" class="mlink">New students</a>
+      <a href="alumni.html" class="mlink">Alumni network</a>
+      <a href="index.html#join" class="mlink btn btn-red" style="margin-top:8px;color:#fff;text-align:center">Join us</a>
   </div></div>
 </nav>
 
@@ -87,6 +87,7 @@
 })();
 
 const burger = document.getElementById('burger'), menu = document.getElementById('mobileMenu');
+document.addEventListener('click', e => { if(menu.classList.contains('open') && !e.composedPath().includes(menu) && !e.composedPath().includes(burger)) burger.click(); });
 burger.addEventListener('click', () => {
   const open = menu.classList.toggle('open');
   burger.setAttribute('aria-expanded', String(open));

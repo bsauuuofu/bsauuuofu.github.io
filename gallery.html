@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Gallery | BSAUU</title>
+<meta name="description" content="Photos from BSAUU events, album by album.">
+<meta name="theme-color" content="#004b37">
+<link rel="icon" type="image/png" href="assets/logo.png">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/pages.css">
+<link rel="stylesheet" href="css/gallery.css">
+<script src="firebase-config.js"></script>
+<script src="js/site-data.js"></script>
+</head>
+<body>
+<nav id="navbar" class="solid">
+  <div class="wrap nav-row">
+    <a href="index.html" class="brand">
+      <span class="brand-mark"><img src="assets/logo.png" alt="" width="30" height="30"></span>
+      <span class="brand-text"><span id="brandName">BSAUU</span><span class="brand-sub">University of Utah</span></span>
+    </a>
+    <div class="nav-links">
+      <a href="index.html" class="navlink">Home</a>
+      <a href="index.html#events" class="navlink">Calendar</a>
+      <a href="index.html#committee" class="navlink">Committee</a>
+      <a href="index.html#resources" class="navlink">Resources</a>
+      <a href="gallery.html" class="navlink" data-active="true" aria-current="page">Gallery</a>
+      <a href="hall_of_fame.html" class="navlink">Hall of Fame</a>
+      <a href="new_students.html" class="navlink">New students</a>
+      <a href="alumni.html" class="navlink">Alumni network</a>
+      <a href="index.html#join" class="btn btn-red btn-sm">Join us</a>
+    </div>
+    <button id="burger" aria-label="Open menu" aria-expanded="false"><i class="fas fa-bars"></i></button>
+  </div>
+  <div id="mobileMenu"><div class="mm-box">
+      <a href="index.html" class="mlink">Home</a>
+      <a href="index.html#events" class="mlink">Calendar</a>
+      <a href="index.html#committee" class="mlink">Committee</a>
+      <a href="index.html#resources" class="mlink">Resources</a>
+      <a href="gallery.html" class="mlink" data-active="true" aria-current="page">Gallery</a>
+      <a href="hall_of_fame.html" class="mlink">Hall of Fame</a>
+      <a href="new_students.html" class="mlink">New students</a>
+      <a href="alumni.html" class="mlink">Alumni network</a>
+      <a href="index.html#join" class="mlink btn btn-red" style="margin-top:8px;color:#fff;text-align:center">Join us</a>
+  </div></div>
+</nav>
+
+<!-- Edited in admin.html -> Events & gallery. Nothing to change in this file. -->
+<main class="page" id="gallery">
+  <div class="wrap wide">
+    <div class="page-head">
+      <h1 class="title">The <em>gallery</em></h1>
+      <p class="lede">Use the arrows to move between events. Tap any photo to open the full set.</p>
+    </div>
+  </div>
+
+  <!-- slides are built by js/gallery.js -->
+  <div class="slider" id="slider" aria-roledescription="carousel" aria-label="Event albums">
+    <div class="sl-viewport"><div class="slides" id="stack"></div></div>
+  </div>
+
+  <div class="wrap wide">
+    <div class="sl-bar">
+      <button class="sl-arrow prev" id="slPrev" aria-label="Previous event"><i class="fas fa-arrow-left"></i></button>
+      <div class="sl-progress"><span id="slProg"></span></div>
+      <span class="sl-count" id="slCount"></span>
+      <button class="sl-arrow next" id="slNext" aria-label="Next event"><i class="fas fa-arrow-right"></i></button>
+    </div>
+    <div id="rail" hidden></div>
+    <p class="gal-foot">More albums after every event. Send us your photos and we'll add them.</p>
+  </div>
+</main>
+
+<div id="lightbox" role="dialog" aria-modal="true" aria-label="Photo album">
+  <div class="lb-top">
+    <div>
+      <h3 id="lbTitle" class="display"></h3>
+      <p id="lbCount"></p>
+      <p id="lbCaption"></p>
+    </div>
+    <button onclick="closeLightbox()" class="lb-btn" aria-label="Close album"><i class="fas fa-times"></i></button>
+  </div>
+
+  <div class="lb-stage">
+    <button onclick="prevImage(event)" class="lb-btn lb-nav prev" aria-label="Previous photo"><i class="fas fa-chevron-left"></i></button>
+    <div class="frame">
+      <img id="lbImg" src="" alt="">
+      <div id="lbLoader"><i class="fas fa-circle-notch fa-spin"></i></div>
+    </div>
+    <button onclick="nextImage(event)" class="lb-btn lb-nav next" aria-label="Next photo"><i class="fas fa-chevron-right"></i></button>
+  </div>
+
+  <div class="lb-strip">
+    <div id="lbThumbs"></div>
+  </div>
+</div>
+
+<footer>
+  <div class="wrap">
+    <div class="f-bottom" style="margin-top:0">
+      <p>&copy; 2026 Bangladesh Student Association at the University of Utah.</p>
+      <p><a href="index.html">Back to the main site</a></p>
+    </div>
+  </div>
+</footer>
+
+<script src="js/gallery.js"></script>
+<script>
+const burger = document.getElementById('burger'), menu = document.getElementById('mobileMenu');
+document.addEventListener('click', e => { if(menu.classList.contains('open') && !e.composedPath().includes(menu) && !e.composedPath().includes(burger)) burger.click(); });
+burger.addEventListener('click', () => {
+  const open = menu.classList.toggle('open');
+  burger.setAttribute('aria-expanded', String(open));
+  burger.innerHTML = open ? '<i class="fas fa-times"></i>' : '<i class="fas fa-bars"></i>';
+});
+</script>
+</body>
+</html>

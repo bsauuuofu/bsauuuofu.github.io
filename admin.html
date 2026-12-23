@@ -6,13 +6,13 @@
   BSAUU SITE EDITOR — the only admin page
 ========================================================================
   Sign in with an admin email and password (Firebase Authentication).
-     Events & gallery        albums, photos, captions      -> index.html
+     Events & gallery        albums, photos, captions      -> gallery.html
      Committee               terms, members, photos        -> index.html
      New student contacts    people by department   -> new_students.html
      Hall of Fame            winners by year        -> hall_of_fame.html
      Alumni                  people on the world map     -> alumni.html
 
-  "Publish" saves to Firebase; the website shows it on the next refresh.
+  "Publish" saves the text to Firebase and the photos to Google Drive.
   Connection settings: firebase-config.js.  Who may publish: the
   "admins" list in the database, enforced by database.rules.json.
 ========================================================================
@@ -342,21 +342,21 @@ select.in{appearance:auto}
 <script src="js/world-map-data.js"></script>
 <script src="js/world-map.js"></script>
 <script>
-const PHOTO_SIDE = 1600, THUMB_SIDE = 320;   // gallery photos: long side in pixels
-const PORTRAIT   = 480;                      // people: cropped square, this many pixels
+const PHOTO_SIDE = 1600;                     // gallery photos: long side in pixels
+const PORTRAIT   = 600;                      // people: cropped square, this many pixels
 const JPEG_Q     = 0.82;
 const SESSION_KEY = 'bsauu-admin-session';
 
 /* ---------------- state ---------------- */
 let view = 'gallery';
 const section = o => Object.assign({ data:{}, rev:null, dirty:false, sel:0, page:'index.html' }, o);
-const G = section({ key:'gallery',   name:'gallery',              page:'index.html#gallery' });
+const G = section({ key:'gallery',   name:'gallery',              page:'gallery.html' });
 const C = section({ key:'committee', name:'committee',            page:'index.html#committee' });
 const P = section({ key:'contacts',  name:'new student contacts', page:'new_students.html#departments' });
 const H = section({ key:'hall',      name:'Hall of Fame',         page:'hall_of_fame.html' });
 const A = section({ key:'alumni',    name:'alumni',               page:'alumni.html' });
 const ALL = [G, C, P, H, A], REC = Object.fromEntries(ALL.map(r => [r.key, r]));
-let deleted = new Set();      // photos in Firebase to delete on publish
+let deleted = new Set();      // photos in Drive to delete on publish
 
 const $ = id => document.getElementById(id);
 const el = (tag, props = {}, kids = []) => {
@@ -429,7 +429,20 @@ async function db(path, method, body){
   return fb(`${SITE.db}/${path}.json?auth=${encodeURIComponent(t)}${method ? '&print=silent' : ''}`, method ? { method, body: JSON.stringify(body) } : { cache:'no-store' });
 }
 
+/* ---------------- Google Drive: the script saves and deletes photo files ---------------- */
+class DriveError extends Error{}
+async function drive(action, body){
+  if(!SITE.driveReady) throw new DriveError('Google Drive is not connected yet. Add driveScriptURL in firebase-config.js, then try again.');
+  const token = await freshToken();
+  let d = null;
+  try{ d = await (await fetch(SITE.driveURL, { method:'POST', body:JSON.stringify(Object.assign({ action, token }, body)) })).json(); }
+  catch(e){ throw new DriveError('Google Drive did not answer properly. In Apps Script, check that the web app is deployed with “Execute as: Me” and “Who has access: Anyone”.'); }
+  if(!d || !d.ok) throw new DriveError('Google Drive: ' + ((d && d.error) || 'unknown problem'));
+  return d;
+}
+
 function friendly(err){
+  if(err instanceof DriveError) return err.message;
   if(err instanceof TypeError) return 'Could not reach Firebase. Check your internet connection, and the databaseURL in firebase-config.js.';
   const c = String(err.code || err.message || err);
   if(/INVALID_LOGIN_CREDENTIALS|INVALID_PASSWORD|EMAIL_NOT_FOUND|INVALID_EMAIL/.test(c)) return 'That email and password do not match an admin account.';
@@ -497,7 +510,7 @@ function normalizeGallery(d){
   return { albums: albums.map(a => ({
     id: a.id || 'album-' + rand(5),
     title: a.title || '', season: a.season || '', blurb: a.blurb || '',
-    hidden: !!a.hidden, folder: a.folder || '',
+    hidden: !!a.hidden,
     cover: Number.isInteger(a.cover) ? a.cover : 0,
     photos: (a.photos || []).filter(p => p && p.src).map(p => ({ src: p.src, caption: p.caption || '' }))
   }))};
@@ -505,7 +518,6 @@ function normalizeGallery(d){
 function cleanGallery(){
   return { version:1, updated: new Date().toISOString(), albums: G.data.albums.map(a => ({
     id:a.id, title:a.title.trim(), season:a.season.trim(), blurb:a.blurb.trim(), hidden:a.hidden || undefined,
-    folder:a.folder || undefined,
     cover: Math.max(0, Math.min(a.cover, a.photos.length - 1)),
     photos: a.photos.map(p => p.caption.trim() ? { src:p.src, caption:p.caption.trim() } : { src:p.src })
   }))};
@@ -551,10 +563,10 @@ const cleanHall = () => stamp({ years: H.data.years.map(y => ({ id:y.id, label:y
   competitions: y.competitions.map(c => ({ title:c.title.trim(), rows: c.rows.map(r => ({ award:opt(r.award), name:r.name.trim(), note:opt(r.note) })) })) })) });
 
 function normalizeAlumni(d){
-  return { people: list(d && d.people).map(p => ({ id:p.id || 'a-' + rand(6), name:p.name || '', place:p.place || '', lat:p.lat ?? null, lng:p.lng ?? null,
+  return { people: list(d && d.people).map(p => ({ id:p.id || 'a-' + rand(6), name:p.name || '', job:p.job || '', about:p.about || '', place:p.place || '', lat:p.lat ?? null, lng:p.lng ?? null,
     linkedin:p.linkedin || '', email:p.email || '', photo:p.photo || '', hidden:!!p.hidden })) };
 }
-const cleanAlumni = () => stamp({ people: A.data.people.map(p => ({ id:p.id, name:p.name.trim(), place:opt(p.place), lat:p.lat, lng:p.lng,
+const cleanAlumni = () => stamp({ people: A.data.people.map(p => ({ id:p.id, name:p.name.trim(), job:opt(p.job), about:opt(p.about), place:opt(p.place), lat:p.lat, lng:p.lng,
   linkedin:p.linkedin.trim() ? fixURL(p.linkedin) : undefined, email:opt(p.email), photo:opt(p.photo), hidden:p.hidden || undefined })) });
 
 Object.assign(G, { normalize:normalizeGallery,   clean:cleanGallery,   items:() => G.data.albums });
@@ -566,17 +578,50 @@ Object.assign(A, { normalize:normalizeAlumni,    clean:cleanAlumni,    items:() 
 /* ---------------- load ---------------- */
 async function loadAll(){
   busy('Loading the website’s content…', .3);
-  const first = [];
   try{
     await Promise.all(ALL.map(async rec => {
       let d = await db('content/' + rec.key);
       rec.rev = d ? d.updated || '' : null; rec.sel = 0; rec.dirty = false;
-      if(!d){ d = await SITE.fromFile(rec.key).catch(() => null); if(d){ rec.dirty = true; first.push(rec.name); } }   // first time: start from the site's files
       rec.data = rec.normalize(d || {});
     }));
   }finally{ busy(false); }
   deleted = new Set();
-  if(first.length) toast('First time here: the website’s current content has been copied in. Press Publish once to move it into Firebase.');
+}
+
+/* ---------------- one-time import of the old content folder ---------------- */
+const OLD_FILES = { gallery:'gallery.json', committee:'committee.json', contacts:'contacts.json', hall:'hall_of_fame.json', alumni:'alumni.json' };
+const missing = o => { const x = photoOf(o); return x && !o._new && !SITE.isDrive(x); };
+const canImport = () => ALL.every(r => r.rev === null && !r.dirty) || photoOwners().some(missing);
+async function importOld(files){
+  files = Array.from(files); if(!files.length) return;
+  const at = end => files.find(f => (f.webkitRelativePath || f.name).replace(/\\/g, '/').endsWith('/' + end));
+  if(!at('gallery.json') && !at('committee.json')){ toast('That folder has no gallery.json or committee.json in it. Choose the folder named old_content.', true); return; }
+  try{
+    for(const rec of ALL){
+      const f = at(OLD_FILES[rec.key]);
+      if(rec.rev !== null || rec.items().length || !f) continue;         // never replaces what is already published
+      rec.data = rec.normalize(JSON.parse(await f.text())); rec.sel = 0;
+      if(rec.items().length) rec.dirty = true;
+    }
+    const todo = photoOwners().filter(missing); let lost = 0;
+    for(let i = 0; i < todo.length; i++){
+      busy(`Preparing photo ${i + 1} of ${todo.length}…`, i / todo.length);
+      const o = todo[i], gal = 'src' in o, f = at(photoOf(o));
+      if(!f){ lost++; continue; }
+      const blob = await prepImage(f, gal ? PHOTO_SIDE : PORTRAIT, !gal);
+      o._new = blob; o._preview = URL.createObjectURL(blob); o[gal ? 'src' : 'photo'] = newId();
+      (gal ? G : ALL.find(r => r === A ? A.data.people.includes(o) : r === C && C.data.terms.some(t => t.members.includes(o)))).dirty = true;
+    }
+    busy(false); render();
+    toast(lost ? `${plural(lost, 'photo')} could not be found in that folder. Everything else is ready: press Publish.` : 'Everything is loaded. Look it over, then press Publish.', !!lost);
+  }catch(err){ busy(false); toast('Import stopped: ' + err.message, true); }
+}
+function importBanner(){
+  const inp = el('input', { type:'file', hidden:true, webkitdirectory:'', multiple:true, onchange: e => importOld(e.target.files) });
+  return el('section', { class:'panel', id:'importBox' }, [
+    el('h2', { text:'Bring in the old content' }),
+    el('p', { class:'hint', text: SITE.driveReady ? 'Choose the folder named old_content. Its text goes to Firebase and its photos to Google Drive when you press Publish.' : 'Connect Google Drive first: paste the web app URL into firebase-config.js (driveScriptURL) and upload that file to GitHub.' }),
+    el('button', { class:'btn btn-red', disabled:!SITE.driveReady, onclick:() => inp.click() }, [icon('fas fa-folder-open'), ' Choose the old_content folder']), inp ]);
 }
 
 /* ---------------- dirty tracking ---------------- */
@@ -618,10 +663,11 @@ function prepImage(file, max, square, quality = JPEG_Q){
   });
 }
 function forgetFile(obj, key){
-  if(obj._new){ URL.revokeObjectURL(obj._preview); delete obj._new; delete obj._thumb; delete obj._preview; }
-  else if(SITE.isDb(obj[key])) deleted.add(obj[key]);
+  if(obj._new){ URL.revokeObjectURL(obj._preview); delete obj._new; }
+  else if(SITE.isDrive(obj[key])) deleted.add(obj[key]);
+  delete obj._preview;
 }
-const newId = () => 'db:' + Date.now().toString(36) + rand(8);
+const newId = () => 'new:' + rand(10);      // becomes gd:<file id> once it is in Drive
 
 /* ================================================================
    GALLERY editing
@@ -659,8 +705,8 @@ async function addFiles(files){
   for(let i = 0; i < pics.length; i++){
     busy(`Preparing photo ${i + 1} of ${pics.length}…`, i / pics.length);
     try{
-      const big = await prepImage(pics[i], PHOTO_SIDE, false), small = await prepImage(pics[i], THUMB_SIDE, false);
-      a.photos.push({ src:newId(), caption:'', _new:big, _thumb:small, _preview:URL.createObjectURL(big) });
+      const big = await prepImage(pics[i], PHOTO_SIDE, false);
+      a.photos.push({ src:newId(), caption:'', _new:big, _preview:URL.createObjectURL(big) });
       ok++;
     }catch(err){ toast(err.message, true); }
   }
@@ -731,7 +777,7 @@ function addYear(){
   H.data.years.unshift({ id:'y-' + rand(6), label:String(y.length ? Math.max(...y) + 1 : now), hidden:false, competitions:[{ title:'', rows:[{ award:'Champions', name:'', note:'' }] }] });
   H.sel = 0; markDirty(H); render(); focusOn('#hYear');
 }
-function addAlum(){ $('filter').value = ''; A.data.people.unshift({ id:'a-' + rand(6), name:'', place:'', lat:null, lng:null, linkedin:'', email:'', photo:'', hidden:false }); A.sel = 0; markDirty(A); render(); focusOn('#alName'); }
+function addAlum(){ $('filter').value = ''; A.data.people.unshift({ id:'a-' + rand(6), name:'', job:'', about:'', place:'', lat:null, lng:null, linkedin:'', email:'', photo:'', hidden:false }); A.sel = 0; markDirty(A); render(); focusOn('#alName'); }
 function focusOn(sel, last){ setTimeout(() => { const n = document.querySelectorAll(sel); if(n.length) n[last ? n.length - 1 : 0].focus(); }, 50); }
 function removeItem(rec, i, what){
   if(!confirm(`Delete ${what}? This happens when you press Publish.`)) return;
@@ -760,9 +806,16 @@ function problem(){
     if(i >= 0) return { rec, i, msg:test(rec.items()[i]) };
   }
 }
+/* folder and file name in Drive, so people can find things there too */
+function whereTo(o){
+  if('src' in o){ const a = G.data.albums.find(a => a.photos.includes(o)); return { folder:'Gallery', name:`${a.title} - ${a.photos.indexOf(o) + 1}` }; }
+  const t = C.data.terms.find(t => t.members.includes(o));
+  return t ? { folder:'Committee', name:`${t.label} - ${o.name}` } : { folder:'Alumni', name:o.name };
+}
 async function publish(){
   const wrong = problem();
   if(wrong){ view = wrong.rec.key; wrong.rec.sel = wrong.i; $('filter').value = ''; render(); toast(wrong.msg, true); return; }
+  if(photoOwners().some(o => o._new) && !SITE.driveReady){ toast('Google Drive is not connected yet, so new photos cannot be saved. Add driveScriptURL in firebase-config.js first.', true); return; }
   const jobs = ALL.filter(r => r.dirty), uploads = photoOwners().filter(o => o._new);
   try{
     busy('Checking for other people’s changes…', .02);
@@ -773,21 +826,28 @@ async function publish(){
         if(!confirm(`Someone else published changes to the ${rec.name} since you opened the editor. Replace their version with yours?\n\n(Cancel, then Discard, to load their version instead.)`)) return;
       }
     }
-    for(let i = 0; i < uploads.length; i++){
-      busy(`Uploading photo ${i + 1} of ${uploads.length}…`, (i + .5) / (uploads.length + 1));
-      const o = uploads[i], id = photoOf(o).slice(3);
-      await db('photos/' + id, 'PUT', await blobToURL(o._new));
-      if(o._thumb) await db('thumbs/' + id, 'PUT', await blobToURL(o._thumb));
-    }
+    let done = 0; const queue = uploads.slice();
+    const worker = async () => {
+      for(let o; (o = queue.shift());){
+        busy(`Saving photo ${done + 1} of ${uploads.length} to Google Drive…`, (done + .5) / (uploads.length + 1));
+        try{
+          const { id } = await drive('upload', Object.assign({ data:(await blobToURL(o._new)).split(',')[1] }, whereTo(o)));
+          if('src' in o) o.src = 'gd:' + id; else o.photo = 'gd:' + id;      // kept, so a retry does not upload it twice
+          delete o._new; done++;
+        }catch(e){ queue.length = 0; throw e; }
+      }
+    };
+    const ends = await Promise.allSettled([worker(), worker(), worker()]), failed = ends.find(x => x.status === 'rejected');
+    if(failed) throw failed.reason;
     busy('Publishing…', .95);
     const patch = {}, inUse = new Set(photoOwners().map(photoOf));
     for(const rec of jobs) patch['content/' + rec.key] = JSON.parse(JSON.stringify(rec.clean()));
-    for(const src of deleted) if(!inUse.has(src)){ patch['photos/' + src.slice(3)] = null; patch['thumbs/' + src.slice(3)] = null; }
     await db('', 'PATCH', patch);
 
-    uploads.forEach(o => { delete o._new; delete o._thumb; });
     jobs.forEach(rec => { rec.rev = patch['content/' + rec.key].updated; rec.dirty = false; });
+    const gone = [...deleted].filter(x => !inUse.has(x)).map(x => x.slice(3));
     deleted = new Set();
+    if(gone.length) drive('delete', { ids:gone }).catch(e => console.warn('Old photos stayed in Drive', e));
     busy(false); render();
     toast('Published. Refresh the website to see it.');
   }catch(err){
@@ -804,10 +864,10 @@ async function discard(){
 /* ================================================================
    DRAWING
    ================================================================ */
-function repoImg(src, preview, cls, full){
+function repoImg(src, preview, cls, w = 320){
   const img = el('img', { alt:'', loading:'lazy', class: cls || null });
   img.addEventListener('error', () => img.dispatchEvent(new CustomEvent('gone')));
-  if(preview) img.src = preview; else SITE.setImg(img, src, !full && G.data.albums.some(a => a.photos.some(p => p.src === src)));
+  if(preview) img.src = preview; else SITE.setImg(img, src, w);
   return img;
 }
 function avatar(m, big){
@@ -1096,10 +1156,11 @@ let cities = null;
 const country = (() => { let n; try{ n = new Intl.DisplayNames(['en'], { type:'region' }); }catch(e){} return c => { try{ return n.of(c); }catch(e){ return c; } }; })();
 const plain = t => t.normalize('NFKD').replace(/[̀-ͯ]/g, '').toLowerCase();
 async function findCity(q){
-  if(!cities) cities = await (await fetch('js/cities.json')).json();
+  cities = cities || fetch('js/cities.json').then(r => r.json());
+  const all = await cities;
   q = plain(q.split(',')[0].trim());
   const a = [], b = [];                                    // already sorted by population
-  for(const c of cities){ const n = plain(c[0]); if(n.startsWith(q)) a.push(c); else if(b.length < 8 && n.includes(' ' + q)) b.push(c); if(a.length >= 8) break; }
+  for(const c of all){ const n = plain(c[0]); if(n.startsWith(q)) a.push(c); else if(b.length < 8 && n.includes(' ' + q)) b.push(c); if(a.length >= 8) break; }
   return a.concat(b).slice(0, 8).map(c => ({ label:[c[0], c[1], c[2] === 'US' ? 'USA' : country(c[2])].filter(Boolean).join(', '), lat:c[3], lng:c[4] }));
 }
 function renderAlumniEditor(box){
@@ -1107,6 +1168,8 @@ function renderAlumniEditor(box){
   if(!p) return box.append(emptyPanel('Alumni', 'No alumni yet', 'Add each person with their city. Ask them first: names, emails and photos here are public.', [el('button', { class:'btn btn-red', onclick:addAlum }, [icon('fas fa-user-plus'), ' Add alum'])]));
   const av = avatar(p, true), pick = el('input', { type:'file', accept:'image/*', hidden:true });
   pick.addEventListener('change', () => setPortrait(A, p, pick.files[0]));
+  const about = el('textarea', { class:'in', id:'alAbout', maxlength:600, placeholder:'Anything they want to share: degree and year, research, how they can help students.' });
+  about.value = p.about; about.addEventListener('input', () => { p.about = about.value; markDirty(A); });
   const place = el('input', { class:'in', id:'alPlace', value:p.place, placeholder:'Start typing a city', maxlength:120, autocomplete:'off' });
   const drop = el('ul', { class:'hidden' }), where = el('small');
   const pinText = () => where.textContent = p.lat == null ? 'Pick a city from the list, or click the map below.' : 'On the map. Click the map below to move the dot; the text above is what visitors read.';
@@ -1132,6 +1195,8 @@ function renderAlumniEditor(box){
         p.photo ? el('button', { class:'linkbtn', onclick:() => removePortrait(A, p) }, 'Use initials instead') : el('small', { class:'muted', text:'No photo: initials are shown' }), pick]),
       field(A, p, 'name', 'Name', 'Full name', { id:'alName' }, () => { av.querySelector('.ini').textContent = initials(p.name); renderSide(); })
     ]),
+    field(A, p, 'job', 'Current profession', 'e.g. Process engineer at Intel'),
+    el('label', { class:'f' }, [el('span', { text:'About (optional)' }), about]),
     el('div', { class:'row2' }, [field(A, p, 'linkedin', 'LinkedIn', 'linkedin.com/in/…', { inputmode:'url' }), field(A, p, 'email', 'Email (public)', 'name@example.com', { type:'email' })]),
     el('div', { style:'margin-bottom:14px' }, [el('label', { class:'f', for:'alPlace', style:'margin:0' }, el('span', { text:'Location' })), wrap, el('label', { class:'f', style:'margin:0' }, where)]),
     mapBox
@@ -1147,10 +1212,11 @@ function render(){
   $('viewSite').href = REC[view].page;
   renderSide();
   const box = $('editor'); box.innerHTML = '';
+  if(canImport()) box.append(importBanner());
   EDITORS[view](box);
   updateStatus();
 }
-function peek(src, preview){ const d = el('div', { class:'peek', onclick:() => d.remove() }, repoImg(src, preview, null, true)); document.body.append(d); }
+function peek(src, preview){ const d = el('div', { class:'peek', onclick:() => d.remove() }, repoImg(src, preview, null, 1600)); document.body.append(d); }
 
 /* ---------------- wiring ---------------- */
 $('loginForm').addEventListener('submit', e => { e.preventDefault(); signIn(); });

@@ -9,20 +9,6 @@
         ".validate": "$section.matches(/^(gallery|committee|contacts|hall|alumni)$/)"
       }
     },
-    "photos": {
-      "$id": {
-        ".read": true,
-        ".write": "auth != null && root.child('admins').child(auth.uid).val() === true",
-        ".validate": "newData.isString() && newData.val().length < 3000000 && newData.val().beginsWith('data:image/jpeg;base64,')"
-      }
-    },
-    "thumbs": {
-      "$id": {
-        ".read": true,
-        ".write": "auth != null && root.child('admins').child(auth.uid).val() === true",
-        ".validate": "newData.isString() && newData.val().length < 200000 && newData.val().beginsWith('data:image/jpeg;base64,')"
-      }
-    },
     "admins": {
       "$uid": {
         ".read": "auth != null && auth.uid === $uid"

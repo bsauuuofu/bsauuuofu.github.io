@@ -74,21 +74,25 @@ button{font:inherit;cursor:pointer;background:none;border:0;color:inherit;paddin
 #brandName{font-family:var(--serif);font-weight:700;font-size:1.5rem;color:var(--green-900);letter-spacing:.04em;transition:color .3s}
 .brand-sub{font-size:10px;letter-spacing:.24em;text-transform:uppercase;color:var(--red);margin-top:5px;font-weight:600}
 
-.nav-links{display:none;align-items:center;gap:22px}
-@media (min-width:1140px){.nav-links{display:flex}}
+.nav-links{display:none;align-items:center;gap:20px}
+@media (min-width:1250px){.nav-links{display:flex}}
 .navlink{position:relative;color:var(--ink);font-weight:500;font-size:15.5px;text-decoration:none;transition:color .2s}
 .navlink::after{content:'';position:absolute;left:0;right:0;bottom:-6px;height:2px;background:var(--red);transform:scaleX(0);transition:transform .25s}
 .navlink:hover,.navlink[data-active="true"]{color:var(--green)}
 .navlink:hover::after,.navlink[data-active="true"]::after{transform:none}
 
 #burger{display:block;color:var(--green-900);font-size:24px;padding:8px;transition:color .3s}
-@media (min-width:1140px){#burger{display:none}}
+@media (min-width:1250px){#burger{display:none}}
 #mobileMenu{max-height:0;overflow:hidden;transition:max-height .35s var(--ease)}
 #mobileMenu.open{max-height:620px}
-@media (min-width:1140px){#mobileMenu{display:none}}
+@media (min-width:1250px){#mobileMenu{display:none}}
 .mm-box{margin:10px 16px 0;border-radius:16px;background:var(--paper);border:1px solid var(--line);box-shadow:var(--shadow-soft);padding:8px}
 .mm-box a{display:block;padding:11px 16px;border-radius:10px;font-weight:500;text-decoration:none}
 .mm-box a:hover{background:var(--paper-2)}
+/* the ☰ menu: a small panel on the right, over the page */
+#mobileMenu{position:absolute;top:100%;right:16px;width:250px;max-width:calc(100vw - 32px);max-height:none;overflow:visible;visibility:hidden;opacity:0;transform:translateY(-8px);transition:opacity .2s,transform .2s,visibility .2s}
+#mobileMenu.open{visibility:visible;opacity:1;transform:none;max-height:none}
+#mobileMenu .mm-box{margin:8px 0 0;max-height:calc(100vh - 100px);overflow:auto}
 
 .btn{
   display:inline-flex;align-items:center;justify-content:center;gap:.6rem;border-radius:999px;
@@ -149,14 +153,39 @@ footer li a:hover{color:#ff8a98}
 
 /* ---------- alumni map ---------- */
 .page.map-page{padding-bottom:40px}
-.map-box{height:clamp(280px,calc((100vw - 40px)*.5),max(280px,calc(100vh - 250px)))}
-.pop{position:absolute;z-index:5;left:0;top:0;width:250px;max-width:calc(100% - 16px);background:var(--card);color:var(--ink);border-radius:16px;box-shadow:0 18px 44px -14px rgba(2,28,20,.55);padding:16px;display:grid;grid-template-columns:64px minmax(0,1fr);gap:4px 14px;align-items:center;cursor:default;user-select:text;-webkit-user-select:text}
+.map-box{height:clamp(280px,calc((100vw - 40px)*.5),max(280px,calc(100vh - 310px)))}
+.pop{position:absolute;z-index:5;left:0;top:0;width:280px;max-width:calc(100% - 16px);background:var(--card);color:var(--ink);border-radius:16px;box-shadow:0 18px 44px -14px rgba(2,28,20,.55);padding:16px;display:grid;grid-template-columns:64px minmax(0,1fr);gap:4px 14px;align-items:center;cursor:default;user-select:text;-webkit-user-select:text}
 .pop[hidden]{display:none}
 .pop .face{grid-row:span 2;position:relative;width:64px;height:64px;border-radius:50%;overflow:hidden;background:var(--green);color:var(--paper);display:grid;place-items:center;font-family:var(--serif);font-weight:600;font-size:1.6rem}
 .pop .face img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .pop b{font-family:var(--serif);font-size:1.3rem;line-height:1.1;color:var(--green-900);align-self:end;overflow-wrap:anywhere}
 .pop .where{font-size:14px;color:var(--muted);line-height:1.3;align-self:start}
+.pop{max-height:calc(100% - 16px);overflow:auto}
+.pop .where strong{display:block;font-weight:500;color:var(--ink);font-size:15px}
+.pop .about{grid-column:1/-1;margin:8px 0 0;font-size:14.5px;line-height:1.45;white-space:pre-line;overflow-wrap:anywhere}
 .pop .links{grid-column:1/-1;display:grid;margin-top:8px}
 .pop .links a{display:flex;align-items:center;gap:10px;min-height:38px;font-size:14.5px;text-decoration:none;border-top:1px solid var(--line);overflow-wrap:anywhere;line-height:1.25;padding:6px 0}
 .pop .links a:hover{color:var(--red)}
 .pop .links i{color:var(--red);width:16px;text-align:center}
+@media (max-width:640px){.pop{position:fixed;left:12px!important;right:12px;top:auto!important;bottom:12px;width:auto;max-width:none;max-height:60vh;z-index:70}}
+.map-tools{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center;justify-content:space-between;margin-bottom:16px}
+.map-tools[hidden]{display:none}
+.find{position:relative;flex:1 1 260px;max-width:420px}
+.find > i{position:absolute;left:16px;top:50%;transform:translateY(-50%);color:var(--muted);font-size:15px;pointer-events:none}
+.find input{width:100%;font:inherit;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:999px;padding:11px 16px 11px 42px}
+.find input:focus{outline:2px solid var(--green);outline-offset:1px}
+.find ul{position:absolute;left:0;right:0;top:calc(100% + 6px);z-index:20;margin:0;padding:6px;list-style:none;background:var(--card);border:1px solid var(--line);border-radius:16px;box-shadow:var(--shadow-soft);max-height:300px;overflow:auto}
+.find ul[hidden]{display:none}
+.find li button{display:block;width:100%;text-align:left;padding:9px 12px;border:0;background:none;border-radius:10px;cursor:pointer;font:inherit;color:inherit}
+.find li button:hover,.find li button:focus-visible{background:var(--paper-2)}
+.find li b{display:block;font-weight:500}
+.find li span{font-size:14px;color:var(--muted)}
+.find .none{padding:10px 12px;color:var(--muted)}
+.csv{font:inherit;font-size:14.5px;color:var(--green);background:none;border:1px solid var(--line);border-radius:999px;padding:9px 16px;cursor:pointer}
+.csv:hover{background:var(--card);border-color:var(--green)}
+.wm-dot.dim{opacity:.18}
+.nav-links .btn-sm{padding:10px 20px;font-size:15px}
+.navlink,.brand-sub{white-space:nowrap}
+.with-btn{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:16px 28px}
+.join-map .btn{padding:10px 20px;font-size:15px;cursor:pointer}
+.join-map p{margin:8px 0 0;font-size:14.5px;color:var(--muted);text-align:center}

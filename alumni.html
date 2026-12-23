@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Alumni | BSAUU</title>
+<title>Alumni network | BSAUU</title>
 <meta name="description" content="Where Bangladeshi alumni of the University of Utah are now.">
 <meta name="theme-color" content="#004b37">
 <link rel="icon" type="image/png" href="assets/logo.png">
@@ -24,37 +24,52 @@
       <span class="brand-text"><span id="brandName">BSAUU</span><span class="brand-sub">University of Utah</span></span>
     </a>
     <div class="nav-links">
-      <a href="index.html#about" class="navlink">About us</a>
+      <a href="index.html" class="navlink">Home</a>
       <a href="index.html#events" class="navlink">Calendar</a>
-      <a href="index.html#gallery" class="navlink">Gallery</a>
-      <a href="index.html#resources" class="navlink">Resources</a>
-      <a href="new_students.html" class="navlink">New student</a>
       <a href="index.html#committee" class="navlink">Committee</a>
+      <a href="index.html#resources" class="navlink">Resources</a>
+      <a href="gallery.html" class="navlink">Gallery</a>
       <a href="hall_of_fame.html" class="navlink">Hall of Fame</a>
-      <a href="alumni.html" class="navlink" data-active="true" aria-current="page">Alumni</a>
+      <a href="new_students.html" class="navlink">New students</a>
+      <a href="alumni.html" class="navlink" data-active="true" aria-current="page">Alumni network</a>
       <a href="index.html#join" class="btn btn-red btn-sm">Join us</a>
     </div>
     <button id="burger" aria-label="Open menu" aria-expanded="false"><i class="fas fa-bars"></i></button>
   </div>
   <div id="mobileMenu"><div class="mm-box">
-      <a href="index.html#about">About us</a>
-      <a href="index.html#events">Calendar</a>
-      <a href="index.html#gallery">Gallery</a>
-      <a href="index.html#resources">Resources</a>
-      <a href="new_students.html">New student</a>
-      <a href="index.html#committee">Committee</a>
-      <a href="hall_of_fame.html">Hall of Fame</a>
-      <a href="alumni.html" data-active="true" aria-current="page">Alumni</a>
-      <a href="index.html#join" class="btn btn-red" style="margin-top:8px;color:#fff;text-align:center">Join us</a>
+      <a href="index.html" class="mlink">Home</a>
+      <a href="index.html#events" class="mlink">Calendar</a>
+      <a href="index.html#committee" class="mlink">Committee</a>
+      <a href="index.html#resources" class="mlink">Resources</a>
+      <a href="gallery.html" class="mlink">Gallery</a>
+      <a href="hall_of_fame.html" class="mlink">Hall of Fame</a>
+      <a href="new_students.html" class="mlink">New students</a>
+      <a href="alumni.html" class="mlink" data-active="true" aria-current="page">Alumni network</a>
+      <a href="index.html#join" class="mlink btn btn-red" style="margin-top:8px;color:#fff;text-align:center">Join us</a>
   </div></div>
 </nav>
 
 <!-- Edited in admin.html -> Alumni. Nothing to change in this file. -->
 <main class="page map-page">
   <div class="wrap wide">
-    <div class="page-head">
-      <h1 class="title">Our <em>alumni</em></h1>
+    <div class="page-head with-btn">
+      <div>
+      <h1 class="title">Alumni <em>network</em></h1>
       <p class="lede" id="note">Point at a dot, or tap it, to see who is there.</p>
+      </div>
+      <div class="join-map">
+        <!-- the form link is alumniFormURL in firebase-config.js -->
+        <a class="btn btn-red btn-sm" id="submitInfo" role="button" tabindex="0"><i class="fas fa-user-plus" aria-hidden="true"></i> Are you an alum? Add your info</a>
+        <p id="formSoon" role="status" hidden>The form will be ready soon.</p>
+      </div>
+    </div>
+    <div class="map-tools" id="tools" hidden>
+      <div class="find">
+        <i class="fas fa-magnifying-glass" aria-hidden="true"></i>
+        <input id="find" type="search" placeholder="Search alumni by name" aria-label="Search alumni by name" autocomplete="off">
+        <ul id="found" hidden></ul>
+      </div>
+      <button type="button" class="csv" id="csv"><i class="fas fa-download" aria-hidden="true"></i> Download CSV</button>
     </div>
     <div class="map-box" id="map" role="region" aria-label="World map of alumni"></div>
   </div>
@@ -75,6 +90,8 @@
 const box = document.getElementById('map');
 const pop = document.createElement('div');
 pop.className = 'pop wm-skip'; pop.hidden = true;
+const dots = new Map();
+let everyone = [];
 let active = null, pinned = false, timer = 0;
 
 function place(){
@@ -93,14 +110,15 @@ function open(p, dot){
     active = dot; dot.classList.add('on');
     const e = SITE.esc, li = SITE.url(p.linkedin), em = SITE.mail(p.email);
     pop.innerHTML = `<span class="face"><span aria-hidden="true">${e(SITE.initials(p.name))}</span></span>
-      <b>${e(p.name)}</b><span class="where">${e(p.place || '')}</span>
+      <b>${e(p.name)}</b><span class="where">${p.job ? `<strong>${e(p.job)}</strong>` : ''}${e(p.place || '')}</span>
+      ${p.about ? `<p class="about">${e(p.about)}</p>` : ''}
       ${li || em ? `<div class="links">
         ${li ? `<a href="${e(li)}" target="_blank" rel="noopener noreferrer"><i class="fab fa-linkedin-in" aria-hidden="true"></i>LinkedIn</a>` : ''}
         ${em ? `<a href="mailto:${e(em)}"><i class="fas fa-envelope" aria-hidden="true"></i>${e(em)}</a>` : ''}</div>` : ''}`;
     if(p.photo){                                         // no photo, or it fails to load: the initials stay
       const img = new Image(); img.alt = '';
       img.onload = () => { if(active === dot) pop.querySelector('.face').append(img); };
-      SITE.setImg(img, p.photo);
+      SITE.setImg(img, p.photo, 200);
     }
   }
   pop.hidden = false; place();
@@ -112,6 +130,7 @@ const map = WorldMap(box, {
   onMove: place,
   onPick: close,
   onDot(p, dot){
+    dots.set(p, dot);
     dot.addEventListener('pointerenter', e => { if(e.pointerType === 'mouse' && !pinned) open(p, dot); });
     dot.addEventListener('pointerleave', e => { if(e.pointerType === 'mouse') later(); });
     dot.addEventListener('focus', () => { if(dot.matches(':focus-visible')) open(p, dot); });
@@ -122,14 +141,64 @@ box.querySelector('.wm-dots').after(pop);
 pop.addEventListener('pointerenter', () => clearTimeout(timer));
 pop.addEventListener('pointerleave', e => { if(e.pointerType === 'mouse') later(); });
 document.addEventListener('keydown', e => { if(e.key === 'Escape') close(); });
+document.addEventListener('pointerdown', e => { if(active && !box.contains(e.target)) close(); });
+
+/* ---------- "Add your info" button ---------- */
+(() => {
+  const btn = document.getElementById('submitInfo'), link = SITE.url((window.FIREBASE_CONFIG || {}).alumniFormURL);
+  if(link){ btn.href = link; btn.target = '_blank'; btn.rel = 'noopener noreferrer'; btn.removeAttribute('role'); return; }
+  const soon = () => { document.getElementById('formSoon').hidden = false; };       // no link yet
+  btn.addEventListener('click', soon);
+  btn.addEventListener('keydown', e => { if(e.key === 'Enter' || e.key === ' '){ e.preventDefault(); soon(); } });
+})();
+
+/* ---------- search ---------- */
+const find = document.getElementById('find'), found = document.getElementById('found');
+const plain = t => String(t || '').normalize('NFKD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
+function search(){
+  const words = plain(find.value).split(/\s+/).filter(Boolean);
+  const hits = everyone.filter(p => words.every(w => plain(p.name).includes(w)));
+  dots.forEach((dot, p) => dot.classList.toggle('dim', words.length > 0 && !hits.includes(p)));
+  found.hidden = !words.length;
+  found.innerHTML = !words.length ? '' : hits.length
+    ? hits.slice(0, 30).map(p => `<li><button type="button" data-i="${everyone.indexOf(p)}"><b>${SITE.esc(p.name)}</b><span>${SITE.esc([p.job, p.place].filter(Boolean).join(' · '))}</span></button></li>`).join('')
+    : '<li class="none">No one by that name yet.</li>';
+}
+function show(i){
+  const p = everyone[i], dot = dots.get(p); if(!dot) return;
+  found.hidden = true; find.value = p.name; dots.forEach(d => d.classList.toggle('dim', d !== dot));
+  close(); map.focus(p.lat, p.lng, 4); open(p, dot); pinned = true;
+}
+find.addEventListener('input', () => { close(); search(); });
+find.addEventListener('focus', () => { if(find.value) search(); });
+find.addEventListener('keydown', e => {
+  if(e.key === 'Enter'){ const b = found.querySelector('button'); if(b && !found.hidden) show(b.dataset.i); }
+  if(e.key === 'ArrowDown'){ const b = found.querySelector('button'); if(b){ e.preventDefault(); b.focus(); } }
+});
+found.addEventListener('click', e => { const b = e.target.closest('button'); if(b) show(b.dataset.i); });
+document.addEventListener('pointerdown', e => { if(!e.target.closest('.find')) found.hidden = true; });
+
+/* ---------- CSV ---------- */
+document.getElementById('csv').addEventListener('click', () => {
+  /* a leading = + - @ would be run as a formula by Excel, so it is written as text */
+  const cell = v => { v = String(v == null ? '' : v); if(/^[=+\-@\t\r]/.test(v)) v = "'" + v; return '"' + v.replace(/"/g, '""') + '"'; };
+  const rows = [['Name', 'Current profession', 'Location', 'LinkedIn', 'Email', 'About'],
+    ...everyone.map(p => [p.name, p.job, p.place, SITE.url(p.linkedin), SITE.mail(p.email), p.about])];
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(new Blob(['\ufeff' + rows.map(r => r.map(cell).join(',')).join('\r\n')], { type:'text/csv' }));
+  a.download = 'bsauu_alumni.csv'; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+});
 
 SITE.load('alumni').then(d => {
-  const people = ((d || {}).people || []).filter(p => p && p.name && !p.hidden);
-  if(!people.length) document.getElementById('note').textContent = 'Alumni will appear on this map soon.';
-  map.setPoints(people.map(p => ({ ...p, label: [p.name, p.place].filter(Boolean).join(', ') })));
+  everyone = ((d || {}).people || []).filter(p => p && p.name && !p.hidden)
+    .map(p => ({ ...p, label:[p.name, p.place].filter(Boolean).join(', ') })).sort((a, b) => a.name.localeCompare(b.name));
+  if(!everyone.length) document.getElementById('note').textContent = 'Alumni will appear on this map soon.';
+  document.getElementById('tools').hidden = !everyone.length;
+  map.setPoints(everyone);
 }).catch(() => { document.getElementById('note').textContent = 'The alumni list could not be loaded. Please refresh the page.'; });
 
 const burger = document.getElementById('burger'), menu = document.getElementById('mobileMenu');
+document.addEventListener('click', e => { if(menu.classList.contains('open') && !e.composedPath().includes(menu) && !e.composedPath().includes(burger)) burger.click(); });
 burger.addEventListener('click', () => {
   const open = menu.classList.toggle('open');
   burger.setAttribute('aria-expanded', String(open));

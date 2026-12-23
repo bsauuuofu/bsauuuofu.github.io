@@ -113,31 +113,40 @@ button{cursor:pointer;background:none;border:0;padding:0}
    ================================================================== */
 #navbar{position:fixed;top:0;left:0;right:0;z-index:60;transition:background .4s,box-shadow .4s}
 #navbar.solid{background:rgba(255,253,248,.95);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);box-shadow:0 12px 40px -28px rgba(2,28,20,.55)}
-.nav-row{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:12px 0}
+.nav-row{display:flex;align-items:center;justify-content:space-between;gap:20px;padding-top:9px;padding-bottom:9px}
 .brand{display:flex;align-items:center;gap:12px;text-decoration:none}
 .brand-mark{width:46px;height:46px;border-radius:50%;background:var(--paper);display:grid;place-items:center;flex:none;box-shadow:0 0 0 1.5px var(--green),0 0 0 4px var(--paper),0 0 0 5px rgba(224,40,60,.6)}
 .brand-mark img{width:30px;height:30px;object-fit:contain}
-.brand-name{font-family:var(--serif);font-weight:700;font-size:1.5rem;color:#fff;letter-spacing:.04em;line-height:1;transition:color .4s}
+#brandName{display:block;font-family:var(--serif);font-weight:700;font-size:1.5rem;color:#fff;letter-spacing:.04em;line-height:1;transition:color .4s}
 .brand-sub{display:block;font-size:10px;letter-spacing:.24em;text-transform:uppercase;color:#ffb3bd;margin-top:5px;font-weight:600;font-family:var(--sans)}
-.nav-links{display:none;align-items:center;gap:26px}
-@media (min-width:1024px){.nav-links{display:flex}}
+.nav-links{display:none;align-items:center;gap:20px}
+@media (min-width:1250px){.nav-links{display:flex}}
 .navlink{color:#fff;text-decoration:none;font-weight:500;font-size:15.5px;position:relative;transition:color .3s}
 .navlink::after{content:'';position:absolute;left:50%;bottom:-6px;width:0;height:2px;background:var(--flag-red);transform:translateX(-50%);transition:width .35s var(--ease)}
 .navlink:hover{color:#fff}
 .navlink:hover::after,.navlink.on::after{width:100%}
-#navbar.solid .brand-name{color:var(--green-900)}
+#navbar.solid #brandName{color:var(--green-900)}
 #navbar.solid .brand-sub{color:var(--red)}
 #navbar.solid .navlink{color:var(--ink)}
 #navbar.solid .navlink:hover{color:var(--green)}
 #navbar.solid .navlink::after{background:var(--red)}
 #burger{color:#fff;font-size:24px;padding:6px}
 #navbar.solid #burger{color:var(--green-900)}
-@media (min-width:1024px){#burger{display:none}}
+@media (min-width:1250px){#burger{display:none}}
 #mobileMenu{max-height:0;overflow:hidden;transition:max-height .5s var(--ease)}
-#mobileMenu.open{max-height:520px}
+#mobileMenu.open{max-height:640px}
+@media (min-width:1250px){#mobileMenu{display:none}}
+#navbar .navlink{font-size:15.5px;white-space:nowrap}
+#navbar .brand-sub{white-space:nowrap}
+#navbar .navlink[data-active="true"]{color:var(--green)}
+#navbar .navlink[data-active="true"]::after{transform:none}
 .mm-box{margin:0 16px 12px;border-radius:18px;background:var(--paper);border:1px solid var(--line);box-shadow:var(--shadow-lift);padding:10px}
 .mm-box a{display:block;padding:11px 16px;border-radius:12px;font-weight:500;text-decoration:none;color:var(--ink)}
 .mm-box a:hover{background:var(--paper-2)}
+/* the ☰ menu: a small panel on the right, over the page */
+#mobileMenu{position:absolute;top:100%;right:16px;width:250px;max-width:calc(100vw - 32px);max-height:none;overflow:visible;visibility:hidden;opacity:0;transform:translateY(-8px);transition:opacity .2s,transform .2s,visibility .2s}
+#mobileMenu.open{visibility:visible;opacity:1;transform:none;max-height:none}
+#mobileMenu .mm-box{margin:8px 0 0;max-height:calc(100vh - 100px);overflow:auto}
 
 /* section chips under the nav */
 #chips{position:fixed;left:0;right:0;top:70px;z-index:55;transform:translateY(-140%);opacity:0;transition:transform .45s var(--ease),opacity .3s;pointer-events:none}
@@ -214,7 +223,7 @@ button{cursor:pointer;background:none;border:0;padding:0}
 /* timeline */
 .timeline{display:grid;gap:18px;counter-reset:t}
 @media (min-width:760px){.timeline{grid-template-columns:repeat(3,1fr)}}
-@media (min-width:1180px){.timeline{grid-template-columns:repeat(6,1fr)}}
+@media (min-width:1250px){.timeline{grid-template-columns:repeat(6,1fr)}}
 .tl{position:relative;background:var(--card);border:1px solid var(--line);border-radius:22px;padding:26px 22px 22px;counter-increment:t}
 .tl::before{content:counter(t);position:absolute;top:-16px;left:22px;width:34px;height:34px;border-radius:50%;display:grid;place-items:center;font-family:var(--serif);font-weight:700;font-size:1.1rem;background:var(--red);color:#fff;box-shadow:0 0 0 4px var(--paper)}
 .tl .when{font-size:11.5px;letter-spacing:.2em;text-transform:uppercase;color:var(--red);font-weight:600;display:block;margin-bottom:6px}
@@ -433,7 +442,7 @@ body{background-image:var(--jaali)}
 
 /* nav: always cream */
 #navbar,#navbar.solid{background:rgba(251,244,230,.96);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);box-shadow:0 1px 0 var(--line)}
-#navbar .brand-name{color:var(--green-900)}
+#navbar #brandName{color:var(--green-900)}
 #navbar .brand-sub{color:var(--red)}
 #navbar .navlink{color:var(--ink)}
 #navbar .navlink:hover{color:var(--green)}
@@ -534,30 +543,34 @@ body{background-image:var(--jaali)}
      ================================================================ -->
 <nav id="navbar" class="solid">
   <div class="wrap nav-row">
-    <a href="index.html" class="brand" aria-label="BSAUU home">
-      <span class="brand-mark"><img src="assets/logo.png" alt=""></span>
-      <span><span class="brand-name">BSAUU</span><span class="brand-sub">New student guide</span></span>
+    <a href="index.html" class="brand">
+      <span class="brand-mark"><img src="assets/logo.png" alt="" width="30" height="30"></span>
+      <span class="brand-text"><span id="brandName">BSAUU</span><span class="brand-sub">University of Utah</span></span>
     </a>
     <div class="nav-links">
       <a href="index.html" class="navlink">Home</a>
-      <a href="#timeline" class="navlink">Your journey</a>
-      <a href="#contact" class="navlink">Contact</a>
+      <a href="index.html#events" class="navlink">Calendar</a>
+      <a href="index.html#committee" class="navlink">Committee</a>
+      <a href="index.html#resources" class="navlink">Resources</a>
+      <a href="gallery.html" class="navlink">Gallery</a>
+      <a href="hall_of_fame.html" class="navlink">Hall of Fame</a>
+      <a href="new_students.html" class="navlink" data-active="true" aria-current="page">New students</a>
+      <a href="alumni.html" class="navlink">Alumni network</a>
       <a href="#request" class="btn btn-red btn-sm"><i class="fas fa-plane-arrival"></i> Request pickup</a>
     </div>
     <button id="burger" aria-label="Open menu" aria-expanded="false"><i class="fas fa-bars"></i></button>
   </div>
-  <div id="mobileMenu">
-    <div class="mm-box">
-      <a href="#request" class="mlink"><i class="fas fa-plane-arrival" style="color:var(--red)"></i> Request pickup &amp; help</a>
-      <a href="#step-1" class="mlink"><b class="mnum">1</b> Contact BSAUU</a>
-      <a href="#step-2" class="mlink"><b class="mnum">2</b> 4–5 months before</a>
-      <a href="#step-3" class="mlink"><b class="mnum">3</b> 1 month before</a>
-      <a href="#step-4" class="mlink"><b class="mnum">4</b> Arrival day</a>
-      <a href="#step-5" class="mlink"><b class="mnum">5</b> First month</a>
-      <a href="#step-6" class="mlink"><b class="mnum">6</b> Settle in</a>
-      <a href="index.html">← Back to the main site</a>
-    </div>
-  </div>
+  <div id="mobileMenu"><div class="mm-box">
+      <a href="index.html" class="mlink">Home</a>
+      <a href="index.html#events" class="mlink">Calendar</a>
+      <a href="index.html#committee" class="mlink">Committee</a>
+      <a href="index.html#resources" class="mlink">Resources</a>
+      <a href="gallery.html" class="mlink">Gallery</a>
+      <a href="hall_of_fame.html" class="mlink">Hall of Fame</a>
+      <a href="new_students.html" class="mlink" data-active="true" aria-current="page">New students</a>
+      <a href="alumni.html" class="mlink">Alumni network</a>
+      <a href="#request" class="mlink btn btn-red" style="margin-top:8px;color:#fff;text-align:center"><i class="fas fa-plane-arrival"></i> Request pickup</a>
+  </div></div>
 </nav>
 
 <!-- the small journey bar that stays under the nav once you scroll past the big one -->
@@ -817,19 +830,8 @@ body{background-image:var(--jaali)}
     <div class="tbl-wrap" data-reveal>
       <table class="tbl">
         <thead><tr><th>Department</th><th>Who can help</th><th>Level</th><th></th></tr></thead>
-        <!-- Edited in admin.html -> New student contacts. These rows only show if that list cannot be loaded. -->
-        <tbody id="deptRows">
-          <tr><th scope="row">Chemistry</th><td>Abdullah Arafat · Md Alamgir Kabir</td><td>PhD</td><td><button type="button" class="chip dept-ask" data-dept="Chemistry"><i class="far fa-envelope"></i>Ask</button></td></tr>
-          <tr><th scope="row">Chemical Engineering</th><td>Wahidur Rahman</td><td>PhD</td><td><button type="button" class="chip dept-ask" data-dept="Chemical Engineering"><i class="far fa-envelope"></i>Ask</button></td></tr>
-          <tr><th scope="row">Computer Science</th><td>Shamit Fatin</td><td>PhD</td><td><button type="button" class="chip dept-ask" data-dept="Computer Science"><i class="far fa-envelope"></i>Ask</button></td></tr>
-          <tr><th scope="row">Electrical &amp; Computer Engineering</th><td>Shad Iqbal Pathan</td><td>Undergraduate</td><td><button type="button" class="chip dept-ask" data-dept="Electrical &amp; Computer Engineering"><i class="far fa-envelope"></i>Ask</button></td></tr>
-          <tr><th scope="row">Geology &amp; Geophysics</th><td>Faiyad H Rishal</td><td>PhD</td><td><button type="button" class="chip dept-ask" data-dept="Geology &amp; Geophysics"><i class="far fa-envelope"></i>Ask</button></td></tr>
-          <tr><th scope="row">Mechanical Engineering</th><td>Toushiqul Islam (Sizan)</td><td>PhD</td><td><button type="button" class="chip dept-ask" data-dept="Mechanical Engineering"><i class="far fa-envelope"></i>Ask</button></td></tr>
-          <tr><th scope="row">Nutrition &amp; Integrative Physiology</th><td>Md Shariful Islam</td><td>PhD</td><td><button type="button" class="chip dept-ask" data-dept="Nutrition &amp; Integrative Physiology"><i class="far fa-envelope"></i>Ask</button></td></tr>
-          <tr><th scope="row">Oncological Sciences</th><td>Mumtaz Shirin</td><td>PhD</td><td><button type="button" class="chip dept-ask" data-dept="Oncological Sciences"><i class="far fa-envelope"></i>Ask</button></td></tr>
-          <tr><th scope="row">Physics &amp; Astronomy</th><td>Arshe Alavee Aziz</td><td>PhD</td><td><button type="button" class="chip dept-ask" data-dept="Physics &amp; Astronomy"><i class="far fa-envelope"></i>Ask</button></td></tr>
-          <tr><th scope="row">Health &amp; Human Services</th><td>Monisha Deepta</td><td>—</td><td><button type="button" class="chip dept-ask" data-dept="Health &amp; Human Services"><i class="far fa-envelope"></i>Ask</button></td></tr>
-        </tbody>
+        <!-- Edited in admin.html -> New student contacts. Filled in from Firebase. -->
+        <tbody id="deptRows"><tr><td colspan="4">Loading…</td></tr></tbody>
       </table>
     </div>
     <p class="muted" style="margin-top:18px" data-reveal>Department not listed? <button type="button" class="chip dept-ask" data-dept=""><i class="far fa-envelope"></i>Email us</button> — we'll find a Bangladeshi student or alum in your field.</p>
@@ -1853,13 +1855,13 @@ document.addEventListener('click', ev => {
 /* people in "Ask someone from your department" */
 SITE.load('contacts').then(data => {
   const list = ((data || {}).departments || []).filter(d => d && d.dept && !d.hidden), e = SITE.esc;
-  if(!list.length) return;
+  if(!list.length){ $('#deptRows').innerHTML = '<tr><td colspan="4">Names will be added soon. Until then, write to us at bsauu.uofu@gmail.com.</td></tr>'; return; }
   const person = p => {
     const li = SITE.url(p.linkedin), em = SITE.mail(p.email);
     return `<span class="who">${e(p.name)}${em ? `<a href="mailto:${e(em)}" aria-label="Email ${e(p.name)}" title="${e(em)}"><i class="fas fa-envelope"></i></a>` : ''}${li ? `<a href="${e(li)}" target="_blank" rel="noopener noreferrer" aria-label="${e(p.name)} on LinkedIn" title="LinkedIn"><i class="fab fa-linkedin-in"></i></a>` : ''}</span>`;
   };
   $('#deptRows').innerHTML = list.map(d => `<tr><th scope="row">${e(d.dept)}</th><td>${(d.people || []).filter(p => p && p.name).map(person).join('') || '—'}</td><td>${e(d.level || '—')}</td><td><button type="button" class="chip dept-ask" data-dept="${e(d.dept)}"><i class="far fa-envelope"></i>Ask</button></td></tr>`).join('');
-}).catch(() => {});
+}).catch(() => { $('#deptRows').innerHTML = '<tr><td colspan="4">This list could not be loaded. Please refresh, or write to bsauu.uofu@gmail.com.</td></tr>'; });
 $('#customMail').addEventListener('click', () => {
   const n = val('name');
   const text = `Hello BSAUU team,\n\n${n ? `My name is ${n}` + (val('dept') ? `, an incoming ${val('degree') || ''} student in ${val('dept')}` : '') + '.\n\n' : ''}[Write your question here]\n\nThank you,\n${n || ''}`;
@@ -1954,6 +1956,7 @@ const io = new IntersectionObserver((es, obs) => es.forEach(e => { if(e.isInters
 document.querySelectorAll('[data-reveal]').forEach(el => io.observe(el));
 
 const burger = $('#burger'), menu = $('#mobileMenu');
+document.addEventListener('click', e => { if(menu.classList.contains('open') && !e.composedPath().includes(menu) && !e.composedPath().includes(burger)) burger.click(); });
 burger.addEventListener('click', () => {
   const open = menu.classList.toggle('open');
   burger.setAttribute('aria-expanded', String(open));

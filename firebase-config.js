@@ -1,16 +1,14 @@
 /* ==================================================================
-   FIREBASE SETTINGS — the only file you edit to connect Firebase
+   CONNECTIONS — Firebase (login and text) and Google Drive (photos)
    ------------------------------------------------------------------
-   Firebase console -> Project settings -> General -> Your apps -> Web.
-   Copy these two values from the config it shows you.
-
-   Both are safe to publish. They only say WHICH project to use; the
-   rules in database.rules.json decide who may change anything.
-   Never put a password or a "service account" file in this repository.
-
-   While these are empty, the website shows the .json files instead.
+   All three values are safe to publish. Only people on the "admins"
+   list in Firebase can change anything.
+   Never put a password in this file.
    ================================================================== */
 window.FIREBASE_CONFIG = {
-  apiKey:      'AIzaSyAmOWYRnpN0LWiLd9LP4QHXg7QwUcJU3DY',
-  databaseURL: 'https://bsauu-website-default-rtdb.firebaseio.com'
+  apiKey:         'AIzaSyAmOWYRnpN0LWiLd9LP4QHXg7QwUcJU3DY',
+  databaseURL:    'https://bsauu-website-default-rtdb.firebaseio.com',
+  driveScriptURL: '',  // paste the web app URL here: https://script.google.com/macros/s/..../exec
+
+  alumniFormURL:  ''   // paste your Google Form link here: opens from "Are you an alum? Add your info"
 };

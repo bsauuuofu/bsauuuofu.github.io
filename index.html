@@ -5,7 +5,7 @@
 ========================================================================
   BSAUU WEBSITE — CUSTOMIZATION GUIDE  (read this first)
 ========================================================================
-  All images live in the "assets" folder next to this file.
+  "assets" holds only the logo and the cover photo.
   No build step: edit this file, save, refresh.
 
   1. FAVICON ......... <link rel="icon"> a few lines below.
@@ -13,24 +13,13 @@
                        It is the big photo at the top of the page.
   3. LOGO ............ <img> inside <nav>, search "LOGO".
   4. COLOURS ......... :root block at the top of <style>.
-  5. GALLERY ......... Use the editor: open admin.html on the live site
-                       and sign in with your admin email and password.
-                       Old way, used only if there is no gallery data:
-                       To add photos to an existing album, just drop the
-                       files into that album's folder in "assets" and keep
-                       the numbering going (7.jpg, 8.jpg ...). No code edit.
-                       To add a NEW album, add a short block to the ALBUMS
-                       list at the top of the last <script> — the full
-                       instructions are written above that list.
-  6. COMMITTEE ....... Use the editor (admin.html → Committee tab):
-                       add a new committee, edit names, roles, photos,
-                       LinkedIn and email. No photo = the person's
-                       initials are shown.
-  7. NEW STUDENT PAGE  Resources -> "New student" links to  new_students.html
-     HALL OF FAME, ALUMNI  hall_of_fame.html and alumni.html, also
-                       edited in admin.html.
-     FIREBASE ........ connection settings are in firebase-config.js.
-  8. CLOCKS .......... The Bangladesh / Salt Lake City clocks in "About us"
+  5. EVERYTHING THAT CHANGES (committee, gallery, student contacts,
+     Hall of Fame, alumni) is edited in admin.html. The text is kept in
+     Firebase and the photos in Google Drive, not in this repository.
+  6. PAGES ........... gallery.html, hall_of_fame.html, new_students.html
+                       and alumni.html.
+  7. CONNECTIONS ..... firebase-config.js.
+  8. CLOCKS .......... The Bangladesh / Salt Lake City clocks near the top
                        and the time difference update live. The small
                        Bangladesh outline in the footer is built into
                        this file — nothing to download.
@@ -137,9 +126,9 @@ button{font:inherit;cursor:pointer;background:none;border:0;color:inherit;paddin
 #brandName{font-family:var(--serif);font-weight:700;font-size:1.5rem;color:var(--green-900);letter-spacing:.04em;transition:color .3s}
 .brand-sub{font-size:10px;letter-spacing:.24em;text-transform:uppercase;color:var(--red);margin-top:5px;font-weight:600}
 
-.nav-links{display:none;align-items:center;gap:22px}
-@media (min-width:1140px){.nav-links{display:flex}}
-.navlink{position:relative;color:var(--ink);font-weight:500;font-size:15.5px;text-decoration:none;transition:color .2s}
+.nav-links{display:none;align-items:center;gap:20px}
+@media (min-width:1250px){.nav-links{display:flex}}
+.navlink{white-space:nowrap;position:relative;color:var(--ink);font-weight:500;font-size:15.5px;text-decoration:none;transition:color .2s}
 .navlink::after{content:'';position:absolute;left:0;right:0;bottom:-6px;height:2px;background:var(--red);transform:scaleX(0);transition:transform .25s}
 .navlink:hover,.navlink[data-active="true"]{color:var(--green)}
 .navlink:hover::after,.navlink[data-active="true"]::after{transform:none}
@@ -150,13 +139,17 @@ button{font:inherit;cursor:pointer;background:none;border:0;color:inherit;paddin
 #navbar:not(.solid) #brandName,#navbar:not(.solid) #burger{color:var(--paper)}
 #navbar:not(.solid) .brand-sub{color:#ffb3bd}
 #navbar:not(.solid) .navlink::after{background:var(--flag-red)}
-@media (min-width:1140px){#burger{display:none}}
+@media (min-width:1250px){#burger{display:none}}
 #mobileMenu{max-height:0;overflow:hidden;transition:max-height .35s var(--ease)}
 #mobileMenu.open{max-height:620px}
-@media (min-width:1140px){#mobileMenu{display:none}}
+@media (min-width:1250px){#mobileMenu{display:none}}
 .mm-box{margin:10px 16px 0;border-radius:16px;background:var(--paper);border:1px solid var(--line);box-shadow:var(--shadow-soft);padding:8px}
 .mm-box a{display:block;padding:11px 16px;border-radius:10px;font-weight:500;text-decoration:none}
 .mm-box a:hover{background:var(--paper-2)}
+/* the ☰ menu: a small panel on the right, over the page */
+#mobileMenu{position:absolute;top:100%;right:16px;width:250px;max-width:calc(100vw - 32px);max-height:none;overflow:visible;visibility:hidden;opacity:0;transform:translateY(-8px);transition:opacity .2s,transform .2s,visibility .2s}
+#mobileMenu.open{visibility:visible;opacity:1;transform:none;max-height:none}
+#mobileMenu .mm-box{margin:8px 0 0;max-height:calc(100vh - 100px);overflow:auto}
 
 /* ==================================================================
    3. BUTTONS
@@ -294,85 +287,10 @@ button{font:inherit;cursor:pointer;background:none;border:0;color:inherit;paddin
 .note.dashed p{margin:0}
 
 /* ==================================================================
-   8. GALLERY — the main feature: big photos, one event per slide
-   ================================================================== */
-#gallery .gal-head{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:8px 24px}
-.slider{position:relative;margin-top:26px}
-.sl-viewport{overflow:hidden;touch-action:pan-y;padding:10px 0 60px;margin-bottom:-30px}
-.slides{display:flex;column-gap:24px;transition:transform .7s var(--ease)}
-/* the current event sits in the middle; the previous and next show as faded shadows */
-.slide{flex:0 0 min(1180px,76vw);opacity:.28;transform:scale(.92);filter:saturate(.4);transition:opacity .6s,transform .7s var(--ease),filter .6s;cursor:pointer}
-.slide.on{opacity:1;transform:none;filter:none;cursor:auto}
-.slide:not(.on) .stack-card{box-shadow:none}
-.stack-card{position:relative;width:100%;border-radius:24px;overflow:hidden;background:var(--card);border:1px solid var(--line);box-shadow:0 30px 60px -36px rgba(2,28,20,.55)}
-.sc-grid{display:grid}
-@media (min-width:900px){.sc-grid{grid-template-columns:minmax(0,1fr) 360px}}
-.stack-media{position:relative;overflow:hidden;height:clamp(300px,56vh,520px);cursor:zoom-in;background:var(--green-900)}
-@media (min-width:900px){.stack-media{height:clamp(480px,76vh,820px)}}
-.stack-media img{width:100%;height:100%;object-fit:cover;transition:transform .8s var(--ease)}
-.slide.on .stack-media:hover img{transform:scale(1.03)}
-.stack-media .shade{position:absolute;inset:0;background:linear-gradient(to top,rgba(2,28,20,.45),transparent 40%)}
-.sc-season{position:absolute;top:18px;left:18px;padding:6px 14px;border-radius:999px;font-size:12px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;background:var(--red);color:#fff;z-index:2}
-.sc-expand{position:absolute;bottom:18px;right:18px;width:46px;height:46px;border-radius:50%;display:grid;place-items:center;color:#fff;background:rgba(2,28,20,.55);border:1px solid rgba(255,255,255,.35);z-index:2}
-.sc-body{padding:24px;display:flex;flex-direction:column;justify-content:center}
-@media (min-width:900px){.sc-body{padding:34px 30px}}
-.sc-no{font-family:var(--serif);font-style:italic;color:var(--red);font-size:1.15rem;margin-bottom:4px}
-.sc-body h3{font-size:clamp(1.7rem,2.6vw,2.4rem);color:var(--green-900);margin-bottom:10px}
-.sc-body p{color:var(--muted);font-size:15.5px;margin-bottom:18px}
-.sc-thumbs{display:none;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:22px}
-@media (min-width:640px){.sc-thumbs{display:grid}}
-.sc-thumbs:empty{display:none}
-.album-thumb{aspect-ratio:1;border-radius:10px;overflow:hidden;box-shadow:0 0 0 1px var(--line);transition:box-shadow .2s}
-.album-thumb img{width:100%;height:100%;object-fit:cover}
-.album-thumb:hover{box-shadow:0 0 0 2px var(--red)}
-.sc-body .btn{align-self:flex-start}
-
-/* bottom bar: arrows, progress line, 01 / 04 */
-.sl-bar{display:flex;align-items:center;gap:16px;margin-top:8px}
-.sl-arrow{flex:none;width:50px;height:50px;border-radius:50%;display:grid;place-items:center;font-size:16px;background:var(--card);color:var(--green);box-shadow:0 0 0 1.5px var(--green);transition:background .2s,color .2s}
-.sl-arrow:hover{background:var(--red);color:#fff;box-shadow:0 0 0 1.5px var(--red)}
-.sl-progress{flex:1;height:2px;background:var(--line);border-radius:2px;overflow:hidden}
-.sl-progress span{display:block;height:100%;width:0;background:var(--red);transition:width .5s var(--ease)}
-.sl-count{font-family:var(--serif);font-size:1.3rem;color:var(--green-900);font-variant-numeric:tabular-nums;min-width:72px;text-align:center}
-.sl-count b{color:var(--red);font-weight:700}
-.gal-foot{text-align:center;color:var(--muted);font-size:15px;margin-top:18px}
-@media (max-width:640px){.slide{flex-basis:84vw}.slides{column-gap:12px}}
-
-/* ==================================================================
-   9. LIGHTBOX
-   ================================================================== */
-#lightbox{position:fixed;inset:0;z-index:100;display:none;flex-direction:column;background:rgba(4,22,16,.97);opacity:0;pointer-events:none;transition:opacity .3s}
-#lightbox.show{display:flex}
-#lightbox.open{opacity:1;pointer-events:auto}
-#lightbox > *{position:relative}
-.lb-top{display:flex;align-items:flex-start;justify-content:space-between;gap:16px;padding:18px 22px}
-#lbTitle{color:var(--paper);font-size:clamp(1.5rem,3vw,2.1rem)}
-#lbCount{color:rgba(255,253,248,.55);font-size:14px;margin-top:4px;letter-spacing:.1em}
-#lbCaption{color:rgba(255,253,248,.85);font-family:var(--serif);font-style:italic;font-size:1.15rem;margin-top:4px;max-width:70ch}
-#lbCaption:empty{display:none}
-.lb-btn{flex:none;width:48px;height:48px;border-radius:50%;background:rgba(255,253,248,.1);color:var(--paper);display:grid;place-items:center;transition:background .2s}
-.lb-btn:hover{background:var(--red);color:#fff}
-.lb-stage{flex:1;position:relative;display:flex;align-items:center;justify-content:center;padding:0 12px;min-height:0}
-@media (min-width:640px){.lb-stage{padding:0 80px}}
-.lb-nav{position:absolute;z-index:3}
-.lb-nav.prev{left:8px}.lb-nav.next{right:8px}
-@media (min-width:640px){.lb-nav.prev{left:20px}.lb-nav.next{right:20px}}
-#lightbox .frame{position:relative;width:100%;height:100%;max-width:1400px;display:flex;align-items:center;justify-content:center}
-#lbImg{max-width:100%;max-height:100%;object-fit:contain;border-radius:10px;transition:opacity .25s}
-#lbImg.dim{opacity:0}
-#lbLoader{position:absolute;inset:0;display:none;align-items:center;justify-content:center;color:var(--paper);font-size:2.2rem}
-#lbLoader.on{display:flex}
-.lb-strip{padding:12px 18px 18px;border-top:1px solid rgba(255,253,248,.1)}
-#lbThumbs{display:flex;align-items:center;gap:10px;overflow-x:auto;padding-bottom:4px;justify-content:flex-start}
-@media (min-width:640px){#lbThumbs{justify-content:center}}
-.lb-thumb{flex:none;width:70px;height:70px;border-radius:10px;overflow:hidden;border:2px solid transparent;opacity:.45;transition:opacity .2s,border-color .2s}
-.lb-thumb img{width:100%;height:100%;object-fit:cover}
-.lb-thumb[data-on="true"]{border-color:var(--flag-red);opacity:1}
-body.locked{overflow:hidden}
-
-/* ==================================================================
    10. RESOURCES — compact link tiles
    ================================================================== */
+.on-row{display:flex;flex-wrap:wrap;align-items:center;gap:6px 28px;margin-bottom:.9rem}
+.on-row .title{margin-bottom:0}
 .sec-head-row{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:4px 24px;margin-bottom:20px}
 .res-grid{display:grid;gap:12px;grid-template-columns:repeat(auto-fill,minmax(230px,1fr))}
 .res-card{display:flex;gap:12px;align-items:center;text-decoration:none;border-radius:14px;background:var(--card);padding:14px 16px;border:1px solid var(--line);transition:border-color .2s,background .2s}
@@ -504,46 +422,34 @@ footer li a:hover{color:#ff8a98}
      ================================================================ -->
 <nav id="navbar">
   <div class="wrap nav-row">
-
     <a href="#home" class="brand">
-      <!-- LOGO -->
       <span class="brand-mark"><img src="assets/logo.png" alt="" width="30" height="30"></span>
-      <span class="brand-text">
-        <span id="brandName">BSAUU</span>
-        <span class="brand-sub">University of Utah</span>
-      </span>
+      <span class="brand-text"><span id="brandName">BSAUU</span><span class="brand-sub">University of Utah</span></span>
     </a>
-
     <div class="nav-links">
-      <a href="#about" class="navlink" data-nav="about">About us</a>
+      <a href="#home" class="navlink" data-nav="home">Home</a>
       <a href="#events" class="navlink" data-nav="events">Calendar</a>
-      <a href="#gallery" class="navlink" data-nav="gallery">Gallery</a>
-      <a href="#resources" class="navlink" data-nav="resources">Resources</a>
-      <!-- NEW STUDENT -> new_students.html -->
-      <a href="new_students.html" class="navlink">New student</a>
       <a href="#committee" class="navlink" data-nav="committee">Committee</a>
+      <a href="#resources" class="navlink" data-nav="resources">Resources</a>
+      <a href="gallery.html" class="navlink">Gallery</a>
       <a href="hall_of_fame.html" class="navlink">Hall of Fame</a>
-      <a href="alumni.html" class="navlink">Alumni</a>
+      <a href="new_students.html" class="navlink">New students</a>
+      <a href="alumni.html" class="navlink">Alumni network</a>
       <a href="#join" class="btn btn-red btn-sm">Join us</a>
     </div>
-
     <button id="burger" aria-label="Open menu" aria-expanded="false"><i class="fas fa-bars"></i></button>
   </div>
-
-  <!-- mobile menu -->
-  <div id="mobileMenu">
-    <div class="mm-box">
-      <a href="#about" class="mlink">About us</a>
+  <div id="mobileMenu"><div class="mm-box">
+      <a href="#home" class="mlink">Home</a>
       <a href="#events" class="mlink">Calendar</a>
-      <a href="#gallery" class="mlink">Gallery</a>
-      <a href="#resources" class="mlink">Resources</a>
-      <a href="new_students.html">New student</a>
       <a href="#committee" class="mlink">Committee</a>
-      <a href="hall_of_fame.html">Hall of Fame</a>
-      <a href="alumni.html">Alumni</a>
+      <a href="#resources" class="mlink">Resources</a>
+      <a href="gallery.html" class="mlink">Gallery</a>
+      <a href="hall_of_fame.html" class="mlink">Hall of Fame</a>
+      <a href="new_students.html" class="mlink">New students</a>
+      <a href="alumni.html" class="mlink">Alumni network</a>
       <a href="#join" class="mlink btn btn-red" style="margin-top:8px;color:#fff;text-align:center">Join us</a>
-    </div>
-  </div>
+  </div></div>
 </nav>
 
 <!-- ================================================================
@@ -572,7 +478,7 @@ footer li a:hover{color:#ff8a98}
     </p>
 
     <div class="hero-ctas">
-      <a href="#gallery" class="btn btn-red"><i class="far fa-images"></i> Walk through the gallery</a>
+      <a href="gallery.html" class="btn btn-red"><i class="far fa-images"></i> Walk through the gallery</a>
       <a href="#events" class="btn btn-light"><i class="far fa-calendar-alt"></i> See what's coming up</a>
     </div>
   </div>
@@ -692,7 +598,12 @@ footer li a:hover{color:#ff8a98}
   <div class="wrap">
     <div class="measure">
       <span class="eyebrow"><svg aria-hidden="true"><use href="#o-shapla"/></svg>What's on</span>
+    </div>
+    <div class="on-row">
       <h2 class="title">What's on <em>this year</em></h2>
+      <a href="gallery.html" class="btn btn-red btn-sm"><i class="far fa-images"></i> See previous events</a>
+    </div>
+    <div class="measure">
       <p class="lede">
         Our live calendar — cultural celebrations, socials and workshops. Subscribe in Google Calendar to get every update automatically.
       </p>
@@ -727,64 +638,21 @@ footer li a:hover{color:#ff8a98}
   </div>
 </section>
 
-<!-- ================================================================
-     GALLERY — the main feature. Slideshow with arrows (albums come from
-     gallery.json, or the ALBUMS array at the bottom of this file)
-     ================================================================ -->
-<section id="gallery" class="section">
-  <div class="wrap wide">
-    <div class="gal-head">
-      <div>
-        <span class="eyebrow"><svg aria-hidden="true"><use href="#o-shapla"/></svg>Looking back</span>
-        <h2 class="title">The <em>gallery</em></h2>
-      </div>
-      <p class="lede">Use the arrows to move between events. Tap any photo to open the full set.</p>
-    </div>
-  </div>
+<section id="committee" class="section">
 
-  <!-- slides are built by JS (from gallery.json, or the ALBUMS array) -->
-  <div class="slider" id="slider" aria-roledescription="carousel" aria-label="Event albums">
-    <div class="sl-viewport"><div class="slides" id="stack"></div></div>
-  </div>
-
-  <div class="wrap wide">
-    <div class="sl-bar">
-      <button class="sl-arrow prev" id="slPrev" aria-label="Previous event"><i class="fas fa-arrow-left"></i></button>
-      <div class="sl-progress"><span id="slProg"></span></div>
-      <span class="sl-count" id="slCount"></span>
-      <button class="sl-arrow next" id="slNext" aria-label="Next event"><i class="fas fa-arrow-right"></i></button>
+  <div class="wrap">
+    <div class="center measure" style="margin:0 auto">
+      <span class="eyebrow"><svg aria-hidden="true"><use href="#o-shapla"/></svg>Leadership</span>
+      <h2 class="title">The people <em>running it</em></h2>
+      <p class="lede">Students, like you, volunteering their evenings. Say hello at any event.</p>
     </div>
-    <div id="rail" hidden></div>
-    <p class="gal-foot">More albums after every event. Send us your photos and we'll add them.</p>
+
+    
+    <div class="tabs" id="comTabs"></div>
+    <!-- filled in from Firebase; edited in admin.html -->
+    <div id="comPanels"><p class="com-intro" style="text-align:center">Loading the committee…</p></div>
   </div>
 </section>
-
-<!-- ================================================================
-     LIGHTBOX
-     ================================================================ -->
-<div id="lightbox" role="dialog" aria-modal="true" aria-label="Photo album">
-  <div class="lb-top">
-    <div>
-      <h3 id="lbTitle" class="display"></h3>
-      <p id="lbCount"></p>
-      <p id="lbCaption"></p>
-    </div>
-    <button onclick="closeLightbox()" class="lb-btn" aria-label="Close album"><i class="fas fa-times"></i></button>
-  </div>
-
-  <div class="lb-stage">
-    <button onclick="prevImage(event)" class="lb-btn lb-nav prev" aria-label="Previous photo"><i class="fas fa-chevron-left"></i></button>
-    <div class="frame">
-      <img id="lbImg" src="" alt="">
-      <div id="lbLoader"><i class="fas fa-circle-notch fa-spin"></i></div>
-    </div>
-    <button onclick="nextImage(event)" class="lb-btn lb-nav next" aria-label="Next photo"><i class="fas fa-chevron-right"></i></button>
-  </div>
-
-  <div class="lb-strip">
-    <div id="lbThumbs"></div>
-  </div>
-</div>
 
 <!-- ================================================================
      RESOURCES — compact link tiles
@@ -833,165 +701,6 @@ footer li a:hover{color:#ff8a98}
   </div>
 </section>
 
-<section id="committee" class="section">
-
-  <div class="wrap">
-    <div class="center measure" style="margin:0 auto">
-      <span class="eyebrow"><svg aria-hidden="true"><use href="#o-shapla"/></svg>Leadership</span>
-      <h2 class="title">The people <em>running it</em></h2>
-      <p class="lede">Students, like you, volunteering their evenings. Say hello at any event.</p>
-    </div>
-
-    <!-- The committee below is a fallback. Once the editor (admin.html)
-         has published committee.json, the site builds this part from that file. -->
-    <div class="tabs" id="comTabs">
-      <button class="tab" data-on="true" data-tab="26-27">2026 – 2027</button>
-      <button class="tab" data-on="false" data-tab="25-26">2025 – 2026</button>
-    </div>
-
-    <div id="comPanels">
-    <!-- ---------- 2026-2027 ---------- -->
-    <div class="com-panel" data-panel="26-27">
-      <div class="members">
-
-        <article class="member" data-reveal="rise">
-          <div class="member-photo">
-            <img src="assets/2026_committee/p.jpg" alt="Abdullah Arafat" loading="lazy">
-            <div class="links"><a href="#" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a><a href="mailto:bsauu.uofu@gmail.com" aria-label="Email"><i class="fas fa-envelope"></i></a></div>
-          </div>
-          <h4>Abdullah Arafat</h4>
-          <p class="role">President</p>
-          <p class="dept">PhD, Chemistry</p>
-        </article>
-
-        <article class="member" data-reveal="rise" style="--d:80ms">
-          <div class="member-photo">
-            <img src="assets/2026_committee/vp.jpeg" alt="Md Alamgir Kabir" loading="lazy">
-            <div class="links"><a href="#" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a><a href="mailto:bsauu.uofu@gmail.com" aria-label="Email"><i class="fas fa-envelope"></i></a></div>
-          </div>
-          <h4>Md Alamgir Kabir</h4>
-          <p class="role">Vice President</p>
-          <p class="dept">PhD, Chemistry</p>
-        </article>
-
-        <article class="member" data-reveal="rise" style="--d:160ms">
-          <div class="member-photo">
-            <img src="assets/2026_committee/gs.jpeg" alt="Shad Iqbal Pathan" loading="lazy">
-            <div class="links"><a href="#" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a><a href="mailto:bsauu.uofu@gmail.com" aria-label="Email"><i class="fas fa-envelope"></i></a></div>
-          </div>
-          <h4>Shad Iqbal Pathan</h4>
-          <p class="role">General Secretary</p>
-          <p class="dept">Undergraduate, Electrical &amp; Computer Engineering</p>
-        </article>
-
-        <article class="member" data-reveal="rise" style="--d:240ms">
-          <div class="member-photo">
-            <img src="assets/2026_committee/cs.jpeg" alt="Faiyad H Rishal" loading="lazy">
-            <div class="links"><a href="#" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a><a href="mailto:bsauu.uofu@gmail.com" aria-label="Email"><i class="fas fa-envelope"></i></a></div>
-          </div>
-          <h4>Faiyad H Rishal</h4>
-          <p class="role">Cultural Secretary</p>
-          <p class="dept">PhD, Geology</p>
-        </article>
-
-        <article class="member" data-reveal="rise">
-          <div class="member-photo">
-            <img src="assets/2026_committee/os.jpeg" alt="Mumtaz Shirin" loading="lazy">
-            <div class="links"><a href="#" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a><a href="mailto:bsauu.uofu@gmail.com" aria-label="Email"><i class="fas fa-envelope"></i></a></div>
-          </div>
-          <h4>Mumtaz Shirin</h4>
-          <p class="role">Outreach Secretary</p>
-          <p class="dept">PhD, Oncological Sciences</p>
-        </article>
-
-        <article class="member" data-reveal="rise" style="--d:80ms">
-          <div class="member-photo">
-            <img src="assets/2026_committee/t2.jpeg" alt="Md Shariful Islam" loading="lazy">
-            <div class="links"><a href="#" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a><a href="mailto:bsauu.uofu@gmail.com" aria-label="Email"><i class="fas fa-envelope"></i></a></div>
-          </div>
-          <h4>Md Shariful Islam</h4>
-          <p class="role">Treasurer</p>
-          <p class="dept">PhD, Nutrition &amp; Integrative Physiology</p>
-        </article>
-
-        <article class="member" data-reveal="rise" style="--d:160ms">
-          <div class="member-photo">
-            <img src="assets/2026_committee/t1.jpeg" alt="Monisha Deepta" loading="lazy">
-            <div class="links"><a href="#" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a><a href="mailto:bsauu.uofu@gmail.com" aria-label="Email"><i class="fas fa-envelope"></i></a></div>
-          </div>
-          <h4>Monisha Deepta</h4>
-          <p class="role">Treasurer</p>
-          <p class="dept">Health &amp; Human Services</p>
-        </article>
-
-        <article class="member" data-reveal="rise" style="--d:240ms">
-          <div class="member-photo">
-            <img src="assets/2026_committee/ss.jpeg" alt="Wahidur Rahman" loading="lazy">
-            <div class="links"><a href="#" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a><a href="mailto:bsauu.uofu@gmail.com" aria-label="Email"><i class="fas fa-envelope"></i></a></div>
-          </div>
-          <h4>Wahidur Rahman</h4>
-          <p class="role">Sports Secretary</p>
-          <p class="dept">PhD, Chemical Engineering</p>
-        </article>
-
-        <article class="member" data-reveal="rise">
-          <div class="member-photo">
-            <img src="assets/2026_committee/org.jpeg" alt="Toushiqul Islam (Sizan)" loading="lazy">
-            <div class="links"><a href="#" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a><a href="mailto:bsauu.uofu@gmail.com" aria-label="Email"><i class="fas fa-envelope"></i></a></div>
-          </div>
-          <h4>Toushiqul Islam (Sizan)</h4>
-          <p class="role">Organizing Secretary</p>
-          <p class="dept">PhD, Mechanical Engineering</p>
-        </article>
-
-        <article class="member" data-reveal="rise" style="--d:80ms">
-          <div class="member-photo">
-            <img src="assets/2026_committee/ec2.jpg" alt="Arshe Alavee Aziz" loading="lazy">
-            <div class="links"><a href="#" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a><a href="mailto:bsauu.uofu@gmail.com" aria-label="Email"><i class="fas fa-envelope"></i></a></div>
-          </div>
-          <h4>Arshe Alavee Aziz</h4>
-          <p class="role">Executive Committee</p>
-          <p class="dept">PhD, Physics</p>
-        </article>
-
-        <article class="member" data-reveal="rise" style="--d:160ms">
-          <div class="member-photo">
-            <img src="assets/2026_committee/ec1.jpg" alt="Shamit Fatin" loading="lazy">
-            <div class="links"><a href="#" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a><a href="mailto:bsauu.uofu@gmail.com" aria-label="Email"><i class="fas fa-envelope"></i></a></div>
-          </div>
-          <h4>Shamit Fatin</h4>
-          <p class="role">Executive Committee</p>
-          <p class="dept">PhD, Computer Science</p>
-        </article>
-
-      </div>
-    </div>
-
-    <!-- ---------- 2025-2026 ---------- -->
-    <div class="com-panel hidden" data-panel="25-26">
-      <div class="roster-wrap">
-        <p>Thank you to the outgoing committee, who built most of what this association runs on today.</p>
-
-        <div class="roster">
-          <table>
-            <caption class="sr-only">Executive committee, 2025 to 2026</caption>
-            <tbody>
-              <tr><th scope="row">President</th><td>Maksudur Rahman Shihab</td></tr>
-              <tr><th scope="row">Vice President</th><td>Mohi Uddin</td></tr>
-              <tr><th scope="row">General Secretary</th><td>Khalid Adnan</td></tr>
-              <!-- Add a row per member:
-              <tr><th scope="row">Treasurer</th><td>Name here</td></tr>
-              -->
-            </tbody>
-          </table>
-        </div>
-      </div>
-    </div>
-    </div>
-
-  </div>
-</section>
-
 </main>
 
 <!-- ================================================================
@@ -1031,14 +740,13 @@ footer li a:hover{color:#ff8a98}
         <h4>Explore</h4>
         <ul>
           <li><a href="#home">Home</a></li>
-          <li><a href="#about">About us</a></li>
           <li><a href="#events">Calendar</a></li>
-          <li><a href="#gallery">Gallery</a></li>
-          <li><a href="#resources">Resources</a></li>
-          <li><a href="new_students.html">New student</a></li>
           <li><a href="#committee">Committee</a></li>
+          <li><a href="#resources">Resources</a></li>
+          <li><a href="gallery.html">Gallery</a></li>
           <li><a href="hall_of_fame.html">Hall of Fame</a></li>
-          <li><a href="alumni.html">Alumni</a></li>
+          <li><a href="new_students.html">New students</a></li>
+          <li><a href="alumni.html">Alumni network</a></li>
         </ul>
       </div>
 
@@ -1064,70 +772,6 @@ footer li a:hover{color:#ff8a98}
 <button id="toTop" aria-label="Back to top"><i class="fas fa-arrow-up"></i></button>
 
 <script>
-/* ==================================================================
-   THE GALLERY  —  HOW TO ADD PHOTOS
-   ------------------------------------------------------------------
-   EASIEST WAY: open  admin.html  on the live site, sign in
-   with your admin email, and add albums, photos and text there.
-
-   Everything below is the OLD way. It is only used if neither
-   Firebase nor gallery.json can be read.
-   ------------------------------------------------------------------
-   Photos live in numbered files inside a folder per album:
-
-       assets/2026_watch_party/1.jpg
-       assets/2026_watch_party/2.jpg
-       assets/2026_watch_party/3.jpg   ...and so on
-
-   1) TO ADD PHOTOS TO AN ALBUM THAT ALREADY EXISTS
-      Drop the files into that album's folder and carry on the
-      numbering (7.jpg, 8.jpg, ...). Nothing to edit in this file —
-      the page counts the photos itself every time it loads.
-      Numbering must start at 1 with no gaps; a missing number is
-      where the page stops counting.
-
-   2) TO ADD A WHOLE NEW ALBUM
-      a. Make a folder in "assets", e.g.  assets/2027_eid/
-      b. Put the photos in it, named 1.jpg, 2.jpg, 3.jpg ...
-      c. Copy one { ... } block below, paste it into the list, and
-         change folder, title, season and blurb.
-      The list order below is the order albums appear on the page.
-
-   3) TO REMOVE AN ALBUM
-      Delete its { ... } block.
-
-   File types accepted: .jpg  .jpeg  .png  .webp (mixed is fine)
-   Photo 1 is the album cover. To use a different one, add  cover: 3
-   Optional: add  count: 12  to skip the counting and go straight to
-   12 photos — slightly faster on albums with a lot of pictures.
-   ================================================================== */
-const ALBUMS = [
-  {
-    folder: '2026_pohela_boishak',
-    title : 'Pohela Boishakh 1433',
-    season: 'Spring 2026',
-    blurb : 'The Bengali new year, welcomed the way it should be — panta bhat, red and white, and far too much singing.'
-  },
-  {
-    folder: '2026_committee_handover',
-    title : 'Committee handover ceremony',
-    season: 'Summer 2026',
-    blurb : 'The outgoing committee passed the association on to the 2026–2027 team.'
-  },
-  {
-    folder: '2026_watch_party',
-    title : 'World Cup final watch party',
-    season: 'Summer 2026',
-    blurb : 'One screen, one room, and everyone shouting at it together.'
-  },
-  {
-    folder: 'get_involved_fair_2026',
-    title : 'Get Involved Fair 2026',
-    season: 'Fall 2026',
-    blurb : 'Our table on campus, meeting the students who joined us this year.'
-  }
-];
-
 /* ==================================================================
    UPCOMING EVENTS — pulled live from the Google Calendar
    ------------------------------------------------------------------
@@ -1331,207 +975,7 @@ const UPCOMING = [
   setInterval(tick, 15000);
 })();
 
-/* ==================================================================
-   1. BUILD THE GALLERY SLIDESHOW
-   ------------------------------------------------------------------
-   The albums come from Firebase (edited in admin.html), or from
-   gallery.json if Firebase is not set up. If both are missing, the
-   ALBUMS list above is used instead and each folder's photos are
-   counted by asking the browser for 1, 2, 3 ... until one is missing.
-   ================================================================== */
-const PHOTO_FOLDER = 'assets';                      // where album folders live (fallback mode)
-const PHOTO_TYPES  = ['jpg','jpeg','png','webp'];   // tried in this order
-const PHOTO_LIMIT  = 60;                            // stop counting after this many
-
-const stack = document.getElementById('stack');
-const rail  = document.getElementById('rail');
-let GALLERY  = [];          // the albums on show
-let panels   = [];
-let railDots = [];
-let slideNow = 0;
-
-const escHTML = t => String(t == null ? '' : t).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-
-/* true if that file is really there */
-function fileExists(src){
-  return new Promise(resolve => {
-    const img = new Image();
-    img.onload  = () => resolve(true);
-    img.onerror = () => resolve(false);
-    img.src = src;
-  });
-}
-
-/* fallback mode: walks 1, 2, 3 ... through an album folder and returns the paths found */
-async function findPhotos(album){
-  const base  = `${PHOTO_FOLDER}/${album.folder}/`;
-  const limit = album.count || PHOTO_LIMIT;
-  const found = [];
-  for(let n = 1; n <= limit; n++){
-    let hit = null;
-    for(const type of PHOTO_TYPES){
-      const src = `${base}${n}.${type}`;
-      if(await fileExists(src)){ hit = src; break; }
-    }
-    if(!hit) break;              // gap in the numbering = end of the album
-    found.push(hit);
-  }
-  return found;
-}
-
-/* --- slideshow: arrows, dots, swipe and the keyboard change slides; scrolling never does --- */
-function goTo(n){
-  if(!panels.length) return;
-  slideNow = (n + panels.length) % panels.length;               // wraps round at either end
-  const vpW = viewport.clientWidth, w = panels[0].offsetWidth;
-  const gap = parseFloat(getComputedStyle(stack).columnGap) || 0;
-  stack.style.transform = `translateX(${(vpW - w) / 2 - slideNow * (w + gap)}px)`;
-  const prog = document.getElementById('slProg');
-  if(prog) prog.style.width = ((slideNow + 1) / panels.length * 100) + '%';
-  panels.forEach((p, k) => {
-    p.classList.toggle('on', k === slideNow);
-    p.setAttribute('aria-hidden', String(k !== slideNow));
-    p.querySelectorAll('button').forEach(b => b.tabIndex = k === slideNow ? 0 : -1);
-  });
-  railDots.forEach((d, k) => d.dataset.on = (k === slideNow) ? 'true' : 'false');
-  document.getElementById('slCount').innerHTML = `<b>${String(slideNow + 1).padStart(2,'0')}</b> / ${String(panels.length).padStart(2,'0')}`;
-}
-document.getElementById('slPrev').addEventListener('click', () => goTo(slideNow - 1));
-document.getElementById('slNext').addEventListener('click', () => goTo(slideNow + 1));
-
-window.addEventListener('resize', () => goTo(slideNow), { passive:true });
-
-/* tapping the faded event on either side brings it to the middle */
-stack.addEventListener('click', e => {
-  const panel = e.target.closest('.slide');
-  if(panel && !panel.classList.contains('on')){ e.preventDefault(); e.stopPropagation(); goTo(panels.indexOf(panel)); }
-}, true);
-
-/* swipe on phones */
-let slideX = null;
-const viewport = document.querySelector('.sl-viewport');
-viewport.addEventListener('touchstart', e => slideX = e.changedTouches[0].clientX, { passive:true });
-viewport.addEventListener('touchend', e => {
-  if(slideX === null) return;
-  const dx = e.changedTouches[0].clientX - slideX;
-  if(Math.abs(dx) > 50) goTo(slideNow + (dx < 0 ? 1 : -1));
-  slideX = null;
-}, { passive:true });
-
-/* left / right arrow keys while the slideshow is on screen */
-let sliderInView = false;
-new IntersectionObserver(es => es.forEach(e => sliderInView = e.intersectionRatio > 0.5), { threshold:[0, .5, 1] })
-  .observe(document.getElementById('slider'));
-document.addEventListener('keydown', e => {
-  if(!sliderInView || document.getElementById('lightbox').classList.contains('open')) return;
-  if(/INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName)) return;
-  if(e.key === 'ArrowRight') goTo(slideNow + 1);
-  if(e.key === 'ArrowLeft')  goTo(slideNow - 1);
-});
-
-/* --- draw one slide per album --- */
-function buildGallery(list){
-  GALLERY = list;
-  stack.innerHTML = '';
-  rail.innerHTML  = '';
-  const showArrows = list.length > 1;
-  document.getElementById('slPrev').style.display = showArrows ? '' : 'none';
-  document.getElementById('slNext').style.display = showArrows ? '' : 'none';
-
-  if(!list.length){
-    stack.innerHTML = `<div class="slide on"><article class="stack-card" style="padding:70px 30px;text-align:center">
-        <p class="sc-no">Coming soon</p><h3 class="display" style="font-size:2.2rem;color:var(--green-900)">The first albums are on their way</h3></article></div>`;
-    panels = []; railDots = [];
-    document.getElementById('slCount').textContent = '';
-    return;
-  }
-
-  list.forEach((album, i) => {
-    const panel = document.createElement('div');
-    panel.className = 'slide' + (i === 0 ? ' on' : '');
-    panel.setAttribute('aria-roledescription', 'slide');
-    panel.setAttribute('aria-label', `${i + 1} of ${list.length}: ${album.title}`);
-    panel.innerHTML = `
-      <article class="stack-card">
-        <div class="sc-grid">
-          <div class="stack-media" onclick="openLightbox(${i},${album.coverIndex || 0})">
-            <img class="js-cover" ${SITE.srcAttr(album.coverGuess || '')} alt="${escHTML(album.title)}" loading="${i < 2 ? 'eager' : 'lazy'}" decoding="async">
-            <span class="shade"></span>
-            ${album.season ? `<span class="sc-season">${escHTML(album.season)}</span>` : ''}
-            <span class="sc-expand"><i class="fas fa-expand"></i></span>
-          </div>
-          <div class="sc-body">
-            <p class="sc-no">Album ${String(i + 1).padStart(2, '0')}</p>
-            <h3 class="display">${escHTML(album.title)}</h3>
-            <p>${escHTML(album.blurb)}</p>
-            <div class="js-thumbs sc-thumbs"></div>
-            <button onclick="openLightbox(${i},0)" class="btn btn-red btn-sm">
-              <i class="far fa-images"></i> <span class="js-count">View photos</span>
-            </button>
-          </div>
-        </div>
-      </article>`;
-    stack.appendChild(panel);
-
-    const dot = document.createElement('button');
-    dot.className = 'rail-dot';
-    dot.setAttribute('aria-label', album.title);
-    dot.addEventListener('click', () => goTo(i));
-    rail.appendChild(dot);
-  });
-
-  panels   = Array.from(stack.children);
-  railDots = Array.from(rail.children);
-  goTo(0);
-
-  /* once each album's photo list is known, fill in the count, cover and thumbnails */
-  list.forEach((album, i) => album.ready.then(() => {
-    const panel = panels[i];
-    const imgs  = album.images || [];
-    if(!imgs.length){
-      panel.querySelector('.js-count').textContent = 'Photos coming soon';
-      return;
-    }
-    panel.querySelector('.js-count').textContent = imgs.length === 1 ? 'View the photo' : `View all ${imgs.length} photos`;
-    const ci = Math.min(album.coverIndex || 0, imgs.length - 1);
-    const cover = panel.querySelector('.js-cover');
-    if(!SITE.isDb(imgs[ci]) && cover.getAttribute('src') !== imgs[ci]) cover.src = imgs[ci];
-    /* preview grid: the next six photos after the cover */
-    const others = imgs.map((src, k) => [src, k]).filter(([, k]) => k !== ci).slice(0, 6);
-    panel.querySelector('.js-thumbs').innerHTML = others.map(([src, k]) => `
-      <button class="album-thumb" onclick="openLightbox(${i}, ${k})" aria-label="Open photo ${k + 1}">
-        <img ${SITE.srcAttr(src, true)} alt="" loading="lazy" decoding="async">
-      </button>`).join('');
-  }));
-}
-
-/* --- load the albums, or fall back to the ALBUMS folders --- */
-(async function loadGallery(){
-  try{
-    const data = await SITE.load('gallery');            // Firebase, or gallery.json
-    if(!data) throw new Error('no gallery data');
-    const list = (data.albums || []).filter(a => !a.hidden).map(a => {
-      const photos = (a.photos || []).filter(p => p && p.src);
-      const ci = Math.max(0, Math.min(a.cover || 0, photos.length - 1));
-      return {
-        title: a.title || '', season: a.season || '', blurb: a.blurb || '',
-        images: photos.map(p => p.src),
-        captions: photos.map(p => p.caption || ''),
-        coverIndex: ci, coverGuess: photos[ci] ? photos[ci].src : '',
-        ready: Promise.resolve()
-      };
-    });
-    buildGallery(list);
-  }catch(err){
-    buildGallery(ALBUMS.map(a => {
-      const al = Object.assign({}, a);
-      al.coverIndex = a.cover ? a.cover - 1 : 0;
-      al.coverGuess = `${PHOTO_FOLDER}/${a.folder}/${a.cover || 1}.${PHOTO_TYPES[0]}`;
-      al.ready = findPhotos(a).then(l => { al.images = l; al.captions = []; });
-      return al;
-    }));
-  }
-})();
+const escHTML = SITE.esc;
 
 /* ==================================================================
    2. MAP — the plane flies Bangladesh -> Salt Lake City once
@@ -1591,6 +1035,7 @@ function onScroll(){
 
   let current = 'home';
   sections.forEach(sec => { if(sec.getBoundingClientRect().top <= vh * 0.35) current = sec.id; });
+  if(current === 'about') current = 'home';
   navLinks.forEach(l => l.dataset.active = (l.dataset.nav === current) ? 'true' : 'false');
   ticking = false;
 }
@@ -1610,92 +1055,7 @@ const revealObserver = new IntersectionObserver((entries, obs) => {
 document.querySelectorAll('[data-reveal]').forEach(el => revealObserver.observe(el));
 
 /* ==================================================================
-   4. LIGHTBOX
-   ================================================================== */
-const lb        = document.getElementById('lightbox');
-const lbImg     = document.getElementById('lbImg');
-const lbLoader  = document.getElementById('lbLoader');
-const lbThumbs  = document.getElementById('lbThumbs');
-let album = null, idx = 0;
-
-async function openLightbox(index, start){
-  album = GALLERY[index];
-  if(!album) return;
-  if(!album.images) await album.ready;          // photo count may still be running
-  if(!album.images || !album.images.length) return;
-  idx = start || 0;
-
-  document.getElementById('lbTitle').textContent = album.title;
-
-  lbThumbs.innerHTML = '';
-  album.images.forEach((src, i) => {
-    const b = document.createElement('button');
-    b.className = 'lb-thumb';
-    b.dataset.on = 'false';
-    b.setAttribute('aria-label', 'Photo ' + (i + 1));
-    b.innerHTML = `<img ${SITE.srcAttr(src, true)} alt="" loading="lazy" decoding="async">`;
-    b.onclick = () => showImage(i);
-    lbThumbs.appendChild(b);
-  });
-
-  lb.classList.add('show');
-  requestAnimationFrame(() => {
-    lb.classList.add('open');
-    document.body.classList.add('locked');
-    showImage(idx);
-  });
-}
-
-function closeLightbox(){
-  lb.classList.remove('open');
-  document.body.classList.remove('locked');
-  setTimeout(() => { lb.classList.remove('show'); SITE.setImg(lbImg, ''); }, 400);
-}
-
-function showImage(i){
-  if(!album) return;
-  idx = (i + album.images.length) % album.images.length;
-  document.getElementById('lbCount').textContent = (idx + 1) + ' of ' + album.images.length;
-  document.getElementById('lbCaption').textContent = (album.captions && album.captions[idx]) || '';
-
-  lbLoader.classList.add('on');
-  lbImg.classList.add('dim');
-  lbImg.onload  = () => { lbLoader.classList.remove('on'); lbImg.classList.remove('dim'); };
-  lbImg.onerror = () => { lbLoader.classList.remove('on'); lbImg.classList.remove('dim'); };
-  SITE.setImg(lbImg, album.images[idx]);
-  lbImg.alt = album.title + ' — photo ' + (idx + 1);
-
-  Array.from(lbThumbs.children).forEach((t, k) => {
-    t.dataset.on = (k === idx) ? 'true' : 'false';
-    if(k === idx) t.scrollIntoView({ behavior:'smooth', block:'nearest', inline:'center' });
-  });
-}
-
-function nextImage(e){ if(e) e.stopPropagation(); showImage(idx + 1); }
-function prevImage(e){ if(e) e.stopPropagation(); showImage(idx - 1); }
-
-document.addEventListener('keydown', e => {
-  if(!lb.classList.contains('open')) return;
-  if(e.key === 'Escape')     closeLightbox();
-  if(e.key === 'ArrowRight') nextImage();
-  if(e.key === 'ArrowLeft')  prevImage();
-});
-lb.addEventListener('click', e => { if(e.target === lb || e.target.classList.contains('frame') || e.target.classList.contains('lb-stage')) closeLightbox(); });
-
-/* swipe on touch */
-let touchX = null;
-lb.addEventListener('touchstart', e => touchX = e.changedTouches[0].clientX, { passive:true });
-lb.addEventListener('touchend', e => {
-  if(touchX === null) return;
-  const dx = e.changedTouches[0].clientX - touchX;
-  if(Math.abs(dx) > 60){ dx < 0 ? nextImage() : prevImage(); }
-  touchX = null;
-}, { passive:true });
-
-/* ==================================================================
-   5. COMMITTEE — from Firebase (edited in admin.html), or from
-   committee.json if Firebase is not set up. If both are missing, the
-   committee written into the HTML above is shown instead.
+   5. COMMITTEE — from Firebase, edited in admin.html
    ================================================================== */
 
 /* "Md Alamgir Kabir" -> "AK": first and last name, skipping Md / Mohammad / Dr ... and (nicknames) */
@@ -1760,7 +1120,7 @@ function memberCard(m, i){
     <article class="member" data-reveal="rise" style="--d:${(i % 4) * 80}ms">
       <div class="member-photo">
         <span class="initials" aria-hidden="true">${escHTML(initials(m.name))}</span>
-        ${m.photo ? `<img ${SITE.srcAttr(m.photo)} alt="${escHTML(m.name)}" loading="lazy">` : ''}
+        ${m.photo ? `<img ${SITE.srcAttr(m.photo, 600)} alt="${escHTML(m.name)}" loading="lazy">` : ''}
         ${links ? `<div class="links">${links}</div>` : ''}
       </div>
       <h4>${escHTML(m.name)}</h4>
@@ -1792,22 +1152,20 @@ function buildCommittee(terms){
   });
 }
 
-decorateMembers(document);
-bindCommitteeTabs();
-(async function loadCommittee(){
-  try{
-    const data = await SITE.load('committee');          // Firebase, or committee.json
-    if(!data) return;                                   // nothing yet: keep the committee in the HTML
-    const terms = (data.terms || []).filter(t => t && !t.hidden && t.label);
-    if(terms.length) buildCommittee(terms);
-  }catch(err){ console.warn('The committee could not be read, showing the built-in committee instead', err); }
-})();
+SITE.load('committee').then(data => {
+  const terms = ((data || {}).terms || []).filter(t => t && !t.hidden && t.label);
+  if(terms.length) buildCommittee(terms);
+  else document.getElementById('comPanels').innerHTML = '<p class="com-intro" style="text-align:center">The committee will be listed here soon.</p>';
+}).catch(() => {
+  document.getElementById('comPanels').innerHTML = '<p class="com-intro" style="text-align:center">The committee could not be loaded. Please refresh the page.</p>';
+});
 
 /* ==================================================================
    6. NAV, MOBILE MENU, BACK TO TOP
    ================================================================== */
 const burger = document.getElementById('burger');
 const menu   = document.getElementById('mobileMenu');
+document.addEventListener('click', e => { if(menu.classList.contains('open') && !e.composedPath().includes(menu) && !e.composedPath().includes(burger)) burger.click(); });
 burger.addEventListener('click', () => {
   const open = menu.classList.toggle('open');
   burger.setAttribute('aria-expanded', String(open));
@@ -1825,6 +1183,8 @@ toTop.addEventListener('click', () => window.scrollTo({ top:0, behavior:'smooth'
    7. PAGE-LOAD SEQUENCE
    ================================================================== */
 onScroll();
+/* old links to the gallery section now open the gallery page */
+if(location.hash === '#gallery') location.replace('gallery.html');
 </script>
 
 </body>
