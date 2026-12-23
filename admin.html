@@ -557,10 +557,10 @@ const cleanContacts = () => stamp({ departments: P.data.departments.map(x => ({ 
 
 function normalizeHall(d){
   return { years: list(d && d.years).map(y => ({ id:y.id || 'y-' + rand(5), label:y.label || '', hidden:!!y.hidden,
-    competitions: list(y.competitions).map(c => ({ title:c.title || '', rows: list(c.rows).map(r => ({ award:r.award || '', name:r.name || '', note:r.note || '' })) })) })) };
+    competitions: list(y.competitions).map(c => ({ title:c.title || '', about:c.about || '', rows: list(c.rows).map(r => ({ award:r.award || '', name:r.name || '', note:r.note || '' })) })) })) };
 }
 const cleanHall = () => stamp({ years: H.data.years.map(y => ({ id:y.id, label:y.label.trim(), hidden:y.hidden || undefined,
-  competitions: y.competitions.map(c => ({ title:c.title.trim(), rows: c.rows.map(r => ({ award:opt(r.award), name:r.name.trim(), note:opt(r.note) })) })) })) });
+  competitions: y.competitions.map(c => ({ title:c.title.trim(), about:opt(c.about), rows: c.rows.map(r => ({ award:opt(r.award), name:r.name.trim(), note:opt(r.note) })) })) })) });
 
 function normalizeAlumni(d){
   return { people: list(d && d.people).map(p => ({ id:p.id || 'a-' + rand(6), name:p.name || '', job:p.job || '', about:p.about || '', place:p.place || '', lat:p.lat ?? null, lng:p.lng ?? null,
@@ -774,7 +774,7 @@ function removePortrait(rec, m){ forgetFile(m, 'photo'); m.photo = ''; markDirty
 function addDept(){ P.data.departments.push({ dept:'', level:'', hidden:false, people:[{ name:'', email:'', linkedin:'' }] }); P.sel = P.data.departments.length - 1; markDirty(P); render(); focusOn('#pDept'); }
 function addYear(){
   const y = H.data.years.map(x => parseInt(x.label)).filter(Boolean), now = new Date().getFullYear();
-  H.data.years.unshift({ id:'y-' + rand(6), label:String(y.length ? Math.max(...y) + 1 : now), hidden:false, competitions:[{ title:'', rows:[{ award:'Champions', name:'', note:'' }] }] });
+  H.data.years.unshift({ id:'y-' + rand(6), label:String(y.length ? Math.max(...y) + 1 : now), hidden:false, competitions:[{ title:'', about:'', rows:[{ award:'Champions', name:'', note:'' }] }] });
   H.sel = 0; markDirty(H); render(); focusOn('#hYear');
 }
 function addAlum(){ $('filter').value = ''; A.data.people.unshift({ id:'a-' + rand(6), name:'', job:'', about:'', place:'', lat:null, lng:null, linkedin:'', email:'', photo:'', hidden:false }); A.sel = 0; markDirty(A); render(); focusOn('#alName'); }
@@ -1140,18 +1140,24 @@ function renderContactsEditor(box){
   ]));
 }
 
+function aboutBox(rec, obj, label, ph, max){
+  const t = el('textarea', { class:'in', placeholder:ph, maxlength:max, rows:3, style:'min-height:84px' });
+  t.value = obj.about; t.addEventListener('input', () => { obj.about = t.value; markDirty(rec); });
+  return el('label', { class:'f' }, [el('span', { text:label }), t]);
+}
 function renderHallEditor(box){
   const y = H.data.years[H.sel];
   if(!y) return box.append(emptyPanel('Hall of Fame', 'No winners yet', 'Add a year, then its competitions and winners.', [el('button', { class:'btn btn-red', onclick:addYear }, [icon('fas fa-plus'), ' New year'])]));
   box.append(el('section', { class:'panel' }, [headRow('Year', H, y, () => 'the year ' + y.label), field(H, y, 'label', 'Year', 'e.g. 2027', { id:'hYear', maxlength:20 }, renderSide)]));
   y.competitions.forEach((c, k) => box.append(el('section', { class:'panel' }, [
     el('div', { class:'comp-head' }, [field(H, c, 'title', 'Competition', 'e.g. Bangladeshi Cricket Tournament', { class:'in ctitle' }), rowTools(H, y.competitions, k)]),
+    aboutBox(H, c, 'Short description (optional)', 'A sentence or two: when, where, who took part.', 300),
     el('p', { class:'hint', text:'The first row is shown large, as the winner.' }),
     el('div', { class:'rows' }, c.rows.map((r, i) => el('div', { class:'rowline' }, [
       field(H, r, 'award', '', 'Award, e.g. Champions'), field(H, r, 'name', '', 'Winner’s name', { class:'in wname' + k }), field(H, r, 'note', '', 'Extra line, e.g. Captain: …'), rowTools(H, c.rows, i)]))),
     el('button', { class:'btn btn-ghost btn-sm', style:'margin-top:16px', onclick:() => { c.rows.push({ award:'', name:'', note:'' }); markDirty(H); render(); focusOn('.wname' + k, true); } }, [icon('fas fa-plus'), ' Add winner'])
   ])));
-  box.append(el('button', { class:'btn btn-green', onclick:() => { y.competitions.push({ title:'', rows:[{ award:'Champions', name:'', note:'' }] }); markDirty(H); render(); focusOn('.ctitle', true); } }, [icon('fas fa-plus'), ' Add competition']));
+  box.append(el('button', { class:'btn btn-green', onclick:() => { y.competitions.push({ title:'', about:'', rows:[{ award:'Champions', name:'', note:'' }] }); markDirty(H); render(); focusOn('.ctitle', true); } }, [icon('fas fa-plus'), ' Add competition']));
 }
 
 /* ---------- alumni: city search + map ---------- */

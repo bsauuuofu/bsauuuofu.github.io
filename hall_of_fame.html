@@ -51,7 +51,7 @@
 <!-- Edited in admin.html -> Hall of Fame. Nothing to change in this file. -->
 <main class="page">
   <div class="wrap">
-    <div class="page-head">
+    <div class="page-head middle">
       <h1 class="title">Hall of <em>Fame</em></h1>
       <p class="lede">The winners of our tournaments and competitions, year by year.</p>
     </div>
@@ -80,7 +80,7 @@
     <section class="year" aria-label="${e(y.label)}">
       <h2 class="year-no">${e(y.label)}</h2>
       <div class="comps">${(y.competitions || []).filter(Boolean).map(c => `
-        <article class="comp"><h3>${e(c.title)}</h3><dl class="win">
+        <article class="comp"><h3>${e(c.title)}</h3>${c.about ? `<p class="comp-about">${e(c.about)}</p>` : ''}<dl class="win">
           ${(c.rows || []).filter(r => r && r.name).map((r, i) => `<div${i ? '' : ' class="top"'}><dt>${i ? '' : '<i class="fas fa-trophy" aria-hidden="true"></i>'}${e(r.award || 'Winner')}</dt><dd>${e(r.name)}${r.note ? `<small>${e(r.note)}</small>` : ''}</dd></div>`).join('')}
         </dl></article>`).join('')}</div>
     </section>`).join('');
