@@ -13,6 +13,77 @@
       "$uid": {
         ".read": "auth != null && auth.uid === $uid"
       }
+    },
+    "alumni_self": {
+      ".read": true,
+      "$id": {
+        ".write": "(auth != null && root.child('admins').child(auth.uid).val() === true) || (newData.exists() && !root.child('alumni_closed').exists() && (!data.exists() || newData.parent().parent().child('alumni_log').child($id).child(data.child('rev').val()).exists()))",
+        ".validate": "$id.matches(/^[A-Za-z0-9_-]+$/) && $id.length <= 60 && newData.hasChildren(['name', 'place', 'lat', 'lng', 'updated', 'rev'])",
+        "name": {
+          ".validate": "newData.isString() && newData.val().length >= 2 && newData.val().length <= 80"
+        },
+        "job": {
+          ".validate": "newData.isString() && newData.val().length >= 1 && newData.val().length <= 120"
+        },
+        "about": {
+          ".validate": "newData.isString() && newData.val().length >= 1 && newData.val().length <= 600"
+        },
+        "place": {
+          ".validate": "newData.isString() && newData.val().length >= 1 && newData.val().length <= 120"
+        },
+        "lat": {
+          ".validate": "newData.isNumber() && newData.val() >= -90 && newData.val() <= 90"
+        },
+        "lng": {
+          ".validate": "newData.isNumber() && newData.val() >= -180 && newData.val() <= 180"
+        },
+        "linkedin": {
+          ".validate": "newData.isString() && newData.val().length <= 200 && newData.val().matches(/^https:\\/\\/([a-z][a-z][a-z]?\\.)?linkedin\\.com\\/[^ \"<>]+$/)"
+        },
+        "email": {
+          ".validate": "newData.isString() && newData.val().length <= 120 && newData.val().matches(/^[^ @<>\"]+@[^ @<>\"]+\\.[^ @<>\"]+$/)"
+        },
+        "photo": {
+          ".validate": "newData.isString() && newData.val().length <= 200 && newData.val().matches(/^(db|gd):[A-Za-z0-9_-]+$/)"
+        },
+        "updated": {
+          ".validate": "newData.val() === now || (newData.isNumber() && auth != null && root.child('admins').child(auth.uid).val() === true)"
+        },
+        "made": {
+          ".validate": "newData.val() === true"
+        },
+        "rev": {
+          ".validate": "newData.isString() && newData.val().matches(/^[a-z0-9]+$/) && newData.val().length <= 40"
+        },
+        "$other": {
+          ".validate": false
+        }
+      }
+    },
+    "alumni_photos": {
+      "$id": {
+        ".read": true,
+        ".write": "(auth != null && root.child('admins').child(auth.uid).val() === true) || (!data.exists() && newData.exists() && !root.child('alumni_closed').exists())",
+        ".validate": "$id.matches(/^[A-Za-z0-9_-]+$/) && $id.length <= 60 && newData.isString() && newData.val().length < 80000 && newData.val().beginsWith('data:image/jpeg;base64,')"
+      }
+    },
+    "alumni_log": {
+      ".read": "auth != null && root.child('admins').child(auth.uid).val() === true",
+      "$id": {
+        ".write": "auth != null && root.child('admins').child(auth.uid).val() === true",
+        "$rev": {
+          ".write": "!data.exists() && newData.exists() && !root.child('alumni_closed').exists() && root.child('alumni_self').child($id).exists()",
+          ".validate": "$rev === newData.child('rev').val() && newData.child('name').val() === root.child('alumni_self').child($id).child('name').val() && newData.child('job').val() === root.child('alumni_self').child($id).child('job').val() && newData.child('about').val() === root.child('alumni_self').child($id).child('about').val() && newData.child('place').val() === root.child('alumni_self').child($id).child('place').val() && newData.child('lat').val() === root.child('alumni_self').child($id).child('lat').val() && newData.child('lng').val() === root.child('alumni_self').child($id).child('lng').val() && newData.child('linkedin').val() === root.child('alumni_self').child($id).child('linkedin').val() && newData.child('email').val() === root.child('alumni_self').child($id).child('email').val() && newData.child('photo').val() === root.child('alumni_self').child($id).child('photo').val() && newData.child('made').val() === root.child('alumni_self').child($id).child('made').val() && newData.child('updated').val() === root.child('alumni_self').child($id).child('updated').val() && newData.child('rev').val() === root.child('alumni_self').child($id).child('rev').val()",
+          "$field": {
+            ".validate": "$field.matches(/^(name|job|about|place|lat|lng|linkedin|email|photo|made|updated|rev)$/) && !newData.hasChildren()"
+          }
+        }
+      }
+    },
+    "alumni_closed": {
+      ".read": "auth != null && root.child('admins').child(auth.uid).val() === true",
+      ".write": "auth != null && root.child('admins').child(auth.uid).val() === true",
+      ".validate": "newData.val() === true"
     }
   }
 }

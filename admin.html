@@ -233,6 +233,10 @@ select.in{appearance:auto}
 .peek img{max-width:100%;max-height:100%;border-radius:12px}
 
 /* map picker, city search, rows */
+.selfrow{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px 18px;padding:12px 14px;border:1px solid var(--line);border-radius:16px;background:var(--paper)}
+.selfrow b,.selfrow small{display:block}
+.selfrow small{color:var(--muted);overflow-wrap:anywhere}
+.selfbtns{display:flex;gap:8px}
 .pick{height:300px;border:1px solid var(--line);border-radius:16px;background:var(--paper)}
 .pick .wm-dot{pointer-events:none}
 .sugg{position:relative}
@@ -1172,8 +1176,33 @@ async function findCity(q){
   for(const c of all){ const n = plain(c[0]); if(n.startsWith(q)) a.push(c); else if(b.length < 8 && n.includes(' ' + q)) b.push(c); if(a.length >= 8) break; }
   return a.concat(b).slice(0, 8).map(c => ({ label:[c[0], c[1], c[2] === 'US' ? 'USA' : country(c[2])].filter(Boolean).join(', '), lat:c[3], lng:c[4] }));
 }
+/* entries visitors added or edited on the alumni page. Works at once, without Publish. */
+async function selfPanel(box){
+  const body = el('div', { class:'rows' }, el('p', { class:'hint', text:'Loading…' })), panel = el('section', { class:'panel', id:'selfBox' }, [
+    el('h2', { text:'Added or edited on the website' }), el('p', { class:'hint', text:'Visitors can add and edit people on the alumni page. These versions are what the website shows. Buttons here take effect right away, without Publish.' }), body ]);
+  box.append(panel);
+  let list, log, closed;
+  try{ [list, log, closed] = await Promise.all([db('alumni_self'), db('alumni_log'), db('alumni_closed')]); }
+  catch(err){ body.replaceChildren(el('p', { class:'hint', text:'Could not load. If this is new, paste the newest database.rules.json into Firebase → Realtime Database → Rules.' })); return; }
+  const act = async (ask, patch) => {
+    if(!confirm(ask)) return;
+    try{ await db('', 'PATCH', patch); toast('Done.'); }catch(err){ toast(friendly(err), true); }
+    panel.remove(); if(view === 'alumni' && !$('selfBox')) selfPanel($('editor'));
+  };
+  const btn = (t, fn) => el('button', { class:'btn btn-ghost btn-xs', onclick:fn }, t);
+  const photos = (...v) => Object.fromEntries(v.filter(x => x && /^db:/.test(x.photo || '')).map(x => ['alumni_photos/' + x.photo.slice(3), null]));
+  body.replaceChildren(...Object.entries(list || {}).sort((a, b) => (b[1].updated || 0) - (a[1].updated || 0)).map(([id, p]) => {
+    const olds = Object.entries((log || {})[id] || {}).sort((a, b) => b[1].updated - a[1].updated), last = olds[0], b = [];
+    if(last) b.push(btn('Undo last edit', () => act(`Put back the version from before the last edit? The name in it is ${last[1].name}.`, { ['alumni_self/' + id]:last[1], [`alumni_log/${id}/${last[0]}`]:null })));
+    b.push(btn(p.made ? 'Use committee version' : 'Remove', () => act(p.made ? `Drop all website edits to ${p.name} and show the committee's version again?` : `Remove ${p.name} from the map for good?`, { ['alumni_self/' + id]:null, ['alumni_log/' + id]:null, ...photos(p, ...olds.map(o => o[1])) })));
+    return el('div', { class:'selfrow' }, [el('div', {}, [el('b', { text:p.name }), el('small', { text:[p.made ? 'Edited' : olds.length ? 'Added, then edited' : 'Added', p.updated && new Date(p.updated).toLocaleString(), p.job, p.place, p.email].filter(Boolean).join(' · ') })]), el('div', { class:'selfbtns' }, b)]);
+  }));
+  if(!body.children.length) body.append(el('p', { class:'hint', text:'Nothing yet.' }));
+  panel.append(el('div', { class:'selfbtns', style:'margin-top:14px' }, btn(closed ? 'Turn adding and editing back on' : 'Turn off adding and editing', () => act(closed ? 'Let visitors add and edit people again?' : 'Stop visitors from adding or editing people?', { alumni_closed:closed ? null : true }))));
+}
 function renderAlumniEditor(box){
   const p = A.data.people[A.sel];
+  setTimeout(() => { if(view === 'alumni' && !$('selfBox')) selfPanel($('editor')); });
   if(!p) return box.append(emptyPanel('Alumni', 'No alumni yet', 'Add each person with their city. Ask them first: names, emails and photos here are public.', [el('button', { class:'btn btn-red', onclick:addAlum }, [icon('fas fa-user-plus'), ' Add alum'])]));
   const av = avatar(p, true), pick = el('input', { type:'file', accept:'image/*', hidden:true });
   pick.addEventListener('change', () => setPortrait(A, p, pick.files[0]));

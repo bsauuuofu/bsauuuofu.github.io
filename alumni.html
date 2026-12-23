@@ -11,7 +11,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="pages.css?v=20261223">
+<link rel="stylesheet" href="pages.css?v=20261224">
 <link rel="stylesheet" href="map.css?v=20261223">
 <script src="firebase-config.js"></script>
 <script src="site-data.js?v=20261223"></script>
@@ -49,7 +49,7 @@
   </div></div>
 </nav>
 
-<!-- Edited in admin.html -> Alumni. Nothing to change in this file. -->
+<!-- Anyone can add or edit people here (alumni-form.js); the committee can also in admin.html -> Alumni. -->
 <main class="page map-page">
   <div class="wrap wide">
     <div class="page-head with-btn">
@@ -58,9 +58,8 @@
       <p class="lede" id="note">Point at a dot, or tap it, to see who is there.</p>
       </div>
       <div class="join-map">
-        <!-- the form link is alumniFormURL in firebase-config.js -->
-        <a class="btn btn-red btn-sm" id="submitInfo" role="button" tabindex="0"><i class="fas fa-user-plus" aria-hidden="true"></i> Are you an alum? Add your info</a>
-        <p id="formSoon" role="status" hidden>The form will be ready soon.</p>
+        <button type="button" class="btn btn-red btn-sm" id="submitInfo"><i class="fas fa-user-plus" aria-hidden="true"></i> Are you an alum? Add your info</button>
+        <p id="formSoon" role="status" hidden></p>
       </div>
     </div>
     <div class="map-tools" id="tools" hidden>
@@ -86,6 +85,7 @@
 
 <script src="world-map-data.js?v=20261223"></script>
 <script src="world-map.js?v=20261223"></script>
+<script src="alumni-form.js?v=20261224"></script>
 <script>
 const box = document.getElementById('map');
 const pop = document.createElement('div');
@@ -114,11 +114,14 @@ function open(p, dot){
       ${p.about ? `<p class="about">${e(p.about)}</p>` : ''}
       ${li || em ? `<div class="links">
         ${li ? `<a href="${e(li)}" target="_blank" rel="noopener noreferrer"><i class="fab fa-linkedin-in" aria-hidden="true"></i>LinkedIn</a>` : ''}
-        ${em ? `<a href="mailto:${e(em)}"><i class="fas fa-envelope" aria-hidden="true"></i>${e(em)}</a>` : ''}</div>` : ''}`;
+        ${em ? `<a href="mailto:${e(em)}"><i class="fas fa-envelope" aria-hidden="true"></i>${e(em)}</a>` : ''}</div>` : ''}
+      <button type="button" class="me"><i class="fas fa-pen" aria-hidden="true"></i>Edit</button>`;
+    pop.querySelector('.me').onclick = () => { mineForm.open(p); };
     if(p.photo){                                         // no photo, or it fails to load: the initials stay
       const img = new Image(); img.alt = '';
       img.onload = () => { if(active === dot) pop.querySelector('.face').append(img); };
-      SITE.setImg(img, p.photo, 200);
+      if(p.photo.startsWith('db:')) SITE.alumPhoto(p.photo).then(src => { if(src) img.src = src; });
+      else SITE.setImg(img, p.photo, 200);
     }
   }
   pop.hidden = false; place();
@@ -143,14 +146,15 @@ pop.addEventListener('pointerleave', e => { if(e.pointerType === 'mouse') later(
 document.addEventListener('keydown', e => { if(e.key === 'Escape') close(); });
 document.addEventListener('pointerdown', e => { if(active && !box.contains(e.target)) close(); });
 
-/* ---------- "Add your info" button ---------- */
-(() => {
-  const btn = document.getElementById('submitInfo'), link = SITE.url((window.FIREBASE_CONFIG || {}).alumniFormURL);
-  if(link){ btn.href = link; btn.target = '_blank'; btn.rel = 'noopener noreferrer'; btn.removeAttribute('role'); return; }
-  const soon = () => { document.getElementById('formSoon').hidden = false; };       // no link yet
-  btn.addEventListener('click', soon);
-  btn.addEventListener('keydown', e => { if(e.key === 'Enter' || e.key === ' '){ e.preventDefault(); soon(); } });
-})();
+/* ---------- anyone can add or edit an entry ---------- */
+const mineForm = AlumniForm({ onSaved: async r => {
+  await loadPeople();
+  const note = document.getElementById('formSoon'); note.hidden = false;
+  note.textContent = r.first ? 'Welcome! You are on the map.' : 'The entry is updated.';
+  const i = everyone.findIndex(p => p.id === r.id); if(i >= 0) show(i);
+} });
+const addBtn = document.getElementById('submitInfo');
+addBtn.addEventListener('click', () => mineForm.open());
 
 /* ---------- search ---------- */
 const find = document.getElementById('find'), found = document.getElementById('found');
@@ -189,13 +193,19 @@ document.getElementById('csv').addEventListener('click', () => {
   a.download = 'bsauu_alumni.csv'; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 1000);
 });
 
-SITE.load('alumni').then(d => {
-  everyone = ((d || {}).people || []).filter(p => p && p.name && !p.hidden)
-    .map(p => ({ ...p, label:[p.name, p.place].filter(Boolean).join(', ') })).sort((a, b) => a.name.localeCompare(b.name));
-  if(!everyone.length) document.getElementById('note').textContent = 'Alumni will appear on this map soon.';
+/* people added by the committee, plus entries added or edited here by visitors (made: an edited
+   version of someone the committee added; it goes away if the committee hides or deletes that person) */
+async function loadPeople(){
+  const [d, self] = await Promise.all([SITE.load('alumni'), fetch(`${SITE.db}/alumni_self.json`, { cache:'no-store' }).then(r => r.ok ? r.json() : null).catch(() => null)]);
+  const extra = { ...self }, list = [];
+  for(const p of (d || {}).people || []){ if(!p || !p.name) continue; const v = p.id && extra[p.id]; if(p.id) delete extra[p.id]; if(!p.hidden) list.push(v ? { ...v, id:p.id } : { ...p, made:true, rev:undefined }); }
+  for(const [id, p] of Object.entries(extra)) if(p && p.name && !p.made) list.push({ ...p, id });
+  everyone = list.map(p => ({ ...p, photo:typeof p.photo === 'string' ? p.photo : '', label:[p.name, p.place].filter(Boolean).join(', ') })).sort((a, b) => a.name.localeCompare(b.name));
+  document.getElementById('note').textContent = everyone.length ? 'Point at a dot, or tap it, to see who is there.' : 'Alumni will appear on this map soon.';
   document.getElementById('tools').hidden = !everyone.length;
-  map.setPoints(everyone);
-}).catch(() => { document.getElementById('note').textContent = 'The alumni list could not be loaded. Please refresh the page.'; });
+  close(); dots.clear(); map.setPoints(everyone);
+}
+loadPeople().catch(() => { document.getElementById('note').textContent = 'The alumni list could not be loaded. Please refresh the page.'; });
 
 const burger = document.getElementById('burger'), menu = document.getElementById('mobileMenu');
 document.addEventListener('click', e => { if(menu.classList.contains('open') && !e.composedPath().includes(menu) && !e.composedPath().includes(burger)) burger.click(); });
