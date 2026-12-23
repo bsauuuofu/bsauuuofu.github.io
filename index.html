@@ -320,11 +320,29 @@ button{font:inherit;cursor:pointer;background:none;border:0;color:inherit;paddin
 /* ==================================================================
    11. COMMITTEE
    ================================================================== */
-.tabs{display:flex;justify-content:center;gap:6px;margin:28px 0 44px;border-bottom:1px solid var(--line)}
-.tab{position:relative;color:var(--muted);transition:color .2s;padding:12px 24px;font-family:var(--serif);font-size:1.3rem;font-weight:600}
-.tab::after{content:'';position:absolute;left:0;right:0;bottom:-1px;height:3px;background:var(--red);transform:scaleX(0);transition:transform .25s}
+/* year picker. Wide screens: the newest years as tabs, all older ones in a list.
+   Phones: one year at a time, with arrows and the same list. Any number of years fits. */
+.years{margin:26px 0 44px}
+.tabs{display:flex;justify-content:center;align-items:stretch;gap:4px;border-bottom:1px solid var(--line)}
+.tab{position:relative;color:var(--muted);transition:color .2s;padding:12px 20px;font-family:var(--serif);font-size:1.3rem;font-weight:600;white-space:nowrap}
+.tab::after,.older::after{content:'';position:absolute;left:0;right:0;bottom:-1px;height:3px;background:var(--red);transform:scaleX(0);transition:transform .2s}
+.tab:hover{color:var(--green)}
 .tab[data-on="true"]{color:var(--green)}
-.tab[data-on="true"]::after{transform:none}
+.tab[data-on="true"]::after,.older[data-on="true"]::after{transform:none}
+.years select{appearance:none;-webkit-appearance:none;border:0;background:none;color:var(--muted);font-family:var(--serif);font-size:1.3rem;font-weight:600;cursor:pointer;padding:12px 34px 12px 16px;height:100%}
+.years select option{font-family:var(--sans);font-size:16px;color:var(--ink);background:var(--card)}
+.older,.pick-year{position:relative}
+.older > i,.pick-year > i{position:absolute;right:14px;top:50%;transform:translateY(-50%);font-size:12px;color:var(--red);pointer-events:none}
+.older[data-on="true"] select{color:var(--green)}
+.stepper{display:none}
+@media (max-width:820px){
+  .tabs{display:none}
+  .stepper{display:flex;align-items:center;justify-content:center;gap:12px}
+  .step-btn{flex:none;width:46px;height:46px;border-radius:50%;border:1px solid var(--line);background:var(--card);color:var(--green);font-size:15px;display:grid;place-items:center}
+  .step-btn:disabled{opacity:.35;cursor:default}
+  .pick-year{flex:0 1 250px;border:1px solid var(--line);border-radius:999px;background:var(--card)}
+  .pick-year select{width:100%;color:var(--green-900);font-size:1.4rem;text-align:center;text-align-last:center;padding:8px 34px}
+}
 
 .members{display:flex;flex-wrap:wrap;justify-content:center;gap:44px 24px}
 .member{text-align:center;width:calc(50% - 12px)}
@@ -646,7 +664,7 @@ footer li a:hover{color:#ff8a98}
     </div>
 
     
-    <div class="tabs" id="comTabs"></div>
+    <div class="years" id="comTabs"></div>
     <!-- filled in from Firebase; edited in admin.html -->
     <div id="comPanels"><p class="com-intro" style="text-align:center">Loading the committee…</p></div>
   </div>
@@ -1090,31 +1108,45 @@ function decorateMembers(root){
   });
 }
 
-function bindCommitteeTabs(){
-  document.querySelectorAll('#comTabs .tab').forEach(btn => {
-    btn.addEventListener('click', () => {
-      const key = btn.dataset.tab;
-      document.querySelectorAll('#comTabs .tab').forEach(b => b.dataset.on = (b === btn) ? 'true' : 'false');
-      document.querySelectorAll('#comPanels .com-panel').forEach(p => {
-        const on = p.dataset.panel === key;
-        p.classList.toggle('hidden', !on);
-        if(on){
-          p.querySelectorAll('[data-reveal]').forEach((el, i) => {
-            el.classList.remove('seen');
-            setTimeout(() => el.classList.add('seen'), 60 + i * 55);
-          });
-        }
-      });
-    });
-  });
+/* show one year and keep the tabs, the list and the arrows in step */
+const YEAR_TABS = 4;                     // how many of the newest years are tabs on wide screens
+let yearNow = 0;
+function showYear(k){
+  const box = document.getElementById('comTabs'), panels = [...document.querySelectorAll('#comPanels .com-panel')];
+  yearNow = Math.max(0, Math.min(panels.length - 1, k));
+  panels.forEach((p, n) => p.classList.toggle('hidden', n !== yearNow));
+  box.querySelectorAll('.tab').forEach(t => { const on = +t.dataset.k === yearNow; t.dataset.on = on; t.setAttribute('aria-pressed', on); });
+  const older = box.querySelector('.older');
+  if(older){ const on = yearNow >= YEAR_TABS; older.dataset.on = on; older.querySelector('select').value = on ? yearNow : ''; }
+  box.querySelector('.pick-year select').value = yearNow;
+  box.querySelector('[data-step="1"]').disabled = yearNow === panels.length - 1;      // left: older
+  box.querySelector('[data-step="-1"]').disabled = yearNow === 0;                     // right: newer
+}
+function drawYears(terms){
+  const box = document.getElementById('comTabs');
+  if(terms.length < 2){ box.style.display = 'none'; return; }
+  const option = (t, k) => `<option value="${k}">${escHTML(t.label)}</option>`, all = terms.map(option);
+  const tabs = terms.length > YEAR_TABS + 1 ? YEAR_TABS : terms.length;               // never a list with a single year in it
+  box.innerHTML = `
+    <div class="tabs">${terms.slice(0, tabs).map((t, k) => `<button type="button" class="tab" data-k="${k}">${escHTML(t.label)}</button>`).join('')}
+      ${tabs < terms.length ? `<label class="older"><select aria-label="Earlier committees"><option value="" disabled hidden>Earlier years</option>${all.slice(tabs).join('')}</select><i class="fas fa-chevron-down" aria-hidden="true"></i></label>` : ''}</div>
+    <div class="stepper">
+      <button type="button" class="step-btn" data-step="1" aria-label="Older committee"><i class="fas fa-arrow-left"></i></button>
+      <label class="pick-year"><select aria-label="Choose a committee year">${all.join('')}</select><i class="fas fa-chevron-down" aria-hidden="true"></i></label>
+      <button type="button" class="step-btn" data-step="-1" aria-label="Newer committee"><i class="fas fa-arrow-right"></i></button>
+    </div>`;
+  box.querySelectorAll('.tab').forEach(t => t.addEventListener('click', () => showYear(+t.dataset.k)));
+  box.querySelectorAll('select').forEach(x => x.addEventListener('change', () => showYear(+x.value)));
+  box.querySelectorAll('.step-btn').forEach(b => b.addEventListener('click', () => showYear(yearNow + +b.dataset.step)));
+  showYear(0);
 }
 
-function memberCard(m, i){
+function memberCard(m){
   const li = safeURL(m.linkedin), em = safeMail(m.email);
   const links = (li ? `<a href="${escHTML(li)}" target="_blank" rel="noopener noreferrer" aria-label="${escHTML(m.name)} on LinkedIn"><i class="fab fa-linkedin-in"></i></a>` : '')
               + (em ? `<a href="mailto:${escHTML(em)}" aria-label="Email ${escHTML(m.name)}"><i class="fas fa-envelope"></i></a>` : '');
   return `
-    <article class="member" data-reveal="rise" style="--d:${(i % 4) * 80}ms">
+    <article class="member">
       <div class="member-photo">
         <span class="initials" aria-hidden="true">${escHTML(initials(m.name))}</span>
         ${m.photo ? `<img ${SITE.srcAttr(m.photo, 600)} alt="${escHTML(m.name)}" loading="lazy">` : ''}
@@ -1127,9 +1159,7 @@ function memberCard(m, i){
 }
 
 function buildCommittee(terms){
-  const tabs = document.getElementById('comTabs'), panels = document.getElementById('comPanels');
-  tabs.innerHTML = terms.map((t, k) => `<button class="tab" data-on="${k === 0}" data-tab="t${k}">${escHTML(t.label)}</button>`).join('');
-  tabs.style.display = terms.length > 1 ? '' : 'none';
+  const panels = document.getElementById('comPanels');
   panels.innerHTML = terms.map((t, k) => {
     const members = (t.members || []).filter(m => m && m.name);
     const intro = t.intro ? `<p class="com-intro">${escHTML(t.intro)}</p>` : '';
@@ -1142,11 +1172,7 @@ function buildCommittee(terms){
     return `<div class="com-panel${k === 0 ? '' : ' hidden'}" data-panel="t${k}">${body}</div>`;
   }).join('');
   decorateMembers(panels);
-  bindCommitteeTabs();
-  /* let the new cards ease in like the rest of the page */
-  panels.querySelectorAll('[data-reveal]').forEach(el => {
-    try{ revealObserver.observe(el); }catch(e){ el.classList.add('seen'); }
-  });
+  drawYears(terms);
 }
 
 SITE.load('committee').then(data => {
