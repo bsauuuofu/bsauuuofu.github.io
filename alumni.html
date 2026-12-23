@@ -11,8 +11,8 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="pages.css?v=20261224">
-<link rel="stylesheet" href="map.css?v=20261223">
+<link rel="stylesheet" href="pages.css?v=20261225">
+<link rel="stylesheet" href="map.css?v=20261225">
 <script src="firebase-config.js"></script>
 <script src="site-data.js?v=20261223"></script>
 </head>
@@ -55,7 +55,7 @@
     <div class="page-head with-btn">
       <div>
       <h1 class="title">Alumni <em>network</em></h1>
-      <p class="lede" id="note">Point at a dot, or tap it, to see who is there.</p>
+      <p class="lede" id="note">Point at a pin, or tap it, to see who is there.</p>
       </div>
       <div class="join-map">
         <button type="button" class="btn btn-red btn-sm" id="submitInfo"><i class="fas fa-user-plus" aria-hidden="true"></i> Are you an alum? Add your info</button>
@@ -84,60 +84,79 @@
 </footer>
 
 <script src="world-map-data.js?v=20261223"></script>
-<script src="world-map.js?v=20261223"></script>
+<script src="world-map.js?v=20261225"></script>
 <script src="alumni-form.js?v=20261224"></script>
 <script>
 const box = document.getElementById('map');
 const pop = document.createElement('div');
 pop.className = 'pop wm-skip'; pop.hidden = true;
-const dots = new Map();
-let everyone = [];
-let active = null, pinned = false, timer = 0;
+let everyone = [], match = null;                         // match: the people a search found, or null
+let active = null, shown = null, pinned = false, timer = 0;
 
 function place(){
   if(!active) return;
   if(active.style.visibility === 'hidden') return close();
   const b = box.getBoundingClientRect(), d = active.getBoundingClientRect();
-  const x = d.left - b.left + d.width / 2, y = d.top - b.top + d.height / 2, w = pop.offsetWidth, h = pop.offsetHeight;
-  const top = y - h - 12 >= 0 ? y - h - 12 : Math.min(y + 12, b.height - h - 8);   // above the dot if it fits, otherwise below
-  pop.style.left = Math.max(8, Math.min(b.width - w - 8, x - w / 2)) + 'px';
-  pop.style.top = Math.max(8, top) + 'px';
+  const x = d.left - b.left + d.width / 2, up = d.top - b.top, y = up + d.height, w = pop.offsetWidth, h = pop.offsetHeight;
+  let left = x - w / 2, top = up - h - 8;                       // above the pin if it fits, else below, else beside it
+  if(top < 0) top = y + 8;
+  if(top + h > b.height - 4){ top = (up + y - h) / 2; const side = d.width / 2 + 10; left = x + side + w < b.width ? x + side : x - side - w >= 0 ? x - side - w : left; }
+  pop.style.left = Math.max(8, Math.min(b.width - w - 8, left)) + 'px';
+  pop.style.top = Math.max(8, Math.min(b.height - h - 8, top)) + 'px';
 }
-function open(p, dot){
+/* p: the person to show. Without one, a pin with several people shows the list of them. */
+function open(dot, p){
   clearTimeout(timer);
-  if(active !== dot){
-    if(active) active.classList.remove('on');
-    active = dot; dot.classList.add('on');
+  const all = dot.people; if(!p && all.length === 1) p = all[0];
+  if(active !== dot && active) active.classList.remove('on');
+  active = dot; dot.classList.add('on');
+  if(!p) list(dot, all);
+  else if(shown !== p){
+    shown = p;
     const e = SITE.esc, li = SITE.url(p.linkedin), em = SITE.mail(p.email);
-    pop.innerHTML = `<span class="face"><span aria-hidden="true">${e(SITE.initials(p.name))}</span></span>
+    pop.innerHTML = `${all.length > 1 ? `<button type="button" class="back"><i class="fas fa-chevron-left" aria-hidden="true"></i>All ${all.length} people here</button>` : ''}<span class="face"><span aria-hidden="true">${e(SITE.initials(p.name))}</span></span>
       <b>${e(p.name)}</b><span class="where">${p.job ? `<strong>${e(p.job)}</strong>` : ''}${e(p.place || '')}</span>
       ${p.about ? `<p class="about">${e(p.about)}</p>` : ''}
       ${li || em ? `<div class="links">
         ${li ? `<a href="${e(li)}" target="_blank" rel="noopener noreferrer"><i class="fab fa-linkedin-in" aria-hidden="true"></i>LinkedIn</a>` : ''}
         ${em ? `<a href="mailto:${e(em)}"><i class="fas fa-envelope" aria-hidden="true"></i>${e(em)}</a>` : ''}</div>` : ''}
       <button type="button" class="me"><i class="fas fa-pen" aria-hidden="true"></i>Edit</button>`;
+    if(all.length > 1) pop.querySelector('.back').onclick = () => { pinned = true; open(dot); };
     pop.querySelector('.me').onclick = () => { mineForm.open(p); };
     if(p.photo){                                         // no photo, or it fails to load: the initials stay
       const img = new Image(); img.alt = '';
-      img.onload = () => { if(active === dot) pop.querySelector('.face').append(img); };
+      img.onload = () => { if(shown === p) pop.querySelector('.face').append(img); };
       if(p.photo.startsWith('db:')) SITE.alumPhoto(p.photo).then(src => { if(src) img.src = src; });
       else SITE.setImg(img, p.photo, 200);
     }
   }
   pop.hidden = false; place();
 }
-function close(){ clearTimeout(timer); if(active) active.classList.remove('on'); active = null; pinned = false; pop.hidden = true; }
+function list(dot, all){
+  if(shown === all) return; shown = all;
+  const e = SITE.esc, places = new Set(all.map(p => p.place)), city = (all[0].place || '').split(',')[0];
+  pop.innerHTML = `<span class="head">${places.size > 1 ? 'Around' : ''} ${e(city) || 'Here'}</span><ul class="who">${all.map((p, i) => `<li><button type="button" data-i="${i}">
+    <span class="mini" aria-hidden="true">${e(SITE.initials(p.name))}</span><span><strong>${e(p.name)}</strong><small>${e([p.job, places.size > 1 && (p.place || '').split(',')[0]].filter(Boolean).join(' · '))}</small></span></button></li>`).join('')}</ul>`;
+  pop.querySelectorAll('.who button').forEach(b => b.onclick = () => { pinned = true; open(dot, all[b.dataset.i]); });
+}
+function close(){ clearTimeout(timer); shown = null; if(active) active.classList.remove('on'); active = null; pinned = false; pop.hidden = true; }
 const later = () => { if(!pinned){ clearTimeout(timer); timer = setTimeout(close, 260); } };   // time to move onto the card
 
 const map = WorldMap(box, {
   onMove: place,
   onPick: close,
-  onDot(p, dot){
-    dots.set(p, dot);
-    dot.addEventListener('pointerenter', e => { if(e.pointerType === 'mouse' && !pinned) open(p, dot); });
+  /* zooming regroups the pins, so a card for the old group goes away */
+  onGroups(){ if(active && shown && !(active.people === shown || active.people.includes(shown))) close(); paint(); },
+  onPin(dot){
+    dot.addEventListener('pointerenter', e => { if(e.pointerType === 'mouse' && !pinned && !map.flying()) open(dot); });
     dot.addEventListener('pointerleave', e => { if(e.pointerType === 'mouse') later(); });
-    dot.addEventListener('focus', () => { if(dot.matches(':focus-visible')) open(p, dot); });
-    dot.addEventListener('click', () => { if(active === dot && pinned) return close(); open(p, dot); pinned = true; });
+    dot.addEventListener('focus', () => { if(dot.matches(':focus-visible')) open(dot); });
+    dot.addEventListener('click', () => {
+      if(active === dot && pinned) return close();
+      const all = dot.people;
+      if(all.length === 1){ open(dot); pinned = true; return; }
+      close(); map.enter(all, () => { const now = map.pinOf(all[0]); if(now && now.people.length === all.length){ open(now); pinned = true; } });
+    });
   }
 });
 box.querySelector('.wm-dots').after(pop);
@@ -159,19 +178,20 @@ addBtn.addEventListener('click', () => mineForm.open());
 /* ---------- search ---------- */
 const find = document.getElementById('find'), found = document.getElementById('found');
 const plain = t => String(t || '').normalize('NFKD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
+function paint(){ box.querySelectorAll('.wm-pin').forEach(d => d.classList.toggle('dim', !!match && !d.people.some(p => match.includes(p)))); }
 function search(){
   const words = plain(find.value).split(/\s+/).filter(Boolean);
   const hits = everyone.filter(p => words.every(w => plain(p.name).includes(w)));
-  dots.forEach((dot, p) => dot.classList.toggle('dim', words.length > 0 && !hits.includes(p)));
+  match = words.length ? hits : null; paint();
   found.hidden = !words.length;
   found.innerHTML = !words.length ? '' : hits.length
     ? hits.slice(0, 30).map(p => `<li><button type="button" data-i="${everyone.indexOf(p)}"><b>${SITE.esc(p.name)}</b><span>${SITE.esc([p.job, p.place].filter(Boolean).join(' · '))}</span></button></li>`).join('')
     : '<li class="none">No one by that name yet.</li>';
 }
 function show(i){
-  const p = everyone[i], dot = dots.get(p); if(!dot) return;
-  found.hidden = true; find.value = p.name; dots.forEach(d => d.classList.toggle('dim', d !== dot));
-  close(); map.focus(p.lat, p.lng, 4); open(p, dot); pinned = true;
+  const p = everyone[i]; if(!map.pinOf(p)) return;
+  found.hidden = true; find.value = p.name; match = [p]; paint();
+  close(); map.enter([p], () => { open(map.pinOf(p), p); pinned = true; });
 }
 find.addEventListener('input', () => { close(); search(); });
 find.addEventListener('focus', () => { if(find.value) search(); });
@@ -201,9 +221,9 @@ async function loadPeople(){
   for(const p of (d || {}).people || []){ if(!p || !p.name) continue; const v = p.id && extra[p.id]; if(p.id) delete extra[p.id]; if(!p.hidden) list.push(v ? { ...v, id:p.id } : { ...p, made:true, rev:undefined }); }
   for(const [id, p] of Object.entries(extra)) if(p && p.name && !p.made) list.push({ ...p, id });
   everyone = list.map(p => ({ ...p, photo:typeof p.photo === 'string' ? p.photo : '', label:[p.name, p.place].filter(Boolean).join(', ') })).sort((a, b) => a.name.localeCompare(b.name));
-  document.getElementById('note').textContent = everyone.length ? 'Point at a dot, or tap it, to see who is there.' : 'Alumni will appear on this map soon.';
+  document.getElementById('note').textContent = everyone.length ? 'Point at a pin, or tap it, to see who is there.' : 'Alumni will appear on this map soon.';
   document.getElementById('tools').hidden = !everyone.length;
-  close(); dots.clear(); map.setPoints(everyone);
+  close(); match = null; map.setPoints(everyone);
 }
 loadPeople().catch(() => { document.getElementById('note').textContent = 'The alumni list could not be loaded. Please refresh the page.'; });
 

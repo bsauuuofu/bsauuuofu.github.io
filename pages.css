@@ -187,7 +187,7 @@ footer li a:hover{color:#ff8a98}
 .find .none{padding:10px 12px;color:var(--muted)}
 .csv{font:inherit;font-size:14.5px;color:var(--green);background:none;border:1px solid var(--line);border-radius:999px;padding:9px 16px;cursor:pointer}
 .csv:hover{background:var(--card);border-color:var(--green)}
-.wm-dot.dim{opacity:.18}
+.wm-pin.dim{opacity:.18}
 .nav-links .btn-sm{padding:10px 20px;font-size:15px}
 .navlink,.brand-sub{white-space:nowrap}
 .with-btn{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:16px 28px}
@@ -231,3 +231,14 @@ footer li a:hover{color:#ff8a98}
 .af-msg.bad{color:var(--red-700)}
 .af-row{display:flex;flex-wrap:wrap;align-items:center;gap:6px 12px}
 .af .btn:disabled{opacity:.5;cursor:default}
+/* card for a pin with several people */
+.pop .head{grid-column:1/-1;font-family:var(--serif);font-size:1.35rem;font-weight:600;line-height:1.15;color:var(--green-900)}
+.pop .who{grid-column:1/-1;list-style:none;margin:8px -8px -6px;padding:0;max-height:min(236px,38vh);overflow:auto;touch-action:pan-y;overscroll-behavior:contain}
+.pop .who button{display:grid;grid-template-columns:36px minmax(0,1fr);gap:0 11px;align-items:center;width:100%;min-height:50px;padding:6px 8px;border:0;border-radius:10px;background:none;font:inherit;text-align:left;color:var(--ink);cursor:pointer}
+.pop .who button:hover,.pop .who button:focus-visible{background:var(--paper-2)}
+.pop .who .mini{width:36px;height:36px;border-radius:50%;background:var(--green);color:var(--paper);display:grid;place-items:center;font-size:13px;font-weight:600}
+.pop .who strong{display:block;font-weight:500;font-size:15.5px;line-height:1.2}
+.pop .who small{display:block;font-size:13.5px;color:var(--muted);line-height:1.25}
+.pop .back{grid-column:1/-1;justify-self:start;border:0;background:none;padding:0 0 10px;font:inherit;font-size:14px;color:var(--green);cursor:pointer}
+.pop .back i{margin-right:7px;font-size:12px}
+.pop .back:hover{text-decoration:underline;text-underline-offset:3px}

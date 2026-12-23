@@ -1,19 +1,24 @@
 /* world map — alumni.html and the editor */
-.wm{position:relative;overflow:hidden;touch-action:pan-y;user-select:none;-webkit-user-select:none}
+.wm{position:relative;overflow:hidden;overflow:clip;touch-action:pan-y;user-select:none;-webkit-user-select:none}
 .wm.zoomed{touch-action:none;cursor:grab}
 .wm.zoomed:active{cursor:grabbing}
 .wm svg{position:absolute;inset:0;width:100%;height:100%;display:block}
 .wm-land{fill:var(--green)}
 .wm-borders{fill:none;stroke:var(--paper);stroke-opacity:.35;stroke-width:.7;vector-effect:non-scaling-stroke}
 .wm-dots{position:absolute;inset:0;pointer-events:none}
-.wm-dot{position:absolute;left:-6px;top:-6px;width:12px;height:12px;padding:0;border:0;border-radius:50%;background:none;pointer-events:auto;cursor:pointer;display:grid;place-items:center}
-.wm-dot::before{content:'';width:8px;height:8px;border-radius:50%;background:var(--flag-red);box-shadow:0 0 0 1.5px var(--paper);transition:transform .15s}
-.wm-dot:hover,.wm-dot:focus-visible,.wm-dot.on{z-index:3}
-.wm-dot:hover::before,.wm-dot:focus-visible::before,.wm-dot.on::before{transform:scale(1.7)}
-.wm-dot:focus-visible{outline:0}
-.wm-dot:focus-visible::before{box-shadow:0 0 0 1.5px var(--paper),0 0 0 4px var(--green-900)}
+.wm-pin{position:absolute;left:-13px;top:-33px;width:26px;height:33px;padding:0;border:0;background:none;pointer-events:auto;cursor:pointer;transform-origin:50% 100%}
+.wm-pin[hidden]{display:none}
+.wm-pin span{position:absolute;left:3px;top:4px;width:20px;height:20px;border-radius:50% 50% 50% 0;rotate:-45deg;background:var(--flag-red);box-shadow:0 0 0 1.5px var(--paper);transition:scale .15s;transform-origin:0 100%;display:grid;place-items:center}
+.wm-pin:not(.many) span::after{content:'';width:7px;height:7px;border-radius:50%;background:var(--paper)}
+.wm-pin.many{left:-18px;top:-44px;width:36px;height:44px;z-index:1}
+.wm-pin.many span{left:3px;top:6px;width:30px;height:30px;color:#fff;font:600 14px/1 var(--sans,inherit)}
+.wm-pin:hover,.wm-pin:focus-visible,.wm-pin.on{z-index:3}
+.wm-pin:hover span,.wm-pin:focus-visible span,.wm-pin.on span{scale:1.18}
+.wm-pin:focus-visible{outline:0}
+.wm-pin:focus-visible span{box-shadow:0 0 0 1.5px var(--paper),0 0 0 4px var(--green-900)}
 .wm-zoom{position:absolute;right:14px;bottom:14px;display:grid;border-radius:12px;overflow:hidden;border:1px solid var(--line);background:var(--card,#fff);z-index:2}
 .wm-zoom button{width:44px;height:44px;border:0;padding:0;background:none;color:var(--green-900);font-size:22px;line-height:1;cursor:pointer}
 .wm-zoom button + button{border-top:1px solid var(--line)}
 .wm-zoom button:hover{background:var(--paper-2)}
 .wm-zoom button:disabled{opacity:.35;cursor:default}
+.wm-pin b{rotate:45deg;font:inherit}
