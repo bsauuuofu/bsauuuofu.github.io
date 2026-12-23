@@ -134,11 +134,6 @@ button{font:inherit;cursor:pointer;background:none;border:0;color:inherit;paddin
 .navlink:hover::after,.navlink[data-active="true"]::after{transform:none}
 
 #burger{display:block;color:var(--green-900);font-size:24px;padding:8px;transition:color .3s}
-/* over the cover photo, before the bar turns solid */
-#navbar:not(.solid) .navlink,#navbar:not(.solid) .navlink:hover,#navbar:not(.solid) .navlink[data-active="true"]{color:#fff}
-#navbar:not(.solid) #brandName,#navbar:not(.solid) #burger{color:var(--paper)}
-#navbar:not(.solid) .brand-sub{color:#ffb3bd}
-#navbar:not(.solid) .navlink::after{background:var(--flag-red)}
 @media (min-width:1250px){#burger{display:none}}
 #mobileMenu{max-height:0;overflow:hidden;transition:max-height .35s var(--ease)}
 #mobileMenu.open{max-height:620px}
@@ -170,21 +165,29 @@ button{font:inherit;cursor:pointer;background:none;border:0;color:inherit;paddin
 /* ==================================================================
    4. HERO
    ================================================================== */
-.hero{position:relative;min-height:88vh;min-height:88svh;display:flex;align-items:center;overflow:hidden;background:var(--green-900)}
-.hero-bg{position:absolute;inset:0;background-image:var(--cover);background-size:cover;background-position:center}
-.hero-veil{position:absolute;inset:0;background:linear-gradient(190deg,rgba(2,28,20,.88) 0%,rgba(0,56,42,.72) 50%,rgba(160,18,36,.55) 100%)}
-.hero-edge{position:absolute;left:0;right:0;bottom:18px;z-index:2}
-.hero-inner{position:relative;z-index:3;width:100%;padding-top:120px;padding-bottom:100px}
-.hero-kicker{display:inline-flex;align-items:center;gap:10px;font-family:var(--serif);font-style:italic;font-size:1.35rem;color:#ffb3bd;margin-bottom:16px}
-.hero-kicker svg{width:28px;height:24px;color:var(--paper);--o2:var(--flag-red)}
-.hero h1{font-size:clamp(3rem,8.5vw,6.5rem);line-height:.95;color:var(--paper);margin-bottom:24px;font-weight:600;max-width:12ch}
-.hero h1 .ln{display:block}
-.hero h1 .l2{font-style:italic;color:#ff8a98;font-weight:500;padding-left:.6em}
-.hero-uni{display:flex;align-items:center;gap:16px;margin-bottom:20px}
-.hero-uni .stitch{width:80px;color:var(--flag-red)}
-.hero-uni span:last-child{letter-spacing:.22em;text-transform:uppercase;font-size:12.5px;font-weight:600;color:var(--paper)}
-.hero-lede{font-size:1.15rem;color:rgba(255,253,248,.88);max-width:52ch;font-weight:300;margin-bottom:32px}
-.hero-ctas{display:flex;flex-wrap:wrap;gap:12px}
+/* the photo sits on top and its grass fades into the page colour; the title stands on that fade */
+.hero{--shot:64vh;--shot:64svh;position:relative;background:var(--paper)}
+.hero-bg{position:absolute;left:0;right:0;top:0;height:var(--shot);background-image:var(--cover);background-size:cover;background-position:50% 71%}
+.hero-veil{position:absolute;left:0;right:0;top:0;height:calc(var(--shot) + 1px);background:linear-gradient(180deg,rgba(251,244,230,0) 66%,rgba(251,244,230,.42) 78%,rgba(251,244,230,.86) 90%,var(--paper) 100%)}
+.hero-inner{position:relative;z-index:3;width:100%;padding-top:calc(var(--shot) - 34px);padding-bottom:36px;text-align:center}
+.hero-kicker{display:inline-flex;align-items:center;gap:10px;font-family:var(--serif);font-style:italic;font-weight:600;font-size:1.3rem;line-height:1.2;color:var(--red-700);margin-bottom:6px}
+.hero-kicker svg{width:28px;height:24px;color:var(--green);--o2:var(--red)}
+.hero h1{font-size:clamp(1.35rem,6.15vw,5.2rem);line-height:1.02;white-space:nowrap;color:var(--green-900);margin-bottom:12px;font-weight:600}
+.hero h1 em{font-style:italic;font-weight:500;color:var(--red)}
+.hero-uni{display:flex;align-items:center;justify-content:center;gap:18px;margin-bottom:14px}
+.hero-uni .stitch{width:64px;color:var(--red)}
+.hero-uni span:nth-child(2){letter-spacing:.2em;text-transform:uppercase;font-size:clamp(11.5px,1.15vw,15px);font-weight:600;color:var(--green)}
+.hero-lede{font-size:1.1rem;line-height:1.55;color:var(--muted);max-width:66ch;margin:0 auto 22px}
+.hero-ctas{display:flex;flex-wrap:wrap;justify-content:center;gap:12px}
+.hero .btn-light{border-color:var(--green);color:var(--green)}
+.hero .btn-light:hover{background:var(--green);color:#fff}
+@media (max-width:640px){
+  .hero{--shot:46vh;--shot:46svh}
+  .hero-inner{padding-top:calc(var(--shot) - 16px)}
+  .hero h1{font-size:7.3vw}
+  .hero-uni{gap:10px}.hero-uni .stitch{width:22px}
+  .hero-uni span:nth-child(2){letter-spacing:.12em}
+}
 
 /* ==================================================================
    5. SECTIONS — gentle fade-in, once
@@ -200,7 +203,7 @@ button{font:inherit;cursor:pointer;background:none;border:0;color:inherit;paddin
 /* one continuous background from About to Committee — static line drawings
    (map, rickshaw, tea stall, boat ...) that run across section edges */
 .canvas{position:relative;background:var(--paper);overflow:hidden}
-.canvas::before{content:'';position:absolute;inset:0;background-image:var(--jaali);pointer-events:none}
+.canvas::before{content:'';position:absolute;inset:0;background-image:var(--jaali);pointer-events:none;-webkit-mask-image:linear-gradient(180deg,transparent,#000 260px);mask-image:linear-gradient(180deg,transparent,#000 260px)}
 .canvas > section{background:transparent}
 .bg-art{position:absolute;inset:0;pointer-events:none;z-index:0}
 .art{position:absolute;display:block;aspect-ratio:4/3;color:var(--green);opacity:.10}
@@ -420,7 +423,7 @@ footer li a:hover{color:#ff8a98}
 <!-- ================================================================
      NAVIGATION
      ================================================================ -->
-<nav id="navbar">
+<nav id="navbar" class="solid">
   <div class="wrap nav-row">
     <a href="#home" class="brand">
       <span class="brand-mark"><img src="assets/logo.png" alt="" width="30" height="30"></span>
@@ -455,22 +458,19 @@ footer li a:hover{color:#ff8a98}
 <!-- ================================================================
      HERO — the cover photo (see COVER PHOTO in the :root block)
      ================================================================ -->
-<header id="home" class="hero on-dark">
+<header id="home" class="hero">
   <div class="hero-bg"></div>
   <div class="hero-veil"></div>
 
   <div class="wrap hero-inner">
     <p class="hero-kicker"><svg aria-hidden="true"><use href="#o-shapla"/></svg> Everyone is welcome here</p>
 
-    <h1 class="display">
-      <span class="ln">Bangladesh</span>
-      <span class="ln l2">Student</span>
-      <span class="ln">Association</span>
-    </h1>
+    <h1 class="display">Bangladesh <em>Student</em> Association</h1>
 
     <div class="hero-uni">
       <span class="stitch"></span>
       <span>University of Utah · Salt Lake City</span>
+      <span class="stitch"></span>
     </div>
 
     <p class="hero-lede">
@@ -482,8 +482,6 @@ footer li a:hover{color:#ff8a98}
       <a href="#events" class="btn btn-light"><i class="far fa-calendar-alt"></i> See what's coming up</a>
     </div>
   </div>
-
-  <div class="kantha-light hero-edge"></div>
 </header>
 
 <!-- everything from About to Committee sits on one continuous background -->
@@ -1030,7 +1028,6 @@ let ticking = false;
 function onScroll(){
   const y  = window.scrollY;
   const vh = window.innerHeight;
-  navbar.classList.toggle('solid', y > 60);
   toTop.classList.toggle('show', y > vh);
 
   let current = 'home';
