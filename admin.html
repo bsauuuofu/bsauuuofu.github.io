@@ -26,7 +26,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/map.css?v=20261222">
+<link rel="stylesheet" href="map.css?v=20261223">
 <style>
 :root{
   --paper:#fffdf8; --paper-2:#f7f2e8; --ink:#16211c; --muted:#5d6a63;
@@ -257,7 +257,7 @@ select.in{appearance:auto}
 
 </style>
 <script src="firebase-config.js"></script>
-<script src="js/site-data.js?v=20261222"></script>
+<script src="site-data.js?v=20261223"></script>
 </head>
 <body>
 
@@ -339,8 +339,8 @@ select.in{appearance:auto}
 <div class="toasts" id="toasts" aria-live="polite"></div>
 <input type="file" id="filePick" accept="image/*" multiple hidden>
 
-<script src="js/world-map-data.js?v=20261222"></script>
-<script src="js/world-map.js?v=20261222"></script>
+<script src="world-map-data.js?v=20261223"></script>
+<script src="world-map.js?v=20261223"></script>
 <script>
 const PHOTO_SIDE = 1600;                     // gallery photos: long side in pixels
 const PORTRAIT   = 600;                      // people: cropped square, this many pixels
@@ -1165,7 +1165,7 @@ let cities = null;
 const country = (() => { let n; try{ n = new Intl.DisplayNames(['en'], { type:'region' }); }catch(e){} return c => { try{ return n.of(c); }catch(e){ return c; } }; })();
 const plain = t => t.normalize('NFKD').replace(/[̀-ͯ]/g, '').toLowerCase();
 async function findCity(q){
-  cities = cities || fetch('js/cities.json').then(r => r.json());
+  cities = cities || fetch('cities.json').then(r => r.json());
   const all = await cities;
   q = plain(q.split(',')[0].trim());
   const a = [], b = [];                                    // already sorted by population
